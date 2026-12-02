@@ -1,0 +1,25 @@
+{
+  "source_commit": "83855c500275fb4ebce63345683fc206bbd1622e",
+  "files": {
+    "data/processed/phase12/extract_report.json": "ed5ab83773c339fb9abe253ebbb8f911159ce12b6fbef8c992440dbd7301d4e7",
+    "data/processed/phase12/ndvi_16day.parquet": "406db9e0bd2ba1c7df3e6f94aada8b8c377cec667e2f5f7c172ea1a496035a47",
+    "data/processed/phase12/points.parquet": "26b228c436100d3c62cadccd52580f4b140a6346caca3ed32eac8e46b960cbda",
+    "data/processed/phase12/power_precip.parquet": "7ead1d577703e27b702026ef129051a62c92491c2950a16057e6098a8d1ab808",
+    "data/processed/phase12/results.json": "d25213237ec530ed58204f9742e0c1d822c94e635d0d4af88567b0f0dd78158e",
+    "data/processed/phase12/smap_daily.parquet": "526e386fb73a4427de0a1d7a5dfeeb1b3de04cce1ac7d517d4c943f80aa4fddd",
+    "dataset/crops.json": "db967ffe6b950a087d4884a8814c6a3df07a4f43ab8aa41d229caef2afbe4a2d",
+    "dataset/drought_practices.json": "095435fe901714d49b45f54731fd48ac0eb1e58953591b22046b5e412808851e",
+    "dataset/references.json": "2730185c1ab857a10692278cdc090e788e1c59f721abf4fd4400a26e6dd62dff",
+    "dataset/soil_crop_mitigation_matrix.json": "21536684897de17a4de3a111120c8e323a28757764b986d15e2a56ee9a65ff2c",
+    "dataset/soils.json": "66dd9d2343974e845b736ef6104c330c152b51992e9b205a6f0d2c45b5bcbb80",
+    "docs/science/PHASE12_PROTOCOL.md": "6841dcae80cc1f4ffaf0d990d505c36152eb4f833fd20cf27c53775819b09208",
+    "docs/science/PHASE12_RESULTS.md": "e6a0d3f8dbe81efc6f8a8b3e5c4630339c61c55309cfaf617fe40172dfe3ab9d",
+    "docs/science/REFERENCE_AUDIT.md": "d40dfe67ce98cfcf47fee99488d1d7efbf8b9e166e9f4e0d0baf9ef3ceb242d8",
+    "modules/__init__.py": "cd94373133df24d3467b4fcbdaa0c3877e18fe264ee9380baa9ca11df1b198ed",
+    "modules/early_warning.py": "0da8c731abed4104254c9f776bc28543b06a2922d1f434658ee8bc8eb02b7db9",
+    "modules/indices.py": "563e428bff297777e9be55d7e67f73227ae78e44a1cf8edaa17756d19a5ea439",
+    "src/__init__.py": "b2dbf2fadbdead1abc79f696f54f089b30e723b09fc01015d7ee7834ae6cf3a3",
+    "src/dataset_loader.py": "c6c98158887fba0229abedbba9c76f2bbeead027f2cb46283ccac24eba720b81",
+    "src/drought_advisor.py": "7aebab62c731cad993170bfe7a79379a836228b56aa5a99e7234052302836c4f"
+  }
+}

@@ -1,0 +1,36 @@
+"""Приложение FastAPI. Запуск: uvicorn app.main:app --host 127.0.0.1 --port 8010 (из backend/)."""
+
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from .errors import ApiError, install_handlers
+from .routes import router
+from .services.catalog import REGION_IDS
+from .services.signal_data import raw_frames, region_data
+from .settings import get_settings
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI):
+    """Прогрев: parquet читается один раз при старте. Если данных нет, сервер всё равно стартует (503 по запросу)."""
+    try:
+        raw_frames()
+        for region in REGION_IDS:
+            region_data(region)
+    except ApiError:
+        pass
+    yield
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(title="AgriCascade Platform API", version="0.1.0", lifespan=lifespan)
+    app.add_middleware(CORSMiddleware, allow_origins=list(get_settings().cors_origins),
+                       allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Content-Type"])
+    install_handlers(app)
+    app.include_router(router)
+    return app
+
+
+app = create_app()

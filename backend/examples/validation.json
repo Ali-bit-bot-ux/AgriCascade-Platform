@@ -1,0 +1,37 @@
+{
+  "points": 160,
+  "years": [
+    2015,
+    2024
+  ],
+  "hypothesis_supported": false,
+  "smai": {
+    "precision": 0.351351,
+    "recall": 0.690625,
+    "false_alarm_rate": 0.319749,
+    "youden": 0.370876,
+    "youden_ci": [
+      0.146736,
+      0.546215
+    ]
+  },
+  "precip": {
+    "precision": 0.520681,
+    "recall": 0.66875,
+    "false_alarm_rate": 0.154389,
+    "youden": 0.514361,
+    "youden_ci": [
+      0.320801,
+      0.663564
+    ]
+  },
+  "lead_days": {
+    "median": 15.0,
+    "ci": [
+      9.0,
+      20.0
+    ],
+    "n": 210,
+    "n_events": 320
+  }
+}

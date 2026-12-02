@@ -1,0 +1,443 @@
+{
+  "region": "akmola",
+  "year": 2024,
+  "rule": {
+    "threshold": -1.0,
+    "dekads": 2,
+    "window": [
+      "2024-05-21",
+      "2024-07-31"
+    ]
+  },
+  "points_total": 40,
+  "smai": [
+    {
+      "period": 53,
+      "end": "2024-05-31",
+      "median": 2.291,
+      "p25": 1.959,
+      "p75": 2.595,
+      "n_points": 40
+    },
+    {
+      "period": 61,
+      "end": "2024-06-10",
+      "median": 2.146,
+      "p25": 1.984,
+      "p75": 2.722,
+      "n_points": 40
+    },
+    {
+      "period": 62,
+      "end": "2024-06-20",
+      "median": 0.895,
+      "p25": 0.441,
+      "p75": 1.438,
+      "n_points": 40
+    },
+    {
+      "period": 63,
+      "end": "2024-06-30",
+      "median": 0.478,
+      "p25": -0.002,
+      "p75": 1.002,
+      "n_points": 40
+    },
+    {
+      "period": 71,
+      "end": "2024-07-10",
+      "median": 0.856,
+      "p25": 0.468,
+      "p75": 1.711,
+      "n_points": 40
+    },
+    {
+      "period": 72,
+      "end": "2024-07-20",
+      "median": 0.881,
+      "p25": 0.392,
+      "p75": 1.102,
+      "n_points": 40
+    },
+    {
+      "period": 73,
+      "end": "2024-07-31",
+      "median": -0.01,
+      "p25": -0.696,
+      "p75": 0.866,
+      "n_points": 40
+    }
+  ],
+  "ndvi": [
+    {
+      "start": "2024-05-24",
+      "end": "2024-06-08",
+      "median_z": 0.238,
+      "p25_z": -0.284,
+      "p75_z": 1.01,
+      "n_points": 40
+    },
+    {
+      "start": "2024-06-09",
+      "end": "2024-06-24",
+      "median_z": 1.119,
+      "p25_z": 0.154,
+      "p75_z": 1.87,
+      "n_points": 40
+    },
+    {
+      "start": "2024-06-25",
+      "end": "2024-07-10",
+      "median_z": 0.452,
+      "p25_z": -0.443,
+      "p75_z": 1.293,
+      "n_points": 40
+    },
+    {
+      "start": "2024-07-11",
+      "end": "2024-07-26",
+      "median_z": 1.821,
+      "p25_z": 1.404,
+      "p75_z": 2.283,
+      "n_points": 40
+    }
+  ],
+  "precip": {
+    "may_june_mm": 151.4,
+    "percentile_vs_other_years": 100.0,
+    "below_p20": false
+  },
+  "alarm": {
+    "smai_share": 0.0,
+    "smai_date": null,
+    "ndvi_share": 0.125,
+    "ndvi_date": null
+  },
+  "outcome": {
+    "event_share": 0.0,
+    "event": false
+  },
+  "points": [
+    {
+      "id": "akmola_00",
+      "lat": 51.4845,
+      "lon": 70.76,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_01",
+      "lat": 51.0845,
+      "lon": 69.16,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_02",
+      "lat": 50.6045,
+      "lon": 71.24,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_03",
+      "lat": 52.0445,
+      "lon": 70.28,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_04",
+      "lat": 51.1645,
+      "lon": 69.4,
+      "smai_alarm": null,
+      "ndvi_alarm": "2024-07-10",
+      "event": false
+    },
+    {
+      "id": "akmola_05",
+      "lat": 50.7645,
+      "lon": 71.32,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_06",
+      "lat": 51.5645,
+      "lon": 68.44,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_07",
+      "lat": 51.6445,
+      "lon": 70.68,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_08",
+      "lat": 52.6845,
+      "lon": 68.28,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_09",
+      "lat": 51.8845,
+      "lon": 71.88,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_10",
+      "lat": 50.6845,
+      "lon": 73.0,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_11",
+      "lat": 53.4845,
+      "lon": 67.0,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_12",
+      "lat": 52.7645,
+      "lon": 67.08,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_13",
+      "lat": 51.6445,
+      "lon": 67.4,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_14",
+      "lat": 50.5245,
+      "lon": 72.28,
+      "smai_alarm": null,
+      "ndvi_alarm": "2024-06-08",
+      "event": false
+    },
+    {
+      "id": "akmola_15",
+      "lat": 50.8445,
+      "lon": 72.12,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_16",
+      "lat": 52.3645,
+      "lon": 68.36,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_17",
+      "lat": 53.2445,
+      "lon": 67.24,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_18",
+      "lat": 51.5645,
+      "lon": 67.16,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_19",
+      "lat": 50.8445,
+      "lon": 72.44,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_20",
+      "lat": 51.4845,
+      "lon": 68.76,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_21",
+      "lat": 52.6045,
+      "lon": 67.56,
+      "smai_alarm": null,
+      "ndvi_alarm": "2024-07-10",
+      "event": false
+    },
+    {
+      "id": "akmola_22",
+      "lat": 50.6045,
+      "lon": 70.68,
+      "smai_alarm": null,
+      "ndvi_alarm": "2024-07-10",
+      "event": false
+    },
+    {
+      "id": "akmola_23",
+      "lat": 51.1645,
+      "lon": 67.16,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_24",
+      "lat": 50.5245,
+      "lon": 73.24,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_25",
+      "lat": 51.8845,
+      "lon": 67.0,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_26",
+      "lat": 51.4045,
+      "lon": 67.56,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_27",
+      "lat": 51.4845,
+      "lon": 68.04,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_28",
+      "lat": 51.9645,
+      "lon": 67.8,
+      "smai_alarm": null,
+      "ndvi_alarm": "2024-07-10",
+      "event": false
+    },
+    {
+      "id": "akmola_29",
+      "lat": 51.1645,
+      "lon": 67.48,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_30",
+      "lat": 52.8445,
+      "lon": 70.28,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_31",
+      "lat": 53.4045,
+      "lon": 70.92,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_32",
+      "lat": 50.5245,
+      "lon": 70.28,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_33",
+      "lat": 51.2445,
+      "lon": 69.8,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_34",
+      "lat": 51.0045,
+      "lon": 69.48,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_35",
+      "lat": 50.7645,
+      "lon": 69.32,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_36",
+      "lat": 50.8445,
+      "lon": 73.08,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_37",
+      "lat": 51.7245,
+      "lon": 70.28,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_38",
+      "lat": 52.3645,
+      "lon": 67.96,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    },
+    {
+      "id": "akmola_39",
+      "lat": 51.9645,
+      "lon": 68.52,
+      "smai_alarm": null,
+      "ndvi_alarm": null,
+      "event": false
+    }
+  ],
+  "verdict": "calm"
+}

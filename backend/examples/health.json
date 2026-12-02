@@ -1,0 +1,10 @@
+{
+  "status": "ok",
+  "core_commit": "83855c500275fb4ebce63345683fc206bbd1622e",
+  "dataset": {
+    "soils": 7,
+    "crops": 16,
+    "practices": 17,
+    "references": 20
+  }
+}
