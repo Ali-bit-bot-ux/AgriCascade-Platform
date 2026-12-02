@@ -76,3 +76,10 @@
 - `soil_fit`: `optimal` | `risk` | `neutral` из списков культуры. При `risk` интерфейс показывает предупреждение до советов.
 - `match`: `exact` | `soil_only` (сценарий другой культуры на этой почве) | `template`.
 - `references` содержит ровно те источники, на которые ссылаются показанные практики.
+- `evidence.level`: `literature` | `partial` | `unverified`. `access`: `abstract` | `full_text` | `metadata_only`.
+- `actions`, `practices` и `references` — тексты на выбранном языке; внутренние коды `REF-…` пользователю не показываются.
+
+## Уточнения после интеграции (2026-12-03)
+- `event` точки: максимум NDVI за 25 июня – 15 августа ниже среднего других лет этой точки более чем на 1 σ. `event_share` — доля таких точек; `event` области — доля ≥ 50 %.
+- Доли тревог считаются от `points_total`.
+- Коды ошибок: `unknown_region`, `unknown_year`, `unknown_crop`, `unknown_soil`, `unknown_stage`, `invalid_input`, `not_found`, `method_not_allowed`, `data_unavailable`, `internal_error`; у веб-прокси ещё `upstream_unavailable`.
