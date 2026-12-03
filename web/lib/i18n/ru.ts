@@ -1,5 +1,8 @@
+import { farmRu } from "./farm.ru";
+
 // Russian is the reference dictionary: its keys define the type every language must satisfy.
 export const ru = {
+  ...farmRu,
   brand: "AgriCascade",
   brandSub: "Сигнал по засухе",
   language: "Язык",

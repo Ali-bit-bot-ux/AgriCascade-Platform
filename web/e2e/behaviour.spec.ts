@@ -43,7 +43,7 @@ test("a slow answer for an earlier selection is ignored", async ({ page }) => {
   });
   await page.goto("/");
   await page.getByRole("button", { name: ru.toSignal }).click(); // 2021, slow
-  await page.getByRole("navigation").getByRole("button", { name: ru.step1 }).click();
+  await page.getByRole("navigation", { name: ru.stepsLabel }).getByRole("button", { name: ru.step1 }).click();
   await page.selectOption("#year", "2018"); // watch, fast
   await page.getByRole("button", { name: ru.toSignal }).click();
   await expect(page.getByTestId("verdict")).toContainText(ru.verdictWatch);

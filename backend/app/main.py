@@ -6,6 +6,8 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from .errors import ApiError, install_handlers
+from .farm.main import create_farm_app
+from .farm.main import warm_up as farm_warm_up
 from .routes import router
 from .services.catalog import REGION_IDS
 from .services.signal_data import raw_frames, region_data
@@ -21,6 +23,7 @@ async def lifespan(_: FastAPI):
             region_data(region)
     except ApiError:
         pass
+    farm_warm_up()
     yield
 
 
@@ -30,6 +33,8 @@ def create_app() -> FastAPI:
                        allow_methods=["GET", "POST", "OPTIONS"], allow_headers=["Content-Type"])
     install_handlers(app)
     app.include_router(router)
+    # «Мои поля» (nispvl): своё приложение со своим форматом ошибок, см. app/farm/main.py
+    app.mount("/api/farm", create_farm_app())
     return app
 
 

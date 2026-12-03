@@ -1,7 +1,8 @@
 """Ожидаемые формы ответов по docs/CONTRACT.md: ровно эти ключи, ничего лишнего."""
 
+from collections.abc import Iterable
 from datetime import date
-from typing import Any, Iterable, Optional
+from typing import Any
 
 I18N = {"ru", "kk"}
 EVIDENCE_KEYS = {"level", "label", "note"}
@@ -128,6 +129,6 @@ def advice(body: Any) -> None:
         assert ref["access"] in {"abstract", "full_text", "metadata_only"}
 
 
-def not_none(value: Optional[Any]) -> Any:
+def not_none(value: Any | None) -> Any:
     assert value is not None
     return value

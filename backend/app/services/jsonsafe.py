@@ -1,12 +1,12 @@
 """Числа и даты в JSON-безопасном виде: NaN, inf и numpy-типы наружу не уходят."""
 
 import math
-from typing import Any, Optional
+from typing import Any
 
 import pandas as pd
 
 
-def num(value: Any, digits: int = 3) -> Optional[float]:
+def num(value: Any, digits: int = 3) -> float | None:
     if value is None:
         return None
     try:
@@ -16,7 +16,7 @@ def num(value: Any, digits: int = 3) -> Optional[float]:
     return round(number, digits) if math.isfinite(number) else None
 
 
-def iso(value: Any) -> Optional[str]:
+def iso(value: Any) -> str | None:
     if value is None or pd.isna(value):
         return None
     return pd.Timestamp(value).strftime("%Y-%m-%d")

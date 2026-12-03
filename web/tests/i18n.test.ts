@@ -36,7 +36,7 @@ describe("dictionaries", () => {
   });
   it("never mention AI", () => {
     for (const lang of ["ru", "kk", "en"] as const)
-      expect(Object.values(dictionaries[lang]).join(" ")).not.toMatch(/\bAI\b|ИИ|нейро/i);
+      expect(Object.values(dictionaries[lang]).join(" ")).not.toMatch(/\bAI\b|(?<![\p{L}])ИИ(?![\p{L}])|нейро/iu);
   });
 });
 

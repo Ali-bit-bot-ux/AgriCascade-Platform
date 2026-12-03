@@ -1,8 +1,9 @@
 """Советы: обёртка над DroughtAdvisor. Идентификаторы проверяются заранее, нечёткий поиск ядра
 никогда не подбирает вместо неизвестной культуры или почвы что-то другое."""
 
+from collections.abc import Mapping
 from functools import lru_cache
-from typing import Any, Mapping, Optional
+from typing import Any
 
 from ..core import load_core
 from ..errors import ApiError
@@ -50,7 +51,7 @@ def _reference(item: Mapping[str, Any]) -> Reference:
                      access=item["access"], finding=item["findings"])
 
 
-def _stage_text(crop: Mapping[str, Any], stage_index: Optional[int]) -> Optional[str]:
+def _stage_text(crop: Mapping[str, Any], stage_index: int | None) -> str | None:
     if stage_index is None:
         return None
     phases = crop["critical_water_phases"]
@@ -69,7 +70,7 @@ def _resolve(dataset: Any, crop_id: str, soil_id: str) -> tuple:
 
 
 @lru_cache(maxsize=512)
-def build_advice(crop_id: str, soil_id: str, stage_index: Optional[int], lang: str) -> Advice:
+def build_advice(crop_id: str, soil_id: str, stage_index: int | None, lang: str) -> Advice:
     core = load_core()
     dataset = core.dataset
     crop, soil = _resolve(dataset, crop_id, soil_id)

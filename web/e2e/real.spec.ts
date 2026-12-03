@@ -1,0 +1,57 @@
+import { expect, test } from "@playwright/test";
+import { dictionaries } from "../lib/i18n";
+
+// One pass against the real backend (uvicorn on 8012, OFFLINE=1, temporary DB).
+// Run with REAL_E2E=1 and AGRICASCADE_API_URL=http://127.0.0.1:8012; skipped otherwise.
+test.skip(!process.env.REAL_E2E, "needs the real backend");
+const ru = dictionaries.ru;
+
+test("demo, tabs, create, edit and delete against the real API", async ({ page }) => {
+  test.setTimeout(180_000);
+  const external: string[] = [];
+  page.on("request", (r) => {
+    if (!r.url().startsWith("http://127.0.0.1:3010") && !/^(data|blob):/.test(r.url())) external.push(r.url());
+  });
+  await page.goto("/login");
+  await page.getByRole("button", { name: ru.demoStart }).click();
+  await expect(page).toHaveURL(/\/fields$/);
+  await expect(page.getByTestId("field-card")).toHaveCount(2, { timeout: 30_000 });
+  await expect(page.getByTestId("risk-1")).toContainText(/2\d{3}/, { timeout: 90_000 });
+
+  await page.getByTestId("field-card").first().getByRole("link").click();
+  await expect(page.getByText(ru.normsTitle)).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByTestId("warnings")).toBeVisible({ timeout: 60_000 });
+
+  await page.getByRole("tab", { name: ru.tabClimate }).click();
+  await expect(page.locator("svg[role='img']").first()).toBeVisible({ timeout: 90_000 });
+  await page.locator("#season").selectOption("2023");
+  await expect(page.getByText(ru.seasonStats.replace("{year}", "2023"))).toBeVisible({ timeout: 60_000 });
+
+  await page.getByRole("tab", { name: ru.tabBare }).click();
+  await expect(page.getByRole("grid")).toBeVisible({ timeout: 90_000 });
+
+  await page.getByRole("tab", { name: ru.tabAdvice }).click();
+  await expect(page.getByTestId("advice-no-soil")).toBeVisible();
+  await page.getByRole("link", { name: ru.adviceChooseSoil }).click();
+  await page.getByLabel(ru.soilType).selectOption("chestnut_dark_light");
+  await page.getByRole("button", { name: ru.save }).click();
+  await page.getByRole("tab", { name: ru.tabAdvice }).click();
+  await expect(page.getByTestId("actions-emergency")).toBeVisible({ timeout: 30_000 });
+
+  await page.goto("/fields/new");
+  await page.getByLabel(ru.fieldName).fill("E2E field");
+  await page.locator("summary", { hasText: ru.coordsTitle }).click();
+  await page.locator("#coords").fill("51.690000, 70.930000\n51.690000, 70.950000\n51.700000, 70.950000\n51.700000, 70.930000");
+  await page.getByRole("button", { name: ru.coordsApply }).click();
+  await page.getByRole("button", { name: ru.save }).click();
+  await expect(page.getByRole("heading", { name: "E2E field" })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: ru.deleteField }).click();
+  await page.getByRole("dialog").getByRole("button", { name: ru.deleteConfirm }).click();
+  await expect(page).toHaveURL(/\/fields$/);
+  await expect(page.getByTestId("field-card")).toHaveCount(2);
+
+  await page.getByRole("button", { name: /Демо|Пример|Demo/ }).click();
+  await page.getByRole("button", { name: ru.logout }).click();
+  await expect(page).toHaveURL(/\/login$/);
+  expect(external).toEqual([]);
+});

@@ -1,8 +1,8 @@
 """Загрузка parquet фазы 12 один раз и подготовка данных области. Кадры только для чтения."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import Mapping, Tuple
 
 import pandas as pd
 
@@ -25,7 +25,7 @@ class PointInfo:
 @dataclass(frozen=True)
 class RegionData:
     region: str
-    points: Tuple[PointInfo, ...]
+    points: tuple[PointInfo, ...]
     dekads: Mapping[str, pd.DataFrame]    # point_id -> декадные средние SMAP
     ndvi: Mapping[str, pd.DataFrame]      # point_id -> композиты NDVI
     matrices: Mapping[str, pd.DataFrame]  # point_id -> матрица год x декада (core dekad_matrix)

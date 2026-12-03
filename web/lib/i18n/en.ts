@@ -1,6 +1,8 @@
 import type { Dict } from "./types";
+import { farmEn } from "./farm.en";
 
 export const en: Dict = {
+  ...farmEn,
   brand: "AgriCascade",
   brandSub: "Drought signal",
   language: "Language",

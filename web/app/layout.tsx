@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/noto-sans/wght.css";
 import "./globals.css";
+import "./farm.css";
+import { Providers } from "@/components/Providers";
 
 export const metadata: Metadata = {
   title: "AgriCascade",
@@ -11,7 +13,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru">
-      <body>{children}</body>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

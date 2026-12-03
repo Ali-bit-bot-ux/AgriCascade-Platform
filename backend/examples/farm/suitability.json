@@ -1,0 +1,251 @@
+{
+  "crops": [
+    {
+      "crop": "sunflower",
+      "group": "oilseed",
+      "category": "favourable",
+      "flags": [],
+      "water_need_mm": 800,
+      "water_available_mm": 253.7,
+      "moisture_coef": 0.935,
+      "ky": 0.95,
+      "drought_loss_pct": 4.2,
+      "predecessor": "wheat",
+      "predecessor_effect_pct": 0.0,
+      "predecessor_rule": null,
+      "monoculture": false,
+      "yield_t_ha": 0.766,
+      "gross_margin_kzt_ha": 84322,
+      "confidence": {
+        "params_total": 5,
+        "params_supported": 2,
+        "share": 0.4,
+        "level": "medium",
+        "by_evidence": {
+          "preliminary": 2,
+          "literature": 2,
+          "agronomist_review": 1
+        }
+      }
+    },
+    {
+      "crop": "rapeseed",
+      "group": "oilseed",
+      "category": "favourable",
+      "flags": [],
+      "water_need_mm": 500,
+      "water_available_mm": 253.7,
+      "moisture_coef": 0.926,
+      "ky": 1.0,
+      "drought_loss_pct": 4.9,
+      "predecessor": "wheat",
+      "predecessor_effect_pct": 0.0,
+      "predecessor_rule": null,
+      "monoculture": false,
+      "yield_t_ha": 0.758,
+      "gross_margin_kzt_ha": 75560,
+      "confidence": {
+        "params_total": 5,
+        "params_supported": 1,
+        "share": 0.2,
+        "level": "low",
+        "by_evidence": {
+          "preliminary": 3,
+          "literature": 1,
+          "agronomist_review": 1
+        }
+      }
+    },
+    {
+      "crop": "flax",
+      "group": "oilseed",
+      "category": "favourable",
+      "flags": [],
+      "water_need_mm": 450,
+      "water_available_mm": 253.7,
+      "moisture_coef": 0.926,
+      "ky": 1.0,
+      "drought_loss_pct": 4.9,
+      "predecessor": "wheat",
+      "predecessor_effect_pct": 0.0,
+      "predecessor_rule": null,
+      "monoculture": false,
+      "yield_t_ha": 0.674,
+      "gross_margin_kzt_ha": 67176,
+      "confidence": {
+        "params_total": 5,
+        "params_supported": 1,
+        "share": 0.2,
+        "level": "low",
+        "by_evidence": {
+          "agronomist_review": 2,
+          "literature": 1,
+          "preliminary": 2
+        }
+      }
+    },
+    {
+      "crop": "chickpea",
+      "group": "legume",
+      "category": "favourable",
+      "flags": [],
+      "water_need_mm": 400,
+      "water_available_mm": 253.7,
+      "moisture_coef": 0.926,
+      "ky": 1.0,
+      "drought_loss_pct": 4.9,
+      "predecessor": "wheat",
+      "predecessor_effect_pct": 0.0,
+      "predecessor_rule": null,
+      "monoculture": false,
+      "yield_t_ha": 0.674,
+      "gross_margin_kzt_ha": 26073,
+      "confidence": {
+        "params_total": 5,
+        "params_supported": 0,
+        "share": 0.0,
+        "level": "low",
+        "by_evidence": {
+          "preliminary": 4,
+          "agronomist_review": 1
+        }
+      }
+    },
+    {
+      "crop": "pea",
+      "group": "legume",
+      "category": "favourable",
+      "flags": [],
+      "water_need_mm": 425,
+      "water_available_mm": 253.7,
+      "moisture_coef": 0.907,
+      "ky": 1.15,
+      "drought_loss_pct": 6.3,
+      "predecessor": "wheat",
+      "predecessor_effect_pct": 0.0,
+      "predecessor_rule": null,
+      "monoculture": false,
+      "yield_t_ha": 0.908,
+      "gross_margin_kzt_ha": 20761,
+      "confidence": {
+        "params_total": 5,
+        "params_supported": 3,
+        "share": 0.6,
+        "level": "high",
+        "by_evidence": {
+          "agronomist_review": 1,
+          "literature": 3,
+          "preliminary": 1
+        }
+      }
+    },
+    {
+      "crop": "lentil",
+      "group": "legume",
+      "category": "favourable",
+      "flags": [],
+      "water_need_mm": 400,
+      "water_available_mm": 253.7,
+      "moisture_coef": 0.926,
+      "ky": 1.0,
+      "drought_loss_pct": 4.9,
+      "predecessor": "wheat",
+      "predecessor_effect_pct": 0.0,
+      "predecessor_rule": null,
+      "monoculture": false,
+      "yield_t_ha": 0.758,
+      "gross_margin_kzt_ha": 16272,
+      "confidence": {
+        "params_total": 5,
+        "params_supported": 1,
+        "share": 0.2,
+        "level": "low",
+        "by_evidence": {
+          "agronomist_review": 3,
+          "literature": 1,
+          "preliminary": 1
+        }
+      }
+    },
+    {
+      "crop": "wheat",
+      "group": "cereal",
+      "category": "limited",
+      "flags": [
+        "moisture",
+        "monoculture"
+      ],
+      "water_need_mm": 550,
+      "water_available_mm": 253.7,
+      "moisture_coef": 0.899,
+      "ky": 1.15,
+      "drought_loss_pct": 6.8,
+      "predecessor": "wheat",
+      "predecessor_effect_pct": 0.0,
+      "predecessor_rule": null,
+      "monoculture": true,
+      "yield_t_ha": 0.81,
+      "gross_margin_kzt_ha": 24248,
+      "confidence": {
+        "params_total": 5,
+        "params_supported": 2,
+        "share": 0.4,
+        "level": "medium",
+        "by_evidence": {
+          "agronomist_review": 2,
+          "literature": 2,
+          "preliminary": 1
+        }
+      }
+    }
+  ],
+  "context": {
+    "water_normal_mm": 253.7,
+    "water_dry_mm": 241.3,
+    "dry_year": 2021,
+    "gdd5_may_sep_mean": 1859.0,
+    "gdd_years": [
+      2016,
+      2026
+    ],
+    "soil": {
+      "depth_cm": 30,
+      "humus_pct": 8.1,
+      "soc_g_kg": 46.97,
+      "clay_pct": 26.2,
+      "sand_pct": 43.47,
+      "ph": 7.13
+    },
+    "predecessor": "wheat"
+  },
+  "thresholds": {
+    "moisture_coef_caution": {
+      "path": "model.suitability.moisture_coef_caution",
+      "value": 0.9,
+      "unit": "—",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "predecessor_caution_pct": {
+      "path": "model.suitability.predecessor_caution_pct",
+      "value": -10,
+      "unit": "%",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "drought_loss_caution_pct": {
+      "path": "model.suitability.drought_loss_caution_pct",
+      "value": 25,
+      "unit": "%",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    }
+  },
+  "scope": "general_model_based"
+}

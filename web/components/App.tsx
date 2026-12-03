@@ -2,11 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 import { MapPin, PanelTop, Sprout } from "lucide-react";
 import { adviceSchema, catalogSchema, signalSchema, validationSchema } from "@/lib/schemas";
-import type { Lang } from "@/lib/schemas";
 import { emptySelection, resolveField, type Selection } from "@/lib/field";
 import { signalUrl } from "@/lib/api";
 import { useRemote } from "@/lib/useRemote";
-import { I18nProvider, useI18n } from "./I18n";
+import { useI18n } from "./I18n";
+import { useTrust } from "./Providers";
 import { Header } from "./Header";
 import { StepsNav, type Step } from "./StepsNav";
 import { ErrorBox, Loading } from "./Status";
@@ -14,13 +14,12 @@ import { FieldStep } from "./FieldStep";
 import { Passport } from "./Passport";
 import { SignalStep } from "./SignalStep";
 import { AdviceStep } from "./AdviceStep";
-import { TrustDialog } from "./TrustDialog";
 
-function Workspace({ onLang }: { onLang: (lang: Lang) => void }) {
+export function App() {
   const { t, lang, contentLang } = useI18n();
   const [step, setStep] = useState<Step>(1);
   const [selection, setSelection] = useState<Selection>(emptySelection);
-  const [trust, setTrust] = useState(false);
+  const openTrust = useTrust();
   const catalog = useRemote(catalogSchema, "/api/catalog");
   const validation = useRemote(validationSchema, "/api/validation");
   const field = catalog.data ? resolveField(catalog.data, selection) : null;
@@ -78,7 +77,7 @@ function Workspace({ onLang }: { onLang: (lang: Lang) => void }) {
               validation={validation}
               onBack={() => go(1)}
               onNext={() => go(3)}
-              onTrust={() => setTrust(true)}
+              onTrust={openTrust}
             />
           ) : (
             <AdviceStep catalog={cat} field={field} advice={advice} onBack={() => go(2)} />
@@ -92,7 +91,7 @@ function Workspace({ onLang }: { onLang: (lang: Lang) => void }) {
       <a className="skip-link no-print" href="#main">
         {t("skipLink")}
       </a>
-      <Header onLang={onLang} onTrust={() => setTrust(true)} />
+      <Header />
       <main id="main" className="wrap" data-lang={lang}>
         {step === 1 && (
           <section className="hero no-print">
@@ -116,24 +115,11 @@ function Workspace({ onLang }: { onLang: (lang: Lang) => void }) {
         <span className="brand-line">
           <Sprout size={16} aria-hidden="true" /> {t("brand")} · {t("footerAuthors")}
         </span>
-        <button type="button" className="footer-link" onClick={() => setTrust(true)}>
+        <button type="button" className="footer-link" onClick={openTrust}>
           <PanelTop size={15} aria-hidden="true" />
           {t("footerSources")}
         </button>
       </footer>
-      {trust && <TrustDialog validation={validation} onClose={() => setTrust(false)} />}
     </>
-  );
-}
-
-export function App() {
-  const [lang, setLang] = useState<Lang>("ru");
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
-  return (
-    <I18nProvider lang={lang}>
-      <Workspace onLang={setLang} />
-    </I18nProvider>
   );
 }

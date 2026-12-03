@@ -2,8 +2,8 @@
 порядок показа фиксирован: порог -1,0 и две декады подряд, норма - все годы кроме выбранного."""
 
 import math
+from collections.abc import Mapping
 from functools import lru_cache
-from typing import List, Mapping, Optional, Tuple
 
 import pandas as pd
 
@@ -18,21 +18,21 @@ from .signal_stats import ndvi_rows, precip_summary, smai_rows, window_bounds
 DISPLAY_RULE = (-1.0, 2)  # порог, декад подряд: контракт; должно входить в RULES ядра
 
 
-def decide_verdict(smai_share: float, below_p20: Optional[bool]) -> str:
+def decide_verdict(smai_share: float, below_p20: bool | None) -> str:
     """warning: тревога SMAI у >= 50 % точек И осадки ниже p20; watch: выполнено одно; calm: ничего.
     Неопределённые осадки (None) условием не считаются. Это наглядное сочетание, не классификатор."""
     met = int(smai_share >= load_core().early_warning.REGION_SHARE) + int(below_p20 is True)
     return ("calm", "watch", "warning")[met]
 
 
-def _share_date(dates: pd.Series, total: int) -> Optional[pd.Timestamp]:
+def _share_date(dates: pd.Series, total: int) -> pd.Timestamp | None:
     """Дата, когда тревога стоит у >= REGION_SHARE точек (ceil(n/2)-я по порядку), иначе None."""
     need = math.ceil(load_core().early_warning.REGION_SHARE * total)
     ordered = dates.dropna().sort_values()
     return ordered.iloc[need - 1] if len(ordered) >= need else None
 
 
-def point_outcomes(data: RegionData, year: int) -> Tuple[pd.DataFrame, List[Mapping[int, float]]]:
+def point_outcomes(data: RegionData, year: int) -> tuple[pd.DataFrame, list[Mapping[int, float]]]:
     """Те же шаги и соглашения, что в cell_year_outcomes ядра, для одного года и одного правила, но с
     предвычисленными по точкам нормами NDVI. Совпадение с cell_year_outcomes проверено тестом."""
     early = load_core().early_warning
@@ -52,11 +52,11 @@ def point_outcomes(data: RegionData, year: int) -> Tuple[pd.DataFrame, List[Mapp
     return frame, per_point
 
 
-def _event(value: float) -> Optional[bool]:
+def _event(value: float) -> bool | None:
     return None if pd.isna(value) else bool(value == 1.0)
 
 
-def _points(data: RegionData, rows: pd.DataFrame, smai_col: str) -> List[Point]:
+def _points(data: RegionData, rows: pd.DataFrame, smai_col: str) -> list[Point]:
     by_id = rows.set_index("unit")
     return [Point(id=p.id, lat=p.lat, lon=p.lon, smai_alarm=iso(by_id.at[p.id, smai_col]),
                   ndvi_alarm=iso(by_id.at[p.id, "ndvi_alarm_date"]), event=_event(by_id.at[p.id, "event"]))

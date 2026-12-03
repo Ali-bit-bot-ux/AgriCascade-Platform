@@ -1,0 +1,253 @@
+{
+  "latest_season": 2026,
+  "overall": "high",
+  "items": [
+    {
+      "id": "precip_season",
+      "kind": "reanalysis",
+      "source": "power",
+      "period": "2026-05/2026-08",
+      "value": 148.4,
+      "unit": "mm",
+      "reference": 157.4,
+      "z": -0.21,
+      "level": "low"
+    },
+    {
+      "id": "temperature_season",
+      "kind": "reanalysis",
+      "source": "power",
+      "period": "2026-05/2026-08",
+      "value": 20.9,
+      "unit": "°C",
+      "reference": 18.1,
+      "z": 2.55,
+      "level": "high"
+    },
+    {
+      "id": "heat_days",
+      "kind": "reanalysis",
+      "source": "power",
+      "period": "2026-05/2026-08",
+      "value": 45,
+      "unit": "days",
+      "reference": 21.8,
+      "z": 2.13,
+      "threshold_c": 30.0,
+      "level": "high"
+    },
+    {
+      "id": "vegetation",
+      "kind": "observation",
+      "source": "modis",
+      "period": "2026-05-25",
+      "value": 0.595,
+      "unit": "NDVI",
+      "reference": 0.571,
+      "percentile": 56.0,
+      "level": "low"
+    },
+    {
+      "id": "soil_moisture",
+      "kind": "observation",
+      "source": "smap",
+      "period": "2024-04/2024-05",
+      "value": 0.235,
+      "unit": "m3/m3",
+      "ratio": 1.33,
+      "level": "low"
+    },
+    {
+      "id": "drought_frequency",
+      "kind": "statistic",
+      "source": "power",
+      "period": "2002/2026",
+      "value": 0.24,
+      "unit": "share",
+      "every_nth": 4,
+      "dry_years": [
+        2008,
+        2010,
+        2017,
+        2021,
+        2022,
+        2023
+      ],
+      "level": "moderate"
+    },
+    {
+      "id": "model_drought_exposure",
+      "kind": "model",
+      "source": "model",
+      "period": "2021",
+      "value": 6.8,
+      "unit": "%",
+      "crop": "wheat",
+      "level": "low"
+    }
+  ],
+  "thresholds": {
+    "precip_anomaly_moderate": {
+      "path": "model.risk.precip_anomaly_moderate",
+      "value": -0.5,
+      "unit": "σ",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "precip_anomaly_high": {
+      "path": "model.risk.precip_anomaly_high",
+      "value": -1.0,
+      "unit": "σ",
+      "status": "verified",
+      "evidence": "definition",
+      "source": "Постановка задачи хакатона (цифра из текста задания, проверить по первоисточнику)",
+      "url": "TODO: ссылка"
+    },
+    "temperature_anomaly_moderate": {
+      "path": "model.risk.temperature_anomaly_moderate",
+      "value": 1.0,
+      "unit": "σ",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "temperature_anomaly_high": {
+      "path": "model.risk.temperature_anomaly_high",
+      "value": 2.0,
+      "unit": "σ",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "hot_day_threshold_c": {
+      "path": "model.risk.hot_day_threshold_c",
+      "value": 30,
+      "unit": "°C",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "ndvi_percentile_moderate": {
+      "path": "model.risk.ndvi_percentile_moderate",
+      "value": 25,
+      "unit": "перцентиль",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "ndvi_percentile_high": {
+      "path": "model.risk.ndvi_percentile_high",
+      "value": 10,
+      "unit": "перцентиль",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "moisture_ratio_moderate": {
+      "path": "model.risk.moisture_ratio_moderate",
+      "value": 0.9,
+      "unit": "доля медианы",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "moisture_ratio_high": {
+      "path": "model.risk.moisture_ratio_high",
+      "value": 0.75,
+      "unit": "доля медианы",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "drought_share_moderate": {
+      "path": "model.risk.drought_share_moderate",
+      "value": 0.2,
+      "unit": "доля лет",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "drought_share_high": {
+      "path": "model.risk.drought_share_high",
+      "value": 0.3,
+      "unit": "доля лет",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "model_loss_moderate": {
+      "path": "model.risk.model_loss_moderate",
+      "value": 10,
+      "unit": "%",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    },
+    "model_loss_high": {
+      "path": "model.risk.model_loss_high",
+      "value": 25,
+      "unit": "%",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    }
+  },
+  "warnings": [
+    {
+      "code": "ndvi_missing_years",
+      "source": "modis",
+      "params": {
+        "years": [
+          2011,
+          2012
+        ]
+      }
+    },
+    {
+      "code": "smap_bias_2025",
+      "source": "smap",
+      "params": {
+        "from_year": 2025,
+        "years": [
+          2025,
+          2026
+        ]
+      }
+    },
+    {
+      "code": "resolution_power",
+      "source": "power",
+      "params": {}
+    },
+    {
+      "code": "resolution_smap",
+      "source": "smap",
+      "params": {}
+    },
+    {
+      "code": "soil_is_model_map",
+      "source": "soilgrids",
+      "params": {}
+    },
+    {
+      "code": "soil_humus_suspicious",
+      "source": "soilgrids",
+      "params": {
+        "humus_pct": 8.1
+      }
+    }
+  ]
+}

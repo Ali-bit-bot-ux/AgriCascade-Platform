@@ -1,8 +1,9 @@
 """Проверка Phase 12: числа читаются из results.json, в коде не дублируются."""
 
 import json
+from collections.abc import Mapping
 from functools import lru_cache
-from typing import Any, Mapping, Optional
+from typing import Any
 
 from ..errors import CoreUnavailable
 from ..schemas import LeadDays, Skill, Validation
@@ -18,7 +19,7 @@ def _results() -> Mapping[str, Any]:
         raise CoreUnavailable("results.json недоступен.") from exc
 
 
-def _skill(block: Optional[Mapping[str, Any]]) -> Skill:
+def _skill(block: Mapping[str, Any] | None) -> Skill:
     block = block or {}
     ci = block.get("youden_ci95")
     return Skill(precision=block.get("precision"), recall=block.get("recall"),
@@ -26,7 +27,7 @@ def _skill(block: Optional[Mapping[str, Any]]) -> Skill:
                  youden_ci=tuple(ci) if ci else None)
 
 
-def _lead(block: Optional[Mapping[str, Any]], n_events: Optional[int]) -> LeadDays:
+def _lead(block: Mapping[str, Any] | None, n_events: int | None) -> LeadDays:
     block = block or {}
     ci = block.get("ci95")
     return LeadDays(median=block.get("median"), ci=tuple(ci) if ci else None, n=block.get("n"), n_events=n_events)

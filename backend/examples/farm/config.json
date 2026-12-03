@@ -1,0 +1,307 @@
+{
+  "crops": [
+    {
+      "id": "wheat",
+      "name": {
+        "ru": "Пшеница яровая",
+        "kk": "Жаздық бидай",
+        "en": "Spring wheat"
+      },
+      "short": {
+        "ru": "пшеница",
+        "kk": "бидай",
+        "en": "wheat"
+      },
+      "group": "cereal",
+      "nitrogen_fixing": false
+    },
+    {
+      "id": "lentil",
+      "name": {
+        "ru": "Чечевица",
+        "kk": "Жасымық",
+        "en": "Lentil"
+      },
+      "short": {
+        "ru": "чечевица",
+        "kk": "жасымық",
+        "en": "lentil"
+      },
+      "group": "legume",
+      "nitrogen_fixing": true
+    },
+    {
+      "id": "pea",
+      "name": {
+        "ru": "Горох",
+        "kk": "Асбұршақ",
+        "en": "Field pea"
+      },
+      "short": {
+        "ru": "горох",
+        "kk": "асбұршақ",
+        "en": "pea"
+      },
+      "group": "legume",
+      "nitrogen_fixing": true
+    },
+    {
+      "id": "chickpea",
+      "name": {
+        "ru": "Нут",
+        "kk": "Ноқат",
+        "en": "Chickpea"
+      },
+      "short": {
+        "ru": "нут",
+        "kk": "ноқат",
+        "en": "chickpea"
+      },
+      "group": "legume",
+      "nitrogen_fixing": true
+    },
+    {
+      "id": "flax",
+      "name": {
+        "ru": "Лён масличный",
+        "kk": "Майлы зығыр",
+        "en": "Oilseed flax"
+      },
+      "short": {
+        "ru": "лён",
+        "kk": "зығыр",
+        "en": "flax"
+      },
+      "group": "oilseed",
+      "nitrogen_fixing": false
+    },
+    {
+      "id": "rapeseed",
+      "name": {
+        "ru": "Рапс яровой",
+        "kk": "Жаздық рапс",
+        "en": "Spring rapeseed"
+      },
+      "short": {
+        "ru": "рапс",
+        "kk": "рапс",
+        "en": "rapeseed"
+      },
+      "group": "oilseed",
+      "nitrogen_fixing": false
+    },
+    {
+      "id": "sunflower",
+      "name": {
+        "ru": "Подсолнечник",
+        "kk": "Күнбағыс",
+        "en": "Sunflower"
+      },
+      "short": {
+        "ru": "подсолнечник",
+        "kk": "күнбағыс",
+        "en": "sunflower"
+      },
+      "group": "oilseed",
+      "nitrogen_fixing": false
+    },
+    {
+      "id": "fallow",
+      "name": {
+        "ru": "Пар чистый",
+        "kk": "Таза пар",
+        "en": "Bare fallow"
+      },
+      "short": {
+        "ru": "пар",
+        "kk": "пар",
+        "en": "fallow"
+      },
+      "group": "fallow",
+      "nitrogen_fixing": false
+    }
+  ],
+  "regions": [
+    {
+      "id": "akmola",
+      "name": {
+        "ru": "Акмолинская область",
+        "kk": "Ақмола облысы",
+        "en": "Akmola Region"
+      }
+    },
+    {
+      "id": "kostanay",
+      "name": {
+        "ru": "Костанайская область",
+        "kk": "Қостанай облысы",
+        "en": "Kostanay Region"
+      }
+    },
+    {
+      "id": "sko",
+      "name": {
+        "ru": "Северо-Казахстанская область",
+        "kk": "Солтүстік Қазақстан облысы",
+        "en": "North Kazakhstan Region"
+      }
+    },
+    {
+      "id": "pavlodar",
+      "name": {
+        "ru": "Павлодарская область",
+        "kk": "Павлодар облысы",
+        "en": "Pavlodar Region"
+      }
+    }
+  ],
+  "priorities": [
+    {
+      "id": "max_income",
+      "name": {
+        "ru": "Максимальный доход",
+        "kk": "Барынша жоғары табыс",
+        "en": "Maximise income"
+      },
+      "weights": {
+        "income": 0.5,
+        "risk": 0.2,
+        "soil": 0.15,
+        "water": 0.15
+      }
+    },
+    {
+      "id": "save_moisture",
+      "name": {
+        "ru": "Сохранение влаги",
+        "kk": "Ылғалды сақтау",
+        "en": "Conserve moisture"
+      },
+      "weights": {
+        "income": 0.15,
+        "risk": 0.25,
+        "soil": 0.15,
+        "water": 0.45
+      }
+    },
+    {
+      "id": "restore_soil",
+      "name": {
+        "ru": "Восстановление почвы",
+        "kk": "Топырақты қалпына келтіру",
+        "en": "Restore soil"
+      },
+      "weights": {
+        "income": 0.2,
+        "risk": 0.15,
+        "soil": 0.5,
+        "water": 0.15
+      }
+    },
+    {
+      "id": "minimize_risk",
+      "name": {
+        "ru": "Минимальный риск засухи",
+        "kk": "Құрғақшылық тәуекелі ең аз",
+        "en": "Minimise drought risk"
+      },
+      "weights": {
+        "income": 0.2,
+        "risk": 0.45,
+        "soil": 0.15,
+        "water": 0.2
+      }
+    },
+    {
+      "id": "balanced",
+      "name": {
+        "ru": "Баланс экономики и экологии",
+        "kk": "Экономика мен экология теңгерімі",
+        "en": "Balance economics and environment"
+      },
+      "weights": {
+        "income": 0.25,
+        "risk": 0.25,
+        "soil": 0.25,
+        "water": 0.25
+      }
+    }
+  ],
+  "default_variants": [
+    {
+      "id": "wheat_mono",
+      "name": {
+        "ru": "Как сейчас: пшеница",
+        "kk": "Қазіргідей: бидай",
+        "en": "Current practice: wheat"
+      },
+      "crops": [
+        "wheat",
+        "wheat",
+        "wheat",
+        "wheat"
+      ]
+    },
+    {
+      "id": "lentil_flax",
+      "name": {
+        "ru": "С чечевицей и льном",
+        "kk": "Жасымық пен зығырмен",
+        "en": "With lentil and flax"
+      },
+      "crops": [
+        "wheat",
+        "lentil",
+        "wheat",
+        "flax"
+      ]
+    },
+    {
+      "id": "pea_rapeseed_fallow",
+      "name": {
+        "ru": "С горохом, рапсом и паром",
+        "kk": "Асбұршақ, рапс және пармен",
+        "en": "With pea, rapeseed and fallow"
+      },
+      "crops": [
+        "wheat",
+        "pea",
+        "rapeseed",
+        "fallow"
+      ]
+    },
+    {
+      "id": "chickpea_sunflower",
+      "name": {
+        "ru": "С нутом и подсолнечником",
+        "kk": "Ноқат пен күнбағыспен",
+        "en": "With chickpea and sunflower"
+      },
+      "crops": [
+        "wheat",
+        "chickpea",
+        "sunflower",
+        "wheat"
+      ]
+    }
+  ],
+  "horizon": {
+    "default_years": 4,
+    "min_years": 3,
+    "max_years": 5
+  },
+  "history": {
+    "min_years": 3,
+    "max_years": 5
+  },
+  "season_months": [
+    5,
+    6,
+    7,
+    8
+  ],
+  "presowing_months": [
+    4,
+    5
+  ]
+}

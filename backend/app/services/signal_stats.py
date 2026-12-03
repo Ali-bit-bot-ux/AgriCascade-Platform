@@ -1,6 +1,6 @@
 """Сводки по области для сигнала: SMAI по декадам, z-оценки NDVI, осадки. Формулы - из ядра."""
 
-from typing import Iterable, List, Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 
 import numpy as np
 import pandas as pd
@@ -27,7 +27,7 @@ def _quartiles(values: Sequence[float], digits: int = 3) -> tuple:
             num(np.percentile(arr, 75), digits))
 
 
-def smai_rows(year: int, per_point: Sequence[Mapping[int, float]]) -> List[SmaiRow]:
+def smai_rows(year: int, per_point: Sequence[Mapping[int, float]]) -> list[SmaiRow]:
     """Строки по декадам окна: медиана и квартили SMAI по точкам, у которых декада определена."""
     early = load_core().early_warning
     rows = []
@@ -52,7 +52,7 @@ def _ndvi_z(early, frame: pd.DataFrame, pivot: pd.DataFrame, year: int, base_yea
     return out
 
 
-def ndvi_rows(data: RegionData, year: int, base_years: Iterable[int]) -> List[NdviRow]:
+def ndvi_rows(data: RegionData, year: int, base_years: Iterable[int]) -> list[NdviRow]:
     early = load_core().early_warning
     start, end = window_bounds(year)
     by_composite: dict = {}

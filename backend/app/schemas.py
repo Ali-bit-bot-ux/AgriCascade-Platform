@@ -1,6 +1,6 @@
 """Схемы ответов и запросов: ровно контракт docs/CONTRACT.md, лишних полей нет."""
 
-from typing import Annotated, List, Literal, Optional, Tuple
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -55,68 +55,68 @@ class Crop(Model):
     id: str
     name: I18n
     type: I18n
-    risk_soil_ids: List[str]
-    optimal_soil_ids: List[str]
-    stages: List[Stage]
+    risk_soil_ids: list[str]
+    optimal_soil_ids: list[str]
+    stages: list[Stage]
 
 
 class Catalog(Model):
-    regions: List[Region]
-    years: Tuple[int, int]
-    soils: List[Soil]
-    crops: List[Crop]
+    regions: list[Region]
+    years: tuple[int, int]
+    soils: list[Soil]
+    crops: list[Crop]
 
 
 # --- signal -------------------------------------------------------------------
 class Rule(Model):
     threshold: Num
     dekads: int
-    window: Tuple[str, str]
+    window: tuple[str, str]
 
 
 class SmaiRow(Model):
     period: int
     end: str
-    median: Optional[Num]
-    p25: Optional[Num]
-    p75: Optional[Num]
+    median: Num | None
+    p25: Num | None
+    p75: Num | None
     n_points: int
 
 
 class NdviRow(Model):
     start: str
     end: str
-    median_z: Optional[Num]
-    p25_z: Optional[Num]
-    p75_z: Optional[Num]
+    median_z: Num | None
+    p25_z: Num | None
+    p75_z: Num | None
     n_points: int
 
 
 class Precip(Model):
-    may_june_mm: Optional[Num]
-    percentile_vs_other_years: Optional[Num]
-    below_p20: Optional[bool]
+    may_june_mm: Num | None
+    percentile_vs_other_years: Num | None
+    below_p20: bool | None
 
 
 class Alarm(Model):
     smai_share: Num
-    smai_date: Optional[str]
+    smai_date: str | None
     ndvi_share: Num
-    ndvi_date: Optional[str]
+    ndvi_date: str | None
 
 
 class Outcome(Model):
-    event_share: Optional[Num]
-    event: Optional[bool]
+    event_share: Num | None
+    event: bool | None
 
 
 class Point(Model):
     id: str
     lat: Num
     lon: Num
-    smai_alarm: Optional[str]
-    ndvi_alarm: Optional[str]
-    event: Optional[bool]
+    smai_alarm: str | None
+    ndvi_alarm: str | None
+    event: bool | None
 
 
 class Signal(Model):
@@ -124,34 +124,34 @@ class Signal(Model):
     year: int
     rule: Rule
     points_total: int
-    smai: List[SmaiRow]
-    ndvi: List[NdviRow]
+    smai: list[SmaiRow]
+    ndvi: list[NdviRow]
     precip: Precip
     alarm: Alarm
     outcome: Outcome
-    points: List[Point]
+    points: list[Point]
     verdict: Literal["warning", "watch", "calm"]
 
 
 # --- validation ---------------------------------------------------------------
 class Skill(Model):
-    precision: Optional[Num]
-    recall: Optional[Num]
-    false_alarm_rate: Optional[Num]
-    youden: Optional[Num]
-    youden_ci: Optional[Tuple[Num, Num]]
+    precision: Num | None
+    recall: Num | None
+    false_alarm_rate: Num | None
+    youden: Num | None
+    youden_ci: tuple[Num, Num] | None
 
 
 class LeadDays(Model):
-    median: Optional[Num]
-    ci: Optional[Tuple[Num, Num]]
-    n: Optional[int]
-    n_events: Optional[int]
+    median: Num | None
+    ci: tuple[Num, Num] | None
+    n: int | None
+    n_events: int | None
 
 
 class Validation(Model):
     points: int
-    years: Tuple[int, int]
+    years: tuple[int, int]
     hypothesis_supported: bool
     smai: Skill
     precip: Skill
@@ -164,7 +164,7 @@ class AdviceRequest(BaseModel):
 
     crop_id: str
     soil_id: str
-    stage_index: Optional[int] = Field(default=None, ge=0)
+    stage_index: int | None = Field(default=None, ge=0)
     lang: Lang
 
 
@@ -185,36 +185,36 @@ class Practice(Model):
     horizon: Horizon
     effect: str
     protocol: str
-    limitations: Optional[str]
+    limitations: str | None
     evidence: Evidence
-    reference_ids: List[str]
+    reference_ids: list[str]
 
 
 class Reference(Model):
     id: str
     title: str
     authors: str
-    year: Optional[int]
+    year: int | None
     journal: str
-    url: Optional[str]
+    url: str | None
     access: Literal["abstract", "full_text", "metadata_only"]
     finding: str
 
 
 class Actions(Model):
-    emergency: List[str]
-    season: List[str]
-    strategic: List[str]
+    emergency: list[str]
+    season: list[str]
+    strategic: list[str]
 
 
 class Advice(Model):
     crop: Named
     soil: Named
     soil_fit: Literal["optimal", "risk", "neutral"]
-    stage_warning: Optional[str]
+    stage_warning: str | None
     match: Literal["exact", "soil_only", "template"]
     evidence: Evidence
     risk_mechanism: str
     actions: Actions
-    practices: List[Practice]
-    references: List[Reference]
+    practices: list[Practice]
+    references: list[Reference]

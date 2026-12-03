@@ -1,0 +1,10 @@
+# Конфигурация ruff из nispvl (backend/pyproject.toml), правила без изменений; действует на app/farm.
+line-length = 110
+target-version = "py311"
+
+[lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B023", "B008", "B905", "E731", "E741"]
+
+[lint.per-file-ignores]
+"*" = ["E402"]

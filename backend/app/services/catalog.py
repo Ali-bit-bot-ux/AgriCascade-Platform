@@ -1,8 +1,9 @@
 """Каталог (области, годы, почвы, культуры) и health из датасета ядра."""
 
 import json
+from collections.abc import Mapping
 from functools import lru_cache
-from typing import Any, Mapping
+from typing import Any
 
 from ..core import load_core
 from ..errors import CoreUnavailable

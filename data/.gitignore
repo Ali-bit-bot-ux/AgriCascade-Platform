@@ -1,0 +1,5 @@
+app.db
+app.db-*
+cache/*
+!cache/.gitkeep
+retro/

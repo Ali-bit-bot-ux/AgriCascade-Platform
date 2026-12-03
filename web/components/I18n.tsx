@@ -7,17 +7,26 @@ import { contentLang } from "@/lib/entities";
 
 type Value = {
   lang: Lang;
+  setLang: (lang: Lang) => void;
   contentLang: "ru" | "kk";
   t: T;
   fmt: Formatter;
 };
 const Context = createContext<Value | null>(null);
 
-export function I18nProvider({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+export function I18nProvider({
+  lang,
+  setLang,
+  children,
+}: {
+  lang: Lang;
+  setLang: (lang: Lang) => void;
+  children: React.ReactNode;
+}) {
   const value = useMemo<Value>(() => {
     const t = makeT(lang);
-    return { lang, contentLang: contentLang(lang), t, fmt: makeFormat(lang, t("noData")) };
-  }, [lang]);
+    return { lang, setLang, contentLang: contentLang(lang), t, fmt: makeFormat(lang, t("noData")) };
+  }, [lang, setLang]);
   return <Context.Provider value={value}>{children}</Context.Provider>;
 }
 
