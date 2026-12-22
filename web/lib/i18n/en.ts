@@ -1,10 +1,12 @@
 import type { Dict } from "./types";
 import { farmEn } from "./farm.en";
 import { rotationEn } from "./rotation.en";
+import { timeEn } from "./time.en";
 
 export const en: Dict = {
   ...farmEn,
   ...rotationEn,
+  ...timeEn,
   brand: "AgriCascade",
   brandSub: "Drought signal",
   language: "Language",

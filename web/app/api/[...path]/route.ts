@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 
 const upstream = (process.env.AGRICASCADE_API_URL ?? "http://127.0.0.1:8010").replace(/\/+$/, "");
 const allowed: Record<string, readonly string[]> = {
-  GET: ["health", "catalog", "signal", "validation"],
+  GET: ["health", "catalog", "signal", "time-machine", "validation"],
   POST: ["advice"],
 };
 

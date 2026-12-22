@@ -83,3 +83,27 @@
 - `event` точки: максимум NDVI за 25 июня – 15 августа ниже среднего других лет этой точки более чем на 1 σ. `event_share` — доля таких точек; `event` области — доля ≥ 50 %.
 - Доли тревог считаются от `points_total`.
 - Коды ошибок: `unknown_region`, `unknown_year`, `unknown_crop`, `unknown_soil`, `unknown_stage`, `invalid_input`, `not_found`, `method_not_allowed`, `data_unavailable`, `internal_error`; у веб-прокси ещё `upstream_unavailable`.
+
+## GET /api/time-machine
+Экран «Машина времени» (`/time-machine`): сезоны 2021–2024 одним ответом, без параметров.
+```json
+{
+  "baseline": [2015, 2020],
+  "rule": {"threshold": -1.5, "dekads": 1},
+  "seasons": [{
+    "year": 2021, "window": ["2021-05-21", "2021-07-31"],
+    "first_possible": {"smai": "2021-05-31", "ndvi": "2021-06-09"}, "rain_date": "2021-06-30",
+    "total": {"points": 160, "smai_alarms": 153, "smai_share": 0.956, "smai_date": "2021-06-10",
+              "ndvi_alarms": 140, "ndvi_share": 0.875, "ndvi_date": "2021-07-11",
+              "bad_points": 89, "judged_points": 160, "bad_share": 0.556, "false_alarms": 71, "missed": 7, "rain_share": 0.806,
+              "lead": {"median": 15, "p25": -1, "p75": 25, "n": 133, "earlier_share": 0.729}},
+    "regions": [{"region": "sko", "stats": {}}],
+    "points": [{"id": "sko_00", "region": "sko", "lat": 53.64, "lon": 69.8, "smai_alarm": "2021-05-31", "ndvi_alarm": null, "event": true}]
+  }]
+}
+```
+- Норма строго 2015–2020 и для влажности, и для NDVI, и для плохого сезона. Показанный год в неё не входит. Правило отличается от `/api/signal`, поэтому даты там другие.
+- `smai_date`, `ndvi_date`: медиана среди сработавших точек; `null`, если сработало меньше половины. В `/api/signal` другое определение (дата, когда тревога стоит у половины всех точек).
+- `lead`: по точкам, где сработали обе тревоги; меньше 10 таких точек — `null`. Минус: почва опоздала.
+- `false_alarms`: тревога по почве без плохого сезона; `missed`: плохой сезон без тревоги по почве. `rain_share`: правило по осадкам, известно только 30 июня.
+- Интерфейс показывает СКО только вместе с общей медианой, а блок ошибок (Павлодар и Акмола, 2021) виден всегда.

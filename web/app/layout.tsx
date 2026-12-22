@@ -3,6 +3,7 @@ import "@fontsource-variable/noto-sans/wght.css";
 import "./globals.css";
 import "./farm.css";
 import "./rotation.css";
+import "./time.css";
 import { Providers } from "@/components/Providers";
 
 export const metadata: Metadata = {

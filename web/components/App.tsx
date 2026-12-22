@@ -15,9 +15,9 @@ import { Passport } from "./Passport";
 import { SignalStep } from "./SignalStep";
 import { AdviceStep } from "./AdviceStep";
 
-export function App() {
+export function App({ initialStep = 1 }: { initialStep?: Step }) {
   const { t, lang, contentLang } = useI18n();
-  const [step, setStep] = useState<Step>(1);
+  const [step, setStep] = useState<Step>(initialStep);
   const [selection, setSelection] = useState<Selection>(emptySelection);
   const openTrust = useTrust();
   const catalog = useRemote(catalogSchema, "/api/catalog");

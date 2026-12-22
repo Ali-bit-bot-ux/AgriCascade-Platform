@@ -50,6 +50,10 @@ def test_signals_are_clean(get_json):
             _assert_clean(get_json(f"/api/signal?region={region}&year={year}")[1], (region, year), numbers=False)
 
 
+def test_time_machine_is_clean(get_json):
+    _assert_clean(get_json("/api/time-machine")[1], "time-machine", numbers=False)
+
+
 def test_advice_is_clean(post_json):
     crops = [c["id"] for c in load_dataset("crops.json")]
     soils = [s["id"] for s in load_dataset("soils.json")]

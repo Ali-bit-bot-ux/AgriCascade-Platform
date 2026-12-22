@@ -18,6 +18,7 @@ CASES = (
     ("catalog.json", "GET", "/api/catalog", None),
     ("signal_sko_2021.json", "GET", "/api/signal?region=sko&year=2021", None),
     ("signal_akmola_2024.json", "GET", "/api/signal?region=akmola&year=2024", None),
+    ("time_machine.json", "GET", "/api/time-machine", None),
     ("validation.json", "GET", "/api/validation", None),
     ("advice_spring_wheat_chestnut_dark_light_ru.json", "POST", "/api/advice", ADVICE),
 )
@@ -29,7 +30,8 @@ def main() -> None:
     for name, method, url, payload in CASES:
         response = client.request(method, url, json=payload)
         response.raise_for_status()
-        (OUT / name).write_text(json.dumps(response.json(), ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        indent = None if name == "time_machine.json" else 2  # 640 точек: одной строкой
+        (OUT / name).write_text(json.dumps(response.json(), ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
         print(name, len(response.content), "bytes")
 
 

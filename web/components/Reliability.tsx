@@ -10,9 +10,11 @@ import { ErrorBox, Loading } from "./Status";
 export function Reliability({
   validation,
   onMore,
+  note,
 }: {
   validation: Remote<Validation>;
   onMore: () => void;
+  note?: (v: Validation) => string; // replaces the remark about the verdict on pages that show none
 }) {
   const { t, fmt } = useI18n();
   const v = validation.data;
@@ -27,6 +29,7 @@ export function Reliability({
       {validation.status === "error" && (
         <ErrorBox onRetry={validation.retry} message={t("reliabilityError")} />
       )}
+      {v && note && <p style={{ marginBottom: 8 }}>{note(v)}</p>}
       {v && (
         <ul>
           {falsePer100 !== null && (
@@ -51,12 +54,14 @@ export function Reliability({
           </li>
         </ul>
       )}
-      <ul style={{ marginTop: 8 }}>
-        <li>
-          <ChevronRight size={16} aria-hidden="true" />
-          {t("reliabilityVerdict")}
-        </li>
-      </ul>
+      {!note && (
+        <ul style={{ marginTop: 8 }}>
+          <li>
+            <ChevronRight size={16} aria-hidden="true" />
+            {t("reliabilityVerdict")}
+          </li>
+        </ul>
+      )}
       <button type="button" className="link" onClick={onMore}>
         {t("reliabilityMore")}
         <ChevronRight aria-hidden="true" />

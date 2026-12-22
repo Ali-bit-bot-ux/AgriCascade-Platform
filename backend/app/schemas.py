@@ -158,6 +158,73 @@ class Validation(Model):
     lead_days: LeadDays
 
 
+# --- time machine -------------------------------------------------------------
+class SeasonLead(Model):
+    median: Num | None
+    p25: Num | None
+    p75: Num | None
+    n: int
+    earlier_share: Num | None
+
+
+class SeasonStats(Model):
+    points: int
+    smai_alarms: int
+    smai_share: Num
+    smai_date: str | None
+    ndvi_alarms: int
+    ndvi_share: Num
+    ndvi_date: str | None
+    bad_points: int
+    judged_points: int
+    bad_share: Num | None
+    false_alarms: int
+    missed: int
+    rain_share: Num | None
+    lead: SeasonLead
+
+
+class SeasonRegion(Model):
+    region: str
+    stats: SeasonStats
+
+
+class SeasonPoint(Model):
+    id: str
+    region: str
+    lat: Num
+    lon: Num
+    smai_alarm: str | None
+    ndvi_alarm: str | None
+    event: bool | None
+
+
+class FirstPossible(Model):
+    smai: str
+    ndvi: str | None
+
+
+class Season(Model):
+    year: int
+    window: tuple[str, str]
+    first_possible: FirstPossible
+    rain_date: str
+    total: SeasonStats
+    regions: list[SeasonRegion]
+    points: list[SeasonPoint]
+
+
+class SeasonRule(Model):
+    threshold: Num
+    dekads: int
+
+
+class TimeMachine(Model):
+    baseline: tuple[int, int]
+    rule: SeasonRule
+    seasons: list[Season]
+
+
 # --- advice -------------------------------------------------------------------
 class AdviceRequest(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True)

@@ -1,5 +1,6 @@
 """Приложение FastAPI. Запуск: uvicorn app.main:app --host 127.0.0.1 --port 8010 (из backend/)."""
 
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
@@ -11,7 +12,15 @@ from .farm.main import warm_up as farm_warm_up
 from .routes import router
 from .services.catalog import REGION_IDS
 from .services.signal_data import raw_frames, region_data
+from .services.time_machine import build_time_machine
 from .settings import get_settings
+
+
+def _warm_time_machine() -> None:
+    try:
+        build_time_machine()
+    except ApiError:
+        pass  # нет данных: ручка сама ответит 503
 
 
 @asynccontextmanager
@@ -24,6 +33,8 @@ async def lifespan(_: FastAPI):
     except ApiError:
         pass
     farm_warm_up()
+    # Около 7 секунд расчёта: в фоне, чтобы сервер начал отвечать сразу.
+    threading.Thread(target=_warm_time_machine, name="time-machine-warm-up", daemon=True).start()
     yield
 
 

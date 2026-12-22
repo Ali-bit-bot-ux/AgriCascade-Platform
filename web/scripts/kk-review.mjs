@@ -16,7 +16,7 @@ const rows = Object.keys(ru).map((key) => `| \`${key}\` | ${cell(ru[key])} | ${c
 const text = `# Kazakh strings for native review
 
 All interface texts in Kazakh were written without a native speaker. Please check grammar, terms
-and tone (plain, short, no hype). Edit \`kk.ts\`, \`farm.kk.ts\` or \`rotation.kk.ts\` in \`lib/i18n\`, then run \`npm run kk-review\` to refresh this file.
+and tone (plain, short, no hype). Edit \`kk.ts\`, \`farm.kk.ts\`, \`rotation.kk.ts\` or \`time.kk.ts\` in \`lib/i18n\`, then run \`npm run kk-review\` to refresh this file.
 
 Terms to confirm first: SMAI and NDVI are kept as Latin abbreviations; "декада" is written as "декада";
 "дабыл" is used for "alarm"; "нүкте" for "point"; "егіс" for "crops in the field".

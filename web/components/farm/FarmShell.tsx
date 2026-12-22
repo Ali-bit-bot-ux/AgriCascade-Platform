@@ -5,8 +5,8 @@ import { Header } from "../Header";
 import { useTrust } from "../Providers";
 import { AuthProvider } from "./AuthProvider";
 
-// Frame of every "My fields" page: skip link, header with the session menu, content, footer.
-function Frame({ children }: { children: React.ReactNode }) {
+// Frame of the "My fields" pages and the time machine: skip link, header with the session menu, content, footer.
+export function Frame({ children }: { children: React.ReactNode }) {
   const { t, lang } = useI18n();
   const openTrust = useTrust();
   return (

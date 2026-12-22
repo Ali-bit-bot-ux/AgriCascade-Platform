@@ -41,8 +41,11 @@ export function Header() {
       </div>
       <div className="wrap mainnav-row">
         <nav className="mainnav" aria-label={t("navLabel")}>
-          <Link href="/" aria-current={path === "/" ? "page" : undefined}>
+          <Link href="/" aria-current={path === "/" || path === "/advice" ? "page" : undefined}>
             {t("navSignal")}
+          </Link>
+          <Link href="/time-machine" aria-current={path === "/time-machine" ? "page" : undefined}>
+            {t("navTime")}
           </Link>
           <Link href="/fields" aria-current={onFields ? "page" : undefined}>
             {t("navFields")}

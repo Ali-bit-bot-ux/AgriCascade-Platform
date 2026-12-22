@@ -1,0 +1,173 @@
+/* "Time machine": two maps of alarms, the season slider and the tables. Same tokens as globals.css. */
+.tm-title {
+  font-size: clamp(24px, 2.1vw, 31px);
+  font-weight: 650;
+}
+.tm-bar {
+  display: grid;
+  gap: 16px;
+  padding: 18px 22px;
+}
+.tm-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tm-years label {
+  position: relative;
+  cursor: pointer;
+}
+.tm-years input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.tm-years span {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 44px;
+  padding: 9px 15px;
+  border: 1px solid #b7c8b6;
+  border-radius: 9px;
+  background: #fcfdfb;
+}
+.tm-years small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.tm-years input:checked + span {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+.tm-years input:checked + span small {
+  color: #e4efe0;
+}
+.tm-years input:focus-visible + span {
+  outline: 3px solid #bc842c;
+  outline-offset: 3px;
+}
+.tm-control {
+  display: grid;
+  grid-template-columns: auto 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px 20px;
+}
+.tm-control .primary {
+  min-width: 142px;
+}
+.tm-date {
+  font-size: 25px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.tm-slider input {
+  display: block;
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.tm-months {
+  position: relative;
+  height: 20px;
+  margin: 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tm-months span {
+  position: absolute;
+  white-space: nowrap;
+}
+.tm-map h3 {
+  margin-bottom: 2px;
+}
+.tm-count {
+  margin-bottom: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.tm-map > svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f2f4ea;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.tm-map text {
+  font-family: inherit;
+  font-size: 15px;
+  fill: #20382b;
+}
+.tm-map tspan {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.tm-dot {
+  fill: #fff;
+  stroke: #6f8a76;
+  stroke-width: 1.6;
+  transition:
+    fill 0.25s,
+    r 0.25s;
+}
+.tm-dot.lit {
+  fill: #9b2c1f;
+  stroke: #5e150c;
+}
+.tm-legend {
+  margin-top: 0;
+}
+.tm-note {
+  margin-top: 10px;
+}
+.tm-table {
+  min-width: 660px;
+}
+.tm-table tr[data-region="all"] > *,
+.tm-table tr[aria-current="true"] > * {
+  background: #e8f1e4;
+  font-weight: 650;
+}
+.tm-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.tm-wrong h4 {
+  margin: 12px 0 4px;
+  letter-spacing: -0.01em;
+}
+.tm-wrong h3 {
+  margin-bottom: 2px;
+}
+.tm-wrong-year {
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .tm-bar {
+    padding: 16px;
+  }
+  .tm-years label {
+    flex: 1 1 40%;
+  }
+  .tm-years span {
+    justify-content: center;
+    padding: 9px 8px;
+  }
+  .tm-control {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .tm-slider {
+    grid-column: 1/-1;
+  }
+  .tm-map text {
+    font-size: 21px;
+  }
+}
