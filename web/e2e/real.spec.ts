@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 import { dictionaries } from "../lib/i18n";
 
@@ -55,6 +56,10 @@ test("demo, tabs, create, edit and delete against the real API", async ({ page }
   await page.getByRole("button", { name: ru.rotOpenNamed.replace("{name}", "План E2E") }).click();
   await expect(page.getByTestId("saved-open")).toContainText("План E2E", { timeout: 30_000 });
   await expect(page.locator(".rot-card")).toHaveCount(5);
+  for (const [name, magic] of [[ru.repPdf, "%PDF"], [ru.repXlsx, "PK"]] as const) {
+    const [file] = await Promise.all([page.waitForEvent("download", { timeout: 60_000 }), page.getByRole("button", { name }).click()]);
+    expect(readFileSync(await file.path()).subarray(0, magic.length).toString()).toBe(magic);
+  }
   await page.getByRole("button", { name: ru.rotDeleteNamed.replace("{name}", "План E2E") }).click();
   await page.getByRole("dialog").getByRole("button", { name: ru.rotDelete }).click();
   await expect(page.getByTestId("saved-run")).toHaveCount(before);

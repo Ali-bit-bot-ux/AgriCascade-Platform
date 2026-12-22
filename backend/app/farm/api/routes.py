@@ -127,8 +127,7 @@ async def report_pdf(req: ReportRequest) -> Response:
 
 
 def report_filename(lang: str, ext: str, field_name: str = "") -> str:
-    base = {"ru": "agro-sevooborot-report", "kk": "agro-auyspaly-egis-esep", "en": "agro-sevooborot-report"}.get(lang, "agro-sevooborot-report")
-    return f"{base}.{ext}"
+    return f"agricascade-report-{lang}.{ext}"
 
 
 @router.get("/demo")

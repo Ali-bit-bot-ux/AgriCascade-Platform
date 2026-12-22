@@ -141,6 +141,9 @@
   min-width: 260px;
   overflow-wrap: anywhere;
 }
+.rot-report {
+  margin: 14px 0 12px;
+}
 .rot-save {
   display: flex;
   align-items: end;

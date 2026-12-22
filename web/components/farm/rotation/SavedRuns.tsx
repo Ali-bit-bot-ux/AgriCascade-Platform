@@ -19,11 +19,13 @@ type Props = {
   config: FarmConfig;
   // Request that stores the current settings under a title; null while a saved run is open.
   makeBody: ((title: string) => unknown) | null;
+  // False while the settings give no result, so an empty calculation cannot be stored.
+  canSave: boolean;
   onOpen: (id: number) => void;
   onDeleted: (id: number) => void;
 };
 
-export function SavedRuns({ fieldId, config, makeBody, onOpen, onDeleted }: Props) {
+export function SavedRuns({ fieldId, config, makeBody, canSave, onOpen, onDeleted }: Props) {
   const { t } = useI18n();
   const { text } = useNames(config);
   const savedDate = useSavedDate();
@@ -79,7 +81,7 @@ export function SavedRuns({ fieldId, config, makeBody, onOpen, onDeleted }: Prop
             placeholder={t("rotSavePlaceholder")}
             onChange={setTitle}
           />
-          <button type="submit" className="primary" disabled={busy}>
+          <button type="submit" className="primary" disabled={busy || !canSave}>
             <Save aria-hidden="true" />
             {t("rotSave")}
           </button>
@@ -102,7 +104,7 @@ export function SavedRuns({ fieldId, config, makeBody, onOpen, onDeleted }: Prop
                 <span className="small">
                   {t("rotSavedLine", {
                     date: savedDate(x.created_at),
-                    priority: priority(x.summary.priority),
+                    priority: x.summary.weights_custom ? t("rotWeightsOwn") : priority(x.summary.priority),
                     years: x.summary.horizon_years,
                     best: x.summary.best_variant_name ? text(x.summary.best_variant_name) : t("rotOwnTitle"),
                   })}

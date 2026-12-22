@@ -31,7 +31,7 @@ from reportlab.platypus import (
     TableStyle,
 )
 
-from ..analytics import scenario_exposure
+from ..analytics import scenario_exposure, smap_policy
 from ..data_sources import modis as modis_mod
 from ..data_sources.registry import source_catalog
 from ..model.explain import DECIMAL_POINT, NBSP, fmt_int, fmt_num, years_phrase
@@ -77,7 +77,7 @@ def _styles() -> dict[str, ParagraphStyle]:
         "bullet": ParagraphStyle("bullet", parent=base, leftIndent=10, bulletIndent=0, spaceAfter=2),
         "callout": ParagraphStyle("callout", parent=base, fontName=FONT_BOLD, fontSize=8.8, leading=12, textColor=AMBER,
                                   backColor=colors.HexColor("#FEF6E7"), borderPadding=6, borderColor=colors.HexColor("#F3D9A4"),
-                                  borderWidth=0.6, spaceBefore=4, spaceAfter=6),
+                                  borderWidth=0.6, spaceBefore=11, spaceAfter=11),
     }
 
 
@@ -138,6 +138,14 @@ def _logo(canvas, x, y, size, light=True) -> None:
     canvas.restoreState()
 
 
+def param_label(path: str, t: dict, crop_name) -> str:
+    """Название параметра модели вместо пути: ``crops.lentil.price_kzt_t`` -> «чечевица: Цена»."""
+    parts = path.split(".")
+    label = t.get(f"par_{parts[-1]}", parts[-1])
+    crop_id = parts[1] if parts[0] == "crops" else parts[1].partition("_after_")[2] if parts[0] == "predecessors" else ""
+    return f"{crop_name(crop_id)}: {label}" if crop_id in get_rules().crops else label
+
+
 def _name(v: dict, lang: str, t: dict) -> str:
     n = v.get("name")
     if isinstance(n, dict):
@@ -184,13 +192,22 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
     base = next((v for v in variants if v["id"] == c.get("baseline_variant_id")), variants[0])
     story.append(_p(t["s_summary"], st["h1"]))
     priority_name = t["custom_priority"] if c.get("weights_custom") else c["priority_name"][lang]
+    best = by_id[c["best_variant_id"]]
+    is_best = sel["id"] == best["id"]
+    s_sel = t["s_recommended"] if is_best else t["s_selected"]
+    intro = (t["recommended_intro"].format(name=_name(sel, lang, t), score=fmt_num(sel["weighted_score"], 2)) if is_best else
+             t["selected_intro"].format(name=_name(sel, lang, t), score=fmt_num(sel["weighted_score"], 2),
+                                        best=_name(best, lang, t), best_score=fmt_num(best["weighted_score"], 2)))
+    price_range = {"low": fmt_int(sel["economics"]["margin_price_minus20_kzt_ha"]), "high": fmt_int(sel["economics"]["margin_price_plus20_kzt_ha"])}
     margin_diff = sel["economics"]["gross_margin_kzt_ha"] - base["economics"]["gross_margin_kzt_ha"]
     risk_high = [i for i in risk["items"] if i["level"] == "high"]
     bullets = [
-        t["recommended_intro"].format(name=_name(sel, lang, t), score=fmt_num(sel["weighted_score"], 2)),
+        intro,
         t["weights_text"].format(priority=priority_name, **{k: round(v * 100) for k, v in weights.items()}),
         f"{t['col_margin'].format(n=yp)}: {fmt_int(sel['economics']['gross_margin_kzt_ha'])} "
         f"({'+' if margin_diff >= 0 else '−'}{fmt_int(abs(margin_diff))} — {_name(base, lang, t)}).",
+        t["price_range_text"].format(**price_range),
+        t["limitations"][0],
         t["water_text"].format(n=len(d["dry_years"]), total=(d["window"] or {}).get("n_years"), from_year=(d["window"] or {}).get("from"),
                                to_year=(d["window"] or {}).get("to"), years=", ".join(map(str, d["dry_years"])) or "—",
                                stock=fmt_num(c["conditions"]["stock_normal"], 0),
@@ -227,7 +244,7 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
         rows.append((t["soil_user"], t["soil_user_value"].format(
             humus=fmt_num(soil_user.get("humus_pct"), 1) if soil_user.get("humus_pct") is not None else "—",
             ph=fmt_num(soil_user.get("ph"), 1) if soil_user.get("ph") is not None else "—",
-            texture=soil_user.get("texture") or "—", year=soil_user.get("survey_year") or "—")))
+            texture=t[f"texture_{soil_user['texture']}"] if soil_user.get("texture") else "—", year=soil_user.get("survey_year") or "—")))
     soil = a["soil"]["summary"]
     if soil:
         top = soil["topsoil"]
@@ -242,7 +259,7 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
         dates = sorted(m["rasters"])
         best_date = max(dates[-10:], key=lambda dt: sum(v for v in m["rasters"][dt] if v is not None))
         png = charts.field_map(field["geometry"], m["grid"], m["rasters"][best_date], m.get("field_mask"), modis_mod.pixel_polygon, labels)
-        story += [Spacer(1, 3 * mm), _img(png, 128 * mm), _p(t["map_caption"].format(date=best_date), st["small"])]
+        story.append(KeepTogether([Spacer(1, 3 * mm), _img(png, 112 * mm), _p(t["map_caption"].format(date=best_date), st["small"])]))
     else:
         story += [Spacer(1, 3 * mm), _img(charts.field_map(field["geometry"], None, None, None, None, labels), 110 * mm)]
 
@@ -264,8 +281,6 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
         drows.append([_p(meta["title"], st["cellb"]), _p(meta["used_for"][lang], st["cell"]), _p(periods[sid], st["cell"]),
                       _p(meta["spatial_resolution"][lang], st["cell"]), _p(t.get(f"origin_{o}", t["origin_none"]) if o else t["origin_none"], st["cell"])])
     story.append(_table(drows, [30 * mm, 36 * mm, 30 * mm, 56 * mm, 24 * mm]))
-    story.append(Spacer(1, 2 * mm))
-    story.append(_p(cat["gpm"]["limitations"][lang], st["small"]))
 
     # ================================================================ 3. вегетация
     story += [CondPageBreak(90 * mm), _p(f"3. {t['s_vegetation']}", st["h1"])]
@@ -287,6 +302,8 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
     if smap_png:
         story.append(_img(smap_png, CONTENT_W))
     story.append(_p(cat["smap"]["spatial_resolution"][lang], st["small"]))
+    if smap_policy.has_biased(data.smap):
+        story.append(_p(t["smap_bias_note"], st["callout"]))
 
     # ================================================================ 5. тенденции и риски
     story += [CondPageBreak(60 * mm), _p(f"5. {t['s_risk']}", st["h1"])]
@@ -308,7 +325,7 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
         crows.append([Paragraph(f"<b>{star}{i + 1}. {escape(_name(v, lang, t))}</b><br/>{escape(chain(v))}", st["cell"])]
                      + [fmt_num(v["scores"][k]["score"], 1) for k in ("soil", "water", "income", "risk")]
                      + [fmt_num(v["weighted_score"], 2), fmt_int(v["economics"]["gross_margin_kzt_ha"]), t[f"conf_{v['confidence']['level']}"]])
-    story.append(_table(crows, [56 * mm, 13 * mm, 13 * mm, 14 * mm, 13 * mm, 14 * mm, 30 * mm, 21 * mm], align_right_from=1))
+    story.append(_table(crows, [53 * mm, 13 * mm, 13 * mm, 14 * mm, 13 * mm, 14 * mm, 30 * mm, 26 * mm], align_right_from=1))
     story.append(_p(t["scores_note"], st["small"]))
 
     # ================================================================ 7. оценки
@@ -358,9 +375,9 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
     story.append(_img(charts.stress_chart(variants, [str(i + 1) for i in range(len(variants))], idx, t), CONTENT_W))
 
     # ================================================================ 10. рекомендованный сценарий
-    story += [PageBreak(), _p(f"10. {t['s_recommended']}", st["h1"])]
+    story += [PageBreak(), _p(f"10. {s_sel}", st["h1"])]
     story.append(_p(f"{_name(sel, lang, t)}: {chain(sel)}", st["h2"]))
-    story.append(_p(t["recommended_intro"].format(name=_name(sel, lang, t), score=fmt_num(sel["weighted_score"], 2)), st["base"]))
+    story.append(_p(intro, st["base"]))
     y_rows = [[_p(h, st["cellh"]) for h in (t["col_year"], t["col_crop"], t["col_yield"], t["col_margin_year"], t["col_margin_dry"], t["col_soil_index"])]]
     for y in sel["years"]:
         y_rows.append([str(y["year"]), _p(crop(y["crop"], short=False), st["cell"]), fmt_num(y["yield_t_ha"], 2),
@@ -388,9 +405,10 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
     p_rows = [[_p(h, st["cellh"]) for h in (t["col_param"], t["col_value"], t["col_status"], t["col_evidence"], t["col_source"])]]
     for prm in sorted(params.values(), key=lambda x: x["path"]):
         val = prm["value"] if not isinstance(prm["value"], dict) else ", ".join(f"{k} {v}" for k, v in prm["value"].items())
-        p_rows.append([_p(prm["path"], st["cell"]), _p(f"{val} {prm['unit']}", st["cell"]), _p(prm["status"], st["cell"]),
-                       _p(t.get(f"ev_{prm.get('evidence')}", prm.get("evidence", "")), st["cell"]), _p(prm["source"][:140], st["small"])])
-    story.append(_table(p_rows, [46 * mm, 24 * mm, 21 * mm, 22 * mm, 63 * mm]))
+        p_rows.append([_p(param_label(prm["path"], t, crop), st["cell"]), _p(f"{val} {prm['unit']}", st["cell"]),
+                       _p(t.get(f"status_{prm['status']}", prm["status"]), st["cell"]),
+                       _p(t.get(f"ev_{prm.get('evidence')}", prm.get("evidence", "")), st["cell"]), _p(_shorten(prm["source"], 140), st["small"])])
+    story.append(_table(p_rows, [44 * mm, 24 * mm, 26 * mm, 22 * mm, 60 * mm]))
 
     # ================================================================ 12. ограничения
     story += [CondPageBreak(50 * mm), _p(f"12. {t['s_limitations']}", st["h1"])]
@@ -399,7 +417,7 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
 
     # ================================================================ 13. источники и литература
     story += [CondPageBreak(50 * mm), _p(f"13. {t['s_references']}", st["h1"])]
-    for sid in ("power", "modis", "smap", "soilgrids", "gpm"):
+    for sid in ("power", "modis", "smap", "soilgrids"):
         meta = cat[sid]
         ref = f"{meta['title']}. {meta['provider']}. {meta['url']}" + (f" DOI: {meta['doi']}" if meta.get("doi") else "")
         story.append(Paragraph(escape(ref), st["bullet"], bulletText="•"))
@@ -415,7 +433,8 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
     sign = Table([[_p(t["sign_farm"], st["cell"]), farm], [_p(t["sign_farmer"], st["cell"]), ""], [_p(t["sign_agronomist"], st["cell"]), ""],
                   [_p(t["sign_date"], st["cell"]), ""]], colWidths=[50 * mm, CONTENT_W - 50 * mm], rowHeights=[11 * mm] * 4)
     sign.setStyle(TableStyle([("FONT", (0, 0), (-1, -1), FONT, 9), ("LINEBELOW", (1, 0), (1, -1), 0.6, INK), ("VALIGN", (0, 0), (-1, -1), "BOTTOM")]))
-    story += [KeepTogether([sign]), Spacer(1, 4 * mm), _p(t["generated_by"].format(date=today.strftime("%d.%m.%Y")), st["small"])]
+    story += [KeepTogether([sign]), Spacer(1, 4 * mm), _p(t["generated_by"].format(date=today.strftime("%d.%m.%Y")), st["small"]),
+              _p(t["credits"], st["small"])]
 
     # ================================================================ оформление страниц
     def cover(canvas, doc) -> None:
@@ -445,8 +464,8 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
         # блок ключевых фактов
         y0 = H - band - 18 * mm
         facts = [
-            (t["s_recommended"], f"{_name(sel, lang, t)} — {chain(sel)}"),
-            (t["col_margin"].format(n=yp), fmt_int(sel["economics"]["gross_margin_kzt_ha"])),
+            (s_sel, f"{_name(sel, lang, t)} — {chain(sel)}"),
+            (t["col_margin"].format(n=yp), f"{fmt_int(sel['economics']['gross_margin_kzt_ha'])}  ({price_range['low']} … {price_range['high']}, ±20 %)"),
             (t["col_confidence"], t[f"conf_{sel['confidence']['level']}"]),
             (t["risk_drought_frequency"].format(period=f"{(d['window'] or {}).get('from')}–{(d['window'] or {}).get('to')}"),
              f"{len(d['dry_years'])} / {(d['window'] or {}).get('n_years')}"),
@@ -470,7 +489,8 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
         canvas.drawText(tx)
         canvas.setFillColor(AMBER)
         canvas.setFont(FONT_BOLD, 8)
-        canvas.drawString(MARGIN, 18 * mm, t["disclaimer"][:150])
+        for i, chunk in enumerate(_wrap(t["disclaimer"], 95)):
+            canvas.drawString(MARGIN, 18 * mm - i * 4 * mm, chunk)
         canvas.restoreState()
 
     def page(canvas, doc) -> None:
@@ -485,19 +505,24 @@ def _build_report(data, *, lang: str, selected_variant_id: str | None, farm_name
         canvas.setStrokeColor(LINE)
         canvas.line(MARGIN, H - 14 * mm, W - MARGIN, H - 14 * mm)
         canvas.line(MARGIN, 13 * mm, W - MARGIN, 13 * mm)
-        canvas.setFont(FONT, 7)
-        canvas.drawString(MARGIN, 9 * mm, t["disclaimer"][:140])
+        canvas.setFont(FONT, 6.6)
+        canvas.drawString(MARGIN, 9 * mm, t["disclaimer"])
         canvas.drawRightString(W - MARGIN, 9 * mm, f"{t['page']} {doc.page}")
         canvas.restoreState()
 
     buf = io.BytesIO()
     doc = BaseDocTemplate(buf, pagesize=A4, leftMargin=MARGIN, rightMargin=MARGIN, topMargin=20 * mm, bottomMargin=18 * mm,
-                          title=f"{t['title']} — {field_name}", author="Agro-Sevooborot",
+                          title=f"{t['title']} — {field_name}", author="AgriCascade",
                           lang={"kk": "kk-KZ", "en": "en-GB"}.get(lang, "ru-RU"), initialFontName=FONT, initialFontSize=9)
     frame = Frame(MARGIN, 18 * mm, CONTENT_W, H - 38 * mm, id="body")
     doc.addPageTemplates([PageTemplate("cover", [frame], onPage=cover), PageTemplate("content", [frame], onPage=page)])
     doc.build(story)
     return buf.getvalue()
+
+
+def _shorten(text: str, limit: int) -> str:
+    """Обрезка по слову с многоточием, чтобы источник не обрывался посреди слова."""
+    return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0].rstrip(" ,;:(") + "…"
 
 
 def _wrap(text: str, width: int) -> list[str]:

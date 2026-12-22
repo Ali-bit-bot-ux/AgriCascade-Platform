@@ -4,7 +4,8 @@ import { dictionaries } from "@/lib/i18n";
 import { farmConfigSchema, fieldSchema } from "@/lib/farm/schemas";
 import { rotationSchema, savedListSchema } from "@/lib/farm/rotationSchemas";
 import { paramKeys } from "@/lib/farm/rotationParams";
-import { OWN_ID, compareBody, defaultSettings, fitOwn, incomeScale, safeUrl, saveBody, splitParam, variantParams } from "@/lib/farm/rotation";
+import { reportName, reportRequest } from "@/lib/farm/download";
+import { OWN_ID, compareBody, defaultSettings, fitOwn, incomeScale, safeUrl, saveBody, splitParam, variantParams, weightShares, weightsFrom } from "@/lib/farm/rotation";
 
 const load = (name: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../backend/examples/farm/${name}.json`, import.meta.url), "utf8"));
@@ -46,6 +47,35 @@ describe("request", () => {
     const own = ["a", "b", "c", "d"];
     expect(fitOwn(own, 3)).toEqual(["a", "b", "c"]);
     expect(own).toHaveLength(4);
+  });
+});
+
+describe("own weights", () => {
+  it("start from the priority and are sent only when chosen", () => {
+    const w = weightsFrom(config, "max_income");
+    expect(w).toEqual({ income: 5, risk: 2, soil: 2, water: 2 });
+    expect(saveBody("", { ...defaultSettings(config), weights: w }, config, name)).toMatchObject({ weights: w });
+    expect(saveBody("", defaultSettings(config), config, name)).not.toHaveProperty("weights");
+  });
+  it("become shares that sum to one, or nothing when all are zero", () => {
+    expect(weightShares({ income: 1, risk: 1, soil: 2, water: 0 })).toEqual({ income: 0.25, risk: 0.25, soil: 0.5, water: 0 });
+    expect(weightShares({ income: 0, risk: 0, soil: 0, water: 0 })).toBeNull();
+  });
+});
+
+describe("report download", () => {
+  it("reports a saved run by id and current settings by value", () => {
+    expect(reportRequest(7, "xlsx", "kk", { savedId: 3 })).toEqual({
+      url: "/api/farm/fields/7/report.xlsx?lang=kk&analysis_id=3", init: { method: "GET" },
+    });
+    const { url, init } = reportRequest(7, "pdf", "en", { body: { priority: "balanced" } });
+    expect(url).toBe("/api/farm/fields/7/report.pdf");
+    expect(init.headers).toMatchObject({ "X-Requested-With": "agro" });
+    expect(JSON.parse(String(init.body))).toEqual({ priority: "balanced", lang: "en" });
+  });
+  it("makes a file name every system accepts", () => {
+    expect(reportName('Поле 3/4: "юг"', "pdf")).toBe("AgriCascade - Поле 3 4 юг .pdf".replace(" .", "."));
+    expect(reportName("  ", "xlsx")).toBe("AgriCascade.xlsx");
   });
 });
 

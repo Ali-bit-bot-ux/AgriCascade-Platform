@@ -15,9 +15,10 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.worksheet import Worksheet
 
-from ..analytics import scenario_exposure
+from ..analytics import scenario_exposure, smap_policy
 from ..data_sources.registry import source_catalog
 from ..model.rules import get_rules
+from .pdf import param_label
 from .pdf import strings as report_strings
 
 GREEN = "1F5134"
@@ -32,7 +33,7 @@ L = {
     "ru": {
         "s1": "Обзор поля", "s2": "Данные среды", "s3": "Сравнение сценариев", "s4": "История сезонов", "s5": "Допущения модели",
         "s6": "Источники и методика",
-        "title": "Агро-Севооборот — данные поля", "field": "Поле", "farm": "Хозяйство", "region": "Область", "area": "Площадь, га",
+        "title": "AgriCascade — данные поля", "field": "Поле", "farm": "Хозяйство", "region": "Область", "area": "Площадь, га",
         "centroid": "Центр (широта, долгота)", "bbox": "Границы (мин. долгота, мин. широта, макс. долгота, макс. широта)",
         "boundary": "Контур (GeoJSON)", "history": "История культур", "analysis_date": "Дата анализа", "priority": "Приоритет",
         "weights": "Веса оценок (почва, вода, доход, риск)", "scenario_note": "История культур — учебный сценарий", "notes": "Заметки",
@@ -53,7 +54,7 @@ L = {
         "dry": "Засушливый год", "t_season": "Температура май–август, °C", "t_diff": "Аномалия температуры, °C (формула)",
         "ndvi_max": "Максимум NDVI", "ndvi_mean": "Средний NDVI сезона", "smap_spring": "SMAP апрель–май, м³/м³",
         "smap_ratio": "SMAP к медиане", "baseline": "Норма 1991–2020", "average": "Среднее за окно",
-        "param": "Параметр", "value": "Значение", "unit": "Единица", "source": "Источник", "url": "Ссылка", "status": "Статус",
+        "param": "Код параметра", "param_name": "Параметр", "value": "Значение", "unit": "Единица", "source": "Источник", "url": "Ссылка", "status": "Статус",
         "evidence": "Класс обоснованности", "note": "Пояснение",
         "dataset": "Набор данных", "provider": "Поставщик", "resolution": "Пространственное разрешение", "coverage": "Временной охват",
         "processing": "Обработка в проекте", "limits": "Ограничения", "doi": "DOI / ссылка",
@@ -63,7 +64,7 @@ L = {
     "kk": {
         "s1": "Егістікке шолу", "s2": "Орта деректері", "s3": "Сценарийлерді салыстыру", "s4": "Маусымдар тарихы", "s5": "Модель болжамдары",
         "s6": "Дереккөздер мен әдістеме",
-        "title": "Агро-Ауыспалы егіс — егістік деректері", "field": "Егістік", "farm": "Шаруашылық", "region": "Облыс", "area": "Ауданы, га",
+        "title": "AgriCascade — егістік деректері", "field": "Егістік", "farm": "Шаруашылық", "region": "Облыс", "area": "Ауданы, га",
         "centroid": "Ортасы (ендік, бойлық)", "bbox": "Шекаралар (мин. бойлық, мин. ендік, макс. бойлық, макс. ендік)",
         "boundary": "Контур (GeoJSON)", "history": "Дақылдар тарихы", "analysis_date": "Талдау күні", "priority": "Басымдық",
         "weights": "Бағалардың салмағы (топырақ, су, табыс, тәуекел)", "scenario_note": "Дақылдар тарихы — оқу сценарийі", "notes": "Ескертпелер",
@@ -84,7 +85,7 @@ L = {
         "dry": "Құрғақшылық жыл", "t_season": "Мамыр–тамыз температурасы, °C", "t_diff": "Температура аномалиясы, °C (формула)",
         "ndvi_max": "Ең жоғары NDVI", "ndvi_mean": "Маусымдық орташа NDVI", "smap_spring": "SMAP сәуір–мамыр, м³/м³",
         "smap_ratio": "SMAP медианаға қатысты", "baseline": "1991–2020 нормасы", "average": "Терезе бойынша орташа",
-        "param": "Параметр", "value": "Мәні", "unit": "Бірлік", "source": "Дереккөз", "url": "Сілтеме", "status": "Мәртебесі",
+        "param": "Параметр коды", "param_name": "Параметр", "value": "Мәні", "unit": "Бірлік", "source": "Дереккөз", "url": "Сілтеме", "status": "Мәртебесі",
         "evidence": "Негізділік класы", "note": "Түсіндірме",
         "dataset": "Деректер жиыны", "provider": "Жеткізуші", "resolution": "Кеңістіктік ажыратымдылық", "coverage": "Уақыт бойынша қамту",
         "processing": "Жобадағы өңдеу", "limits": "Шектеулер", "doi": "DOI / сілтеме",
@@ -94,7 +95,7 @@ L = {
     "en": {
         "s1": "Field Overview", "s2": "Environmental Data", "s3": "Crop Rotation Comparison", "s4": "Historical Analysis", "s5": "Model Assumptions",
         "s6": "Sources and Methodology",
-        "title": "Agro-Sevooborot — field data", "field": "Field", "farm": "Farm", "region": "Region", "area": "Area, ha",
+        "title": "AgriCascade — field data", "field": "Field", "farm": "Farm", "region": "Region", "area": "Area, ha",
         "centroid": "Centre (lat, lon)", "bbox": "Bounding box (min lon, min lat, max lon, max lat)",
         "boundary": "Boundary (GeoJSON)", "history": "Crop history", "analysis_date": "Analysis date", "priority": "Priority",
         "weights": "Score weights (soil, water, income, risk)", "scenario_note": "Crop history is a training scenario", "notes": "Notes",
@@ -115,7 +116,7 @@ L = {
         "dry": "Dry year", "t_season": "May–August temperature, °C", "t_diff": "Temperature anomaly, °C (formula)",
         "ndvi_max": "NDVI maximum", "ndvi_mean": "Seasonal mean NDVI", "smap_spring": "SMAP April–May, m³/m³",
         "smap_ratio": "SMAP relative to median", "baseline": "Normal 1991–2020", "average": "Window average",
-        "param": "Parameter", "value": "Value", "unit": "Unit", "source": "Source", "url": "Link", "status": "Status",
+        "param": "Parameter code", "param_name": "Parameter", "value": "Value", "unit": "Unit", "source": "Source", "url": "Link", "status": "Status",
         "evidence": "Evidence class", "note": "Explanation",
         "dataset": "Dataset", "provider": "Provider", "resolution": "Spatial resolution", "coverage": "Temporal coverage",
         "processing": "Processing in this project", "limits": "Limitations", "doi": "DOI / link",
@@ -152,6 +153,11 @@ def _header(ws: Worksheet, row: int, headers: list[str], widths: list[int] | Non
     ws.row_dimensions[row].height = 32
 
 
+def _variant_name(v: dict, lang: str) -> str:
+    name = v.get("name")
+    return (name.get(lang) or name.get("ru")) if isinstance(name, dict) else (name or v["id"])
+
+
 def _finish(ws: Worksheet, header_row: int, last_row: int, last_col: int) -> None:
     ws.freeze_panes = ws.cell(row=header_row + 1, column=1)
     if last_row > header_row:
@@ -181,7 +187,7 @@ def build_workbook(data, *, lang: str = "ru") -> bytes:
         (t["boundary"], json.dumps(field["geometry"])),
         (t["history"], "; ".join(f"{h['year']}: {crop(h['crop'])}" for h in c.get("history", [])) or ""),
         (t["analysis_date"], data.generated.isoformat()),
-        (t["priority"], c["priority_name"][lang] if not c.get("weights_custom") else "custom"),
+        (t["priority"], c["priority_name"][lang] if not c.get("weights_custom") else rs["custom_priority"]),
         (t["weights"], ", ".join(f"{round(weights[k] * 100)} %" for k in ("soil", "water", "income", "risk"))),
     ]
     if info.get("history_is_scenario") or field.get("is_demo"):
@@ -223,11 +229,17 @@ def build_workbook(data, *, lang: str = "ru") -> bytes:
         if nd:
             ws.cell(row=row, column=9, value=round(sum(nd) / len(nd), 4)).number_format = "0.000"
         if sm:
-            ws.cell(row=row, column=10, value=round(sum(sm) / len(sm), 4)).number_format = "0.000"
+            cell = ws.cell(row=row, column=10, value=round(sum(sm) / len(sm), 4))
+            cell.number_format = "0.000"
+            if smap_policy.is_biased(int(m["month"][:4])):
+                cell.font = NOTE_FONT
         ws.cell(row=row, column=11, value=", ".join(srcs))
         row += 1
     _finish(ws, 1, row - 1, len(head))
     ws.cell(row=row + 1, column=1, value=t["units_note"]).font = NOTE_FONT
+    biased = smap_policy.has_biased(data.smap)
+    if biased:
+        ws.cell(row=row + 2, column=1, value=rs["smap_bias_note"]).font = NOTE_FONT
 
     # ---------------------------------------------------------------- 3. сравнение сценариев
     ws = wb.create_sheet(t["s3"][:31])
@@ -241,8 +253,7 @@ def build_workbook(data, *, lang: str = "ru") -> bytes:
     for j, k in enumerate(("soil", "water", "income", "risk"), start=3):
         ws.cell(row=wrow, column=j, value=weights[k]).number_format = "0%"
     for i, v in enumerate(c["variants"], start=2):
-        name = v.get("name")
-        name = name.get(lang) if isinstance(name, dict) else (name or v["id"])
+        name = _variant_name(v, lang)
         e, tt = v["economics"], v["totals"]
         vals = [name, " → ".join(crop(x) for x in v["crops"])] + [v["scores"][k]["score"] for k in ("soil", "water", "income", "risk")]
         for j, val in enumerate(vals, start=1):
@@ -255,7 +266,7 @@ def build_workbook(data, *, lang: str = "ru") -> bytes:
         ws.cell(row=i, column=15, value=f"=L{i}*0.8-M{i}").number_format = "#,##0"
         ws.cell(row=i, column=16, value=f"=L{i}*1.2-M{i}").number_format = "#,##0"
         ws.cell(row=i, column=17, value=tt["drought_loss_pct"] / 100).number_format = "0.0%"
-        ws.cell(row=i, column=18, value=v["confidence"]["level"])
+        ws.cell(row=i, column=18, value=rs[f"conf_{v['confidence']['level']}"])
         ws.cell(row=i, column=19, value=v["confidence"]["share"]).number_format = "0%"
         ws.cell(row=i, column=20, value=t["yes"] if v["fits_priority"] else t["no"])
         # необязательные (в анализах до задачи 5 их нет): пустая ячейка, ничего не подставляется
@@ -291,7 +302,7 @@ def build_workbook(data, *, lang: str = "ru") -> bytes:
                 ws.cell(row=rr, column=11, value=b["bare_days"])
             if b.get("risky_days") is not None:
                 ws.cell(row=rr, column=12, value=b["risky_days"]).number_format = "0.0"
-            ws.cell(row=rr, column=1, value=v["id"])
+            ws.cell(row=rr, column=1, value=_variant_name(v, lang))
             ws.cell(row=rr, column=2, value=y["year"])
             ws.cell(row=rr, column=3, value=crop(y["crop"]))
             ws.cell(row=rr, column=4, value=y["yield_t_ha"]).number_format = "0.000"
@@ -327,15 +338,22 @@ def build_workbook(data, *, lang: str = "ru") -> bytes:
         ws.cell(row=rr, column=8, value=r["hot_days"])
         for j, key, fmt in ((9, "ndvi_max", "0.000"), (10, "ndvi_mean", "0.000"), (11, "smap_spring", "0.000"), (12, "smap_ratio", "0.00")):
             if r[key] is not None:
-                ws.cell(row=rr, column=j, value=r[key]).number_format = fmt
+                cell = ws.cell(row=rr, column=j, value=r[key])
+                cell.number_format = fmt
+                if key == "smap_spring" and smap_policy.is_biased(r["year"]):
+                    cell.font = NOTE_FONT
         rr += 1
     last = rr - 1
     _finish(ws, hr, last, len(head))
     avg_row = rr + 1
     ws.cell(row=avg_row, column=1, value=t["average"]).font = HEAD_FONT
-    for j in (2, 6, 8, 9, 10, 11):
+    for j in (2, 6, 8, 9, 10):
         col = get_column_letter(j)
         ws.cell(row=avg_row, column=j, value=f"=AVERAGE({col}{hr + 1}:{col}{last})").number_format = "0.00"
+    # средняя влажность SMAP — без 2025+ (smap_policy), как и норма в самой модели
+    ws.cell(row=avg_row, column=11, value=f'=IFERROR(AVERAGEIFS(K{hr + 1}:K{last},A{hr + 1}:A{last},"<{smap_policy.BIAS_FROM_YEAR}"),"")').number_format = "0.000"
+    if biased:
+        ws.cell(row=avg_row + 1, column=1, value=rs["smap_bias_note"]).font = NOTE_FONT
     ch = BarChart()
     ch.title = t["chart_precip"]
     ch.add_data(Reference(ws, min_col=2, min_row=hr, max_row=last), titles_from_data=True)
@@ -351,14 +369,15 @@ def build_workbook(data, *, lang: str = "ru") -> bytes:
 
     # ---------------------------------------------------------------- 5. допущения модели
     ws = wb.create_sheet(t["s5"][:31])
-    head = [t["param"], t["value"], t["unit"], t["source"], t["url"], t["status"], t["evidence"], t["note"]]
-    _header(ws, 1, head, [44, 14, 16, 50, 40, 12, 18, 90])
+    head = [t["param"], t["param_name"], t["value"], t["unit"], t["source"], t["url"], t["status"], t["evidence"], t["note"]]
+    _header(ws, 1, head, [44, 46, 14, 16, 50, 40, 14, 18, 90])
     rr = 2
     for p in rules.all_params():
         val = p.value if not isinstance(p.value, dict) else json.dumps(p.value, ensure_ascii=False)
-        for j, v in enumerate([p.path, val, p.unit, p.source_name, p.source_url, p.status, p.evidence, p.note], start=1):
+        for j, v in enumerate([p.path, param_label(p.path, rs, crop), val, p.unit, p.source_name, p.source_url,
+                               rs.get(f"status_{p.status}", p.status), rs.get(f"ev_{p.evidence}", p.evidence), p.note], start=1):
             cell = ws.cell(row=rr, column=j, value=v)
-            if j in (4, 8):
+            if j in (2, 5, 9):
                 cell.alignment = WRAP
         rr += 1
     _finish(ws, 1, rr - 1, len(head))
@@ -383,7 +402,7 @@ def build_workbook(data, *, lang: str = "ru") -> bytes:
     _finish(ws, 1, rr - 1, len(head))
 
     wb.properties.title = t["title"]
-    wb.properties.creator = "Agro-Sevooborot"
+    wb.properties.creator = "AgriCascade"
     buf = io.BytesIO()
     wb.save(buf)
     return buf.getvalue()

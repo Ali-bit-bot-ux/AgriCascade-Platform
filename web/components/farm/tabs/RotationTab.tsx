@@ -2,7 +2,7 @@
 import { useMemo, useState } from "react";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
 import { errorKey } from "@/lib/farm/errors";
-import { compareBody, defaultSettings, saveBody, type RotationSettings } from "@/lib/farm/rotation";
+import { compareBody, defaultSettings, saveBody, weightShares, type RotationSettings } from "@/lib/farm/rotation";
 import { rotationSchema, savedSchema, type Rotation } from "@/lib/farm/rotationSchemas";
 import { farmConfigSchema, type FarmConfig, type FieldRecord } from "@/lib/farm/schemas";
 import { useFarm } from "@/lib/farm/useFarm";
@@ -10,6 +10,7 @@ import { dictionaries } from "@/lib/i18n";
 import { useI18n } from "../../I18n";
 import { ErrorBox, Loading } from "../../Status";
 import { RotationForm } from "../rotation/RotationForm";
+import { ReportButtons } from "../rotation/ReportButtons";
 import { SavedRuns } from "../rotation/SavedRuns";
 import { VariantCards } from "../rotation/VariantCards";
 import { VariantDetails } from "../rotation/VariantDetails";
@@ -32,7 +33,8 @@ function Planner({ field, dryYears, config }: { field: FieldRecord; dryYears: nu
   const [settings, setSettings] = useState<RotationSettings>(() => defaultSettings(config));
   const [openId, setOpenId] = useState<number | null>(null);
   const body = useMemo(() => JSON.stringify(compareBody(field, settings, config, ownName)), [field, settings, config]);
-  const live = useFarm(rotationSchema, openId === null ? "/rotations/compare" : null, body);
+  const ready = settings.weights === null || weightShares(settings.weights) !== null;
+  const live = useFarm(rotationSchema, openId === null && ready ? "/rotations/compare" : null, body);
   const saved = useFarm(savedSchema, openId === null ? null : `/analyses/${openId}`);
   const current = openId === null ? live : saved;
   const data = openId === null ? live.data : (saved.data?.result ?? null);
@@ -59,10 +61,19 @@ function Planner({ field, dryYears, config }: { field: FieldRecord; dryYears: nu
       {current.status === "loading" && <Loading label={t("rotCalculating")} />}
       {current.status === "error" && <ErrorBox onRetry={current.reload} message={t(errorKey(current.error))} />}
       {data && <Results data={data} config={config} />}
+      {data && (
+        <ReportButtons
+          key={openId ?? body}
+          fieldId={field.id}
+          fieldName={field.name}
+          source={openId === null ? { body: saveBody("", settings, config, ownName) } : { savedId: openId }}
+        />
+      )}
       <SavedRuns
         fieldId={field.id}
         config={config}
         makeBody={openId === null ? (title) => saveBody(title, settings, config, ownName) : null}
+        canSave={data !== null}
         onOpen={setOpenId}
         onDeleted={(id) => setOpenId((open) => (open === id ? null : open))}
       />

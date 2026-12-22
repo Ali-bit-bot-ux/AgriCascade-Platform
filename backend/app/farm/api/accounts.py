@@ -12,7 +12,7 @@ from .. import auth, db
 from ..config import get_settings
 from ..geometry import GeometryError, parse_field
 from ..model.rules import RulesError
-from ..schemas import AnalysisIn, BareSoilOut, FieldIn, LoginIn, ProfileIn, RegisterIn
+from ..schemas import AnalysisIn, BareSoilOut, FieldIn, FieldReportIn, LoginIn, ProfileIn, RegisterIn
 from ..services import bare_soil as bare_soil_svc
 from ..services import fields as fs
 from ..services import layers as layer_svc
@@ -279,50 +279,60 @@ async def field_advice(field_id: int, crop_id: str, lang: Literal["ru", "kk"] = 
 
 
 # ---------------------------------------------------------------- экспорт PDF и XLSX
-async def _report_data(user: dict, field_id: int, analysis_id: int | None):
+REPORT_MEDIA = {"pdf": "application/pdf", "xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}
+
+
+async def _report_data(user: dict, field_id: int, analysis_id: int | None, settings: AnalysisIn | None = None):
     from ..services.report_data import gather
 
     f = fs.get_field(user["id"], field_id)
-    a_in = AnalysisIn()
-    if analysis_id is not None:
-        saved = fs.get_analysis(user["id"], analysis_id)
-        if saved["field_id"] != field_id:
-            raise fs.NotFound("analysis")
-        a_in = AnalysisIn(**saved["request"])
     info = {"name": f["name"], "farm_name": user.get("farm_name", ""), "notes": f["notes"], "soil": f["soil"],
             "history_is_scenario": f["history_is_scenario"]}
-    return await gather(fs.compare_request(f, a_in), info), f
+    if analysis_id is None:
+        return await gather(fs.compare_request(f, settings or AnalysisIn()), info)
+    saved = fs.get_analysis(user["id"], analysis_id)
+    if saved["field_id"] != field_id:
+        raise fs.NotFound("analysis")
+    # поле могли изменить после расчёта: контур, область и история берутся из самого расчёта
+    result = saved["result"]
+    then = {**f, "geometry": result["field"]["geometry"], "region": result["field"]["region"], "history": result["history"]}
+    return await gather(fs.compare_request(then, AnalysisIn(**saved["request"])), info, result)
 
 
-@router.get("/fields/{field_id}/report.pdf")
-async def field_report_pdf(field_id: int, lang: str = "ru", analysis_id: int | None = None, variant: str | None = None,
-                           user: dict = Depends(auth.current_user)) -> Response:
-    from ..report.pdf import build_report
+def _report_file(data, lang: str, ext: str, variant: str | None = None) -> Response:
     from .routes import report_filename
 
+    if ext == "pdf":
+        from ..report.pdf import build_report
+
+        content = build_report(data, lang=lang, selected_variant_id=variant)
+    else:
+        from ..report.xlsx import build_workbook
+
+        content = build_workbook(data, lang=lang)
+    return Response(content, media_type=REPORT_MEDIA[ext],
+                    headers={"Content-Disposition": f'attachment; filename="{report_filename(lang, ext)}"'})
+
+
+@router.get("/fields/{field_id}/report.{ext}")
+async def field_report(field_id: int, ext: Literal["pdf", "xlsx"], lang: str = "ru", analysis_id: int | None = None,
+                       variant: str | None = None, user: dict = Depends(auth.current_user)) -> Response:
+    """Отчёт по сохранённому расчёту (``analysis_id``) или по настройкам по умолчанию."""
     if lang not in ("ru", "kk", "en"):
         raise HTTPException(422, detail="lang must be ru, kk or en")
     try:
-        data, _ = await _report_data(user, field_id, analysis_id)
+        data = await _report_data(user, field_id, analysis_id)
     except HANDLED as exc:
         raise _err(exc) from exc
-    pdf = build_report(data, lang=lang, selected_variant_id=variant)
-    return Response(pdf, media_type="application/pdf",
-                    headers={"Content-Disposition": f'attachment; filename="{report_filename(lang, "pdf")}"'})
+    return _report_file(data, lang, ext, variant)
 
 
-@router.get("/fields/{field_id}/report.xlsx")
-async def field_report_xlsx(field_id: int, lang: str = "ru", analysis_id: int | None = None,
-                            user: dict = Depends(auth.current_user)) -> Response:
-    from ..report.xlsx import build_workbook
-    from .routes import report_filename
-
-    if lang not in ("ru", "kk", "en"):
-        raise HTTPException(422, detail="lang must be ru, kk or en")
+@router.post("/fields/{field_id}/report.{ext}")
+async def field_report_current(field_id: int, ext: Literal["pdf", "xlsx"], body: FieldReportIn,
+                               user: dict = Depends(auth.authed)) -> Response:
+    """Отчёт по текущим настройкам экрана: считает заново и ничего не сохраняет."""
     try:
-        data, _ = await _report_data(user, field_id, analysis_id)
+        data = await _report_data(user, field_id, None, body)
     except HANDLED as exc:
         raise _err(exc) from exc
-    xlsx = build_workbook(data, lang=lang)
-    return Response(xlsx, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                    headers={"Content-Disposition": f'attachment; filename="{report_filename(lang, "xlsx")}"'})
+    return _report_file(data, body.lang, ext)

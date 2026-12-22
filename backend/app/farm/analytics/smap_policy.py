@@ -25,6 +25,11 @@ def norm_years(years: Iterable[int]) -> list[int]:
     return [y for y in years if not is_biased(y)]
 
 
+def has_biased(smap: dict) -> bool:
+    """Есть ли в суточном ряду SMAP (``{"days": [{"date", ...}]}``) годы, которым нельзя верить как норме."""
+    return any(is_biased(int(d["date"][:4])) for d in smap.get("days", []))
+
+
 def bias_warning(years: Iterable[int], source: str = "smap") -> DataWarning | None:
     shown = sorted({y for y in years if is_biased(y)})
     if not shown:

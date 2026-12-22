@@ -138,6 +138,9 @@ export async function mockFarm(page: Page, options: FarmOptions = {}): Promise<F
       }
       return json(route, example(kind));
     }
+    if (/^\/fields\/\d+\/report\.(pdf|xlsx)$/.test(path)) {
+      return route.fulfill({ contentType: "application/octet-stream", body: Buffer.from("report") });
+    }
     if (path === "/rotations/compare" && method === "POST") {
       const body = JSON.parse(request.postData() ?? "{}") as { priority: string; variants?: { id: string; crops: string[] }[] };
       const data = example<{ variants: { id: string }[] }>("rotation");

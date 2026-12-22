@@ -28,9 +28,12 @@ class ReportData:
     generated: date = dc_field(default_factory=date.today)
 
 
-async def gather(req: CompareRequest, field_info: dict | None = None) -> ReportData:
+async def gather(req: CompareRequest, field_info: dict | None = None, saved: dict | None = None) -> ReportData:
+    """``saved`` — результат сохранённого расчёта: отчёт повторяет его числа, а не считает варианты заново."""
     rules = get_rules()
     comparison, analysis = await run_compare(req)
+    if saved is not None:
+        comparison = saved
     analysis_obj, df, modis, smap, power = await mon.load(req.geometry, req.region, rules)
     seasons = mon.seasons_from(rules, analysis_obj, df, modis, smap)
     risk = await mon.risk(req.geometry, req.region)

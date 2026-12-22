@@ -19,6 +19,10 @@ export function onUnauthorized(listener: () => void): () => void {
   };
 }
 
+export function sessionEnded(): void {
+  unauthorized.forEach((l) => l());
+}
+
 // Farm errors are {"detail": "<code>"}; the platform shape is {"detail": {"code": ...}};
 // validation errors are a list. All become one short code. Raw server text is never shown.
 export function errorCode(body: unknown): string {
@@ -63,7 +67,7 @@ export async function farmRequest<T>(schema: ZodType<T>, path: string, options: 
     } catch {
       /* not JSON */
     }
-    if (response.status === 401 && !options.quiet401) unauthorized.forEach((l) => l());
+    if (response.status === 401 && !options.quiet401) sessionEnded();
     throw new FarmError(response.status, errorCode(body));
   }
   if (response.status === 204) return schema.parse(undefined);

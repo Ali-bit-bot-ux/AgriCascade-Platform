@@ -146,6 +146,12 @@ class AnalysisIn(BaseModel):
     stress_year: int | None = Field(default=None, ge=1981, le=2100)
 
 
+class FieldReportIn(AnalysisIn):
+    """Отчёт по текущим настройкам без сохранения расчёта."""
+
+    lang: Lang = "ru"
+
+
 # ---------------------------------------------------------------- ответ GET /api/fields/{id}/bare-soil
 # Форма ответа зафиксирована в docs/contracts/bare_soil.example.json (согласована с фронтендом).
 # Менять можно только добавлением необязательных полей.

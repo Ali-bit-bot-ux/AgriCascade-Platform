@@ -12,6 +12,8 @@ from .rules import Rules
 
 LANGS = ("ru", "kk", "en")
 TEMPLATES_PATH = Path(__file__).resolve().parent.parent / "locales" / "explain.yaml"
+#: вместо названия приоритета, когда веса оценок задал сам пользователь
+CUSTOM_WEIGHTS = {"ru": "Свои веса", "kk": "Өз салмақтарым", "en": "Own weights"}
 NBSP = " "
 
 
@@ -187,7 +189,7 @@ def explain_variant(rules: Rules, variant: dict, comparison: dict, baseline: dic
 
     # --- приоритет и оговорка о допущениях ------------------------------------------
     if variant.get("fits_priority"):
-        priority = rules.model["priorities"][comparison["priority"]]["name"]
+        priority = CUSTOM_WEIGHTS if comparison.get("weights_custom") else rules.model["priorities"][comparison["priority"]]["name"]
         out.append(_render("fits_priority", both(priority=priority, score=fmt_num(variant["weighted_score"], 2))))
     if variant.get("assumptions_used"):
         out.append(

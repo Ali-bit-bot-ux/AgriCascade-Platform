@@ -1,9 +1,9 @@
 # Строки PDF-отчёта. Казахский перевод требует вычитки носителем языка.
 
-brand: {ru: "Агро-Севооборот", kk: "Агро-Ауыспалы егіс", en: "Agro-Sevooborot"}
+brand: {ru: "AgriCascade", kk: "AgriCascade", en: "AgriCascade"}
 brand_tagline: {ru: "Поддержка решений по севообороту на основе данных NASA", kk: "NASA деректеріне негізделген ауыспалы егіс шешімдерін қолдау", en: "Crop rotation decision support powered by NASA Earth data"}
 title: {ru: "Отчёт по севообороту поля", kk: "Егістіктің ауыспалы егіс есебі", en: "Field crop rotation report"}
-subtitle: {ru: "Агро-Севооборот — инструмент поддержки решений", kk: "Агро-Ауыспалы егіс — шешім қабылдауды қолдау құралы", en: "Agro-Sevooborot — decision-support tool"}
+subtitle: {ru: "AgriCascade — инструмент поддержки решений", kk: "AgriCascade — шешім қабылдауды қолдау құралы", en: "AgriCascade — decision-support tool"}
 date: {ru: "Дата составления", kk: "Жасалған күні", en: "Report date"}
 prepared_for: {ru: "Хозяйство", kk: "Шаруашылық", en: "Farm"}
 disclaimer:
@@ -168,7 +168,7 @@ driver_confidence: {ru: "Уверенность: {level} — {supported} из {t
 no_field_yield: {ru: "Фактических урожаев по этому полю в модели нет: результаты не откалиброваны по урожайности хозяйства.", kk: "Модельде осы егістіктің нақты өнімі жоқ: нәтижелер шаруашылық өнімділігі бойынша калибрленбеген.", en: "No actual yields for this field are available to the model: results are not calibrated against farm yields."}
 
 # --- допущения
-assumptions_intro: {ru: "Параметры, использованные в расчёте рекомендованного сценария. Статус verified — значение сверено с применимым источником; assumption — допущение. Класс: подтверждено источником / проверить агрономом / предварительное / определение.", kk: "Ұсынылған сценарийді есептеуде пайдаланылған параметрлер. verified мәртебесі — мән қолданылатын дереккөзбен тексерілген; assumption — болжам. Класы: дереккөзбен расталған / агроном тексеруі керек / алдын ала / анықтама.", en: "Parameters used for the recommended scenario. Status verified: value checked against an applicable source; assumption: an assumption. Class: confirmed by a source / agronomist review / preliminary / definition."}
+assumptions_intro: {ru: "Параметры, использованные в расчёте рекомендованного сценария. «Подтверждено» — значение сверено с применимым источником, остальное — допущения. Класс: подтверждено источником / проверить агрономом / предварительное / определение.", kk: "Ұсынылған сценарийді есептеуде пайдаланылған параметрлер. «Расталған» — мән қолданылатын дереккөзбен тексерілген, қалғаны — жорамалдар. Класы: дереккөзбен расталған / агроном тексеруі керек / алдын ала / анықтама.", en: "Parameters used for the recommended scenario. “Verified” means the value was checked against an applicable source; the rest are assumptions. Class: confirmed by a source / agronomist review / preliminary / definition."}
 col_param: {ru: "Параметр", kk: "Параметр", en: "Parameter"}
 col_status: {ru: "Статус", kk: "Мәртебесі", en: "Status"}
 col_evidence: {ru: "Класс", kk: "Класы", en: "Class"}
@@ -206,7 +206,7 @@ sign_farm: {ru: "Хозяйство", kk: "Шаруашылық", en: "Farm"}
 sign_farmer: {ru: "Фермер (подпись)", kk: "Фермер (қолы)", en: "Farmer (signature)"}
 sign_agronomist: {ru: "Агроном (подпись)", kk: "Агроном (қолы)", en: "Agronomist (signature)"}
 sign_date: {ru: "Дата", kk: "Күні", en: "Date"}
-generated_by: {ru: "Сформировано автоматически Агро-Севооборот {date}", kk: "Агро-Ауыспалы егіс автоматты түрде жасады {date}", en: "Generated automatically by Agro-Sevooborot on {date}"}
+generated_by: {ru: "Сформировано автоматически AgriCascade {date}", kk: "AgriCascade автоматты түрде жасады {date}", en: "Generated automatically by AgriCascade on {date}"}
 # ---------------------------------------------------------------- дни без покрова в сценариях (задача 5)
 col_bare_days: {ru: "Дней без покрова в год", kk: "Жылына жамылғысыз күндер", en: "Bare days per year"}
 col_exposure: {ru: "Индекс опасности эрозии (0–1)", kk: "Эрозия қауіпі индексі (0–1)", en: "Erosion exposure index (0–1)"}
@@ -215,3 +215,34 @@ bare_missing: {ru: "Дни без покрова не посчитаны: нет
 bare_not_saved: {ru: "Дни без покрова: в этом расчёте показателя нет (—).", kk: "Жамылғысыз күндер: бұл есепте көрсеткіш жоқ (—). (ана тілінде тексеру қажет)", en: "Bare days: not available in this calculation (—)."}
 col_bare_days_y: {ru: "Дней без покрова", kk: "Жамылғысыз күндер", en: "Bare days"}
 col_risky_days_y: {ru: "Опасных дней (ожидание)", kk: "Қауіпті күндер (күтілетін)", en: "Risky days (expected)"}
+
+# ---- названия параметров модели (последняя часть пути), статусы и гранулометрия вместо внутренних кодов
+par_base_yield_t_ha: {ru: "Базовая урожайность", kk: "Негізгі өнімділік", en: "Base yield"}
+par_cost_kzt_ha: {ru: "Затраты", kk: "Шығындар", en: "Costs"}
+par_price_kzt_t: {ru: "Цена", kk: "Баға", en: "Price"}
+par_water_need_mm: {ru: "Потребность во влаге", kk: "Ылғал қажеттілігі", en: "Water need"}
+par_ky: {ru: "Чувствительность к нехватке воды (Ky)", kk: "Су тапшылығына сезімталдық (Ky)", en: "Sensitivity to water shortage (Ky)"}
+par_nitrogen_balance_kg_ha: {ru: "Баланс азота", kk: "Азот балансы", en: "Nitrogen balance"}
+par_humus_balance_t_ha: {ru: "Баланс гумуса", kk: "Қарашірік балансы", en: "Humus balance"}
+par_yield_effect_pct: {ru: "Влияние предшественника на урожай", kk: "Алғы дақылдың өнімге әсері", en: "Effect of the previous crop on yield"}
+par_yield_penalty_pct: {ru: "Потеря урожая при повторном посеве", kk: "Қайталап еккендегі өнім шығыны", en: "Yield loss for a repeated crop"}
+par_soil_penalty_points: {ru: "Штраф почвы при повторном посеве", kk: "Қайталап еккендегі топырақ айыбы", en: "Soil penalty for a repeated crop"}
+par_humus_t_per_point: {ru: "Гумус на 1 пункт индекса почвы", kk: "Топырақ индексінің 1 ұпайына қарашірік", en: "Humus per soil index point"}
+par_nitrogen_kg_per_point: {ru: "Азот на 1 пункт индекса почвы", kk: "Топырақ индексінің 1 ұпайына азот", en: "Nitrogen per soil index point"}
+par_moisture_coef_max: {ru: "Верхний предел коэффициента влаги", kk: "Ылғал коэффициентінің жоғарғы шегі", en: "Upper limit of the moisture factor"}
+par_fallow_stock_gain_pct: {ru: "Прибавка запаса влаги после пара", kk: "Сүрі жерден кейінгі ылғал қорының өсімі", en: "Gain in moisture stock after fallow"}
+par_presowing_stock_norm_mm: {ru: "Норма запаса влаги к посеву", kk: "Егу алдындағы ылғал қорының нормасы", en: "Moisture stock norm before sowing"}
+par_reference_season_precip_mm: {ru: "Опорные осадки сезона", kk: "Маусымның тірек жауын-шашыны", en: "Reference season rainfall"}
+par_yield_index: {ru: "Индекс урожайности области", kk: "Облыстың өнімділік индексі", en: "Yield index of the region"}
+status_verified: {ru: "подтверждено", kk: "расталған", en: "verified"}
+status_assumption: {ru: "допущение", kk: "жорамал", en: "assumption"}
+texture_sand: {ru: "песок", kk: "құм", en: "sand"}
+texture_sandy_loam: {ru: "супесь", kk: "құмдауыт", en: "sandy loam"}
+texture_loam: {ru: "суглинок", kk: "саздауыт", en: "loam"}
+texture_clay_loam: {ru: "тяжёлый суглинок", kk: "ауыр саздауыт", en: "clay loam"}
+texture_clay: {ru: "глина", kk: "саз", en: "clay"}
+smap_bias_note: {ru: "SMAP за 2025–2026 годы расходится с ERA5-Land и POWER. Значения этих лет приведены справочно и не входят ни в норму, ни в медиану, ни в средние.", kk: "2025–2026 жылдардағы SMAP ERA5-Land және POWER деректерінен ерекшеленеді. Бұл жылдардың мәндері анықтама үшін берілген, нормаға, медианаға және орташаға кірмейді.", en: "SMAP for 2025–2026 disagrees with ERA5-Land and POWER. Values of these years are given for reference and are not part of any norm, median or average."}
+price_range_text: {ru: "При ценах на 20 % ниже или выше маржа за план: от {low} до {high} тг/га.", kk: "Бағалар 20 % төмен не жоғары болса, жоспар бойынша маржа: {low} мен {high} тг/га аралығында.", en: "With prices 20 % lower or higher the margin over the plan is {low} to {high} KZT/ha."}
+s_selected: {ru: "Выбранный сценарий", kk: "Таңдалған сценарий", en: "Selected scenario"}
+selected_intro: {ru: "Показан выбранный вами сценарий «{name}»: балл {score} из 5. Наибольший балл при этих весах у сценария «{best}»: {best_score}.", kk: "Сіз таңдаған «{name}» сценарийі көрсетілген: 5-тен {score} ұпай. Осы салмақтарда ең жоғары ұпай «{best}» сценарийінде: {best_score}.", en: "This is the scenario you selected, «{name}»: score {score} out of 5. Under these weights the highest score belongs to «{best}»: {best_score}."}
+credits: {ru: "AgriCascade: Кәрімбай Али, Төлебай Рамазан. Расчёт севооборота и отчёт — на основе проекта nispvl (bibappp, Zenyqtoo, Zere Iliyas и команда).", kk: "AgriCascade: Кәрімбай Али, Төлебай Рамазан. Ауыспалы егіс есебі мен есептеме nispvl жобасы (bibappp, Zenyqtoo, Zere Iliyas және команда) негізінде жасалған.", en: "AgriCascade: Кәрімбай Али, Төлебай Рамазан. The rotation model and this report are based on the nispvl project (bibappp, Zenyqtoo, Zere Iliyas and team)."}

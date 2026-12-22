@@ -1,8 +1,15 @@
 import type { FarmConfig, FieldRecord } from "./schemas";
 import type { RotationParam, Variant } from "./rotationSchemas";
 
+export const weightIds = ["income", "risk", "soil", "water"] as const;
+export type Weights = Record<(typeof weightIds)[number], number>;
+// Own importance of each criterion, from 0 (does not matter) to this.
+export const MAX_WEIGHT = 5;
+
 export type RotationSettings = {
   priority: string;
+  // The user's own importance levels; null uses the weights of the priority.
+  weights: Weights | null;
   horizon: number;
   // A dry year of this field for the stress test; null lets the model choose.
   stressYear: number | null;
@@ -13,7 +20,7 @@ type OwnName = { ru: string; kk: string; en: string };
 export const OWN_ID = "own";
 
 export function defaultSettings(config: FarmConfig): RotationSettings {
-  return { priority: config.priorities[0].id, horizon: config.horizon.default_years, stressYear: null, own: null };
+  return { priority: config.priorities[0].id, weights: null, horizon: config.horizon.default_years, stressYear: null, own: null };
 }
 
 // Keeps the own rotation as long as the plan: extra years go, missing years repeat it from the start.
@@ -21,11 +28,28 @@ export function fitOwn(own: readonly string[], horizon: number): string[] {
   return Array.from({ length: horizon }, (_, i) => own[i % own.length]);
 }
 
+// Starts own weights from the chosen priority, so switching to them does not jump to other results.
+export function weightsFrom(config: FarmConfig, priority: string): Weights {
+  const base = config.priorities.find((p) => p.id === priority)?.weights ?? {};
+  const top = Math.max(...weightIds.map((k) => base[k] ?? 0)) || 1;
+  const level = (k: (typeof weightIds)[number]) => Math.round(((base[k] ?? 0) / top) * MAX_WEIGHT);
+  return { income: level("income"), risk: level("risk"), soil: level("soil"), water: level("water") };
+}
+
+// Shares of the score, in 0..1; null when nothing matters and no score is possible.
+export function weightShares(weights: Weights): Weights | null {
+  const total = weightIds.reduce((sum, k) => sum + weights[k], 0);
+  if (total <= 0) return null;
+  const share = (k: (typeof weightIds)[number]) => weights[k] / total;
+  return { income: share("income"), risk: share("risk"), soil: share("soil"), water: share("water") };
+}
+
 // Settings shared by the calculation and by saving it.
 function settingsBody(s: RotationSettings, config: FarmConfig, name: OwnName) {
   return {
     priority: s.priority,
     horizon_years: s.horizon,
+    ...(s.weights === null ? {} : { weights: s.weights }),
     ...(s.stressYear === null ? {} : { stress_year: s.stressYear }),
     ...(s.own === null
       ? {}

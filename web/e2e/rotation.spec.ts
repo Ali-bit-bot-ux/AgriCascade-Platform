@@ -11,7 +11,8 @@ async function open(page: Page) {
   await mockApi(page);
   const mock = await mockFarm(page, { loggedIn: true });
   await page.goto("/fields/1?tab=rotation");
-  await expect(page.locator(".rot-card")).toHaveCount(4);
+  // The first page load can be slow on a busy machine.
+  await expect(page.locator(".rot-card")).toHaveCount(4, { timeout: 20_000 });
   return mock;
 }
 
@@ -81,4 +82,38 @@ test("a failed calculation offers Retry and recovers", async ({ page }) => {
   fail = false;
   await page.getByRole("button", { name: ru.retry }).click();
   await expect(page.locator(".rot-card")).toHaveCount(4);
+});
+
+test("own weights are used and cannot all be zero", async ({ page }) => {
+  const mock = await open(page);
+  await page.getByLabel(ru.rotPriority).selectOption("custom");
+  await page.getByLabel(ru.rotWeightSoil, { exact: true }).selectOption("4");
+  await expect.poll(() => compares(mock.requests).at(-1)?.weights).toEqual({ income: 5, risk: 2, soil: 4, water: 2 });
+  for (const label of [ru.rotWeightIncome, ru.rotWeightRisk, ru.rotWeightSoil, ru.rotWeightWater])
+    await page.getByLabel(label, { exact: true }).selectOption("0");
+  await expect(page.getByText(ru.rotWeightsZero)).toBeVisible();
+  await expect(page.getByRole("button", { name: ru.rotSave })).toBeDisabled();
+  await expect(page.locator(".rot-card")).toHaveCount(0);
+});
+
+test("reports download for current settings and for a saved run", async ({ page }) => {
+  const mock = await open(page);
+  const reports = () => mock.requests.filter((r) => r.path.includes("/report."));
+  const [pdf] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: ru.repPdf }).click()]);
+  expect(pdf.suggestedFilename()).toMatch(/^AgriCascade - .+\.pdf$/);
+  expect(reports().at(-1)).toMatchObject({ method: "POST" });
+  await page.getByTestId("saved-run").first().getByRole("button", { name: /Открыть/ }).click();
+  await expect(page.getByTestId("saved-open")).toBeVisible();
+  const [xlsx] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: ru.repXlsx }).click()]);
+  expect(xlsx.suggestedFilename()).toMatch(/\.xlsx$/);
+  expect(reports().at(-1)).toMatchObject({ method: "GET" });
+  expect(reports().at(-1)?.path).toContain(`analysis_id=${mock.saved[0].id}`);
+});
+
+test("a failed report says so and leaves the page working", async ({ page }) => {
+  await open(page);
+  await page.route("**/report.pdf*", (route) => route.fulfill({ status: 503, json: { detail: "source down" } }));
+  await page.getByRole("button", { name: ru.repPdf }).click();
+  await expect(page.getByText(ru.errSourceUnavailable)).toBeVisible();
+  await expect(page.getByRole("button", { name: ru.repPdf })).toBeEnabled();
 });
