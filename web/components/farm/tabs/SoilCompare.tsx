@@ -6,6 +6,8 @@ import { KindBadge } from "../Cards";
 
 const textureKeys: Record<string, DictKey> = {
   sand: "textureSand",
+  // SoilGrids summaries from the backend call this class "sandy".
+  sandy: "textureSand",
   sandy_loam: "textureSandyLoam",
   loam: "textureLoam",
   clay_loam: "textureClayLoam",
@@ -17,10 +19,11 @@ export function SoilCompare({ field, overview }: { field: FieldRecord; overview:
   const { t, fmt } = useI18n();
   const top = overview.soil.summary?.topsoil;
   const mine = field.soil;
+  const texture = (id: string | null | undefined) => (id && textureKeys[id] ? t(textureKeys[id]) : t("noData"));
   const rows: [string, string, string][] = [
     [t("humus"), fmt.num(mine.humus_pct, 1), fmt.num(top?.humus_pct, 1)],
     [t("ph"), fmt.num(mine.ph, 1), fmt.num(top?.ph, 1)],
-    [t("texture"), mine.texture ? t(textureKeys[mine.texture] ?? "notSpecified") : t("noData"), overview.soil.summary?.texture_class ?? t("noData")],
+    [t("texture"), texture(mine.texture), texture(overview.soil.summary?.texture_class)],
     [t("claySand"), t("noData"), `${fmt.num(top?.clay_pct, 0)} / ${fmt.num(top?.sand_pct, 0)}`],
     [
       `${t("awc")} (${t("unitMm")})`,

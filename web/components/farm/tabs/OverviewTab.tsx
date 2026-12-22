@@ -45,7 +45,9 @@ export function OverviewTab({
   const o = overview.data;
   const window = o?.drought.window;
   const period = window ? `${window.from}–${window.to}` : o ? `${o.climate.series_from}–${o.climate.series_to}` : "";
-  const basis = o?.conditions.moisture_basis === "smap" ? "NASA SMAP" : "NASA POWER";
+  // The moisture norm uses SMAP for 2015–2024 and POWER for the other years of the window.
+  const basis = o?.conditions.moisture_basis === "smap" ? "NASA SMAP + POWER" : "NASA POWER";
+  const local = (text: { ru: string; kk: string; en?: string }) => text[lang] ?? text.ru;
   return (
     <>
       <section className="sheet panel overview-grid">
@@ -156,8 +158,8 @@ export function OverviewTab({
               {o.resolutions.map((r) => (
                 <li key={r.source}>
                   <strong>{r.title}</strong>
-                  <span className="small">{lang === "kk" ? r.spatial_resolution.kk : r.spatial_resolution.ru}</span>
-                  <span className="small">{lang === "kk" ? r.temporal_coverage.kk : r.temporal_coverage.ru}</span>
+                  <span className="small">{local(r.spatial_resolution)}</span>
+                  <span className="small">{local(r.temporal_coverage)}</span>
                 </li>
               ))}
             </ul>

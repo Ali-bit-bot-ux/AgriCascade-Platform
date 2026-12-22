@@ -17,6 +17,7 @@ with TestClient(app, raise_server_exceptions=False) as c:
 
 def test_missing_core_returns_503(tmp_path):
     env = dict(os.environ, CORE_DIR=str(tmp_path / "CORE_MARK"), PYTHONIOENCODING="utf-8")
-    out = subprocess.run([sys.executable, "-c", CODE], cwd=BACKEND, env=env, capture_output=True, text=True, timeout=120)
+    out = subprocess.run([sys.executable, "-c", CODE], cwd=BACKEND, env=env, capture_output=True, text=True, timeout=120,
+                         check=False)
     lines = out.stdout.split("\n")[:4]
     assert lines == ["503 data_unavailable False"] * 4, out.stdout + out.stderr[-800:]

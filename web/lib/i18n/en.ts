@@ -9,7 +9,7 @@ export const en: Dict = {
   skipLink: "Skip to main content",
   trustButton: "How far to trust it",
   footerSources: "Sources and validation",
-  footerAuthors: "Core and method: Кәрімбай Али, Төлебай Рамазан. Web interface based on FieldShift.",
+  footerAuthors: "Core and method: Кәрімбай Али, Төлебай Рамазан. Web interface based on FieldShift. My fields: nispvl team.",
 
   heroPlace: "Kazakhstan grain belt",
   heroTitle: "A drought signal for your region",

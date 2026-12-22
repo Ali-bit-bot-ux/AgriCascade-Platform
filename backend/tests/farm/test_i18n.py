@@ -1,92 +1,49 @@
-"""Файлы переводов интерфейса: одинаковый набор ключей в ru, kk и en."""
+"""Коды ошибок и предупреждений бэкенда известны интерфейсу; шаблоны текстов есть на трёх языках.
+
+Одинаковый набор ключей, подстановки и казахские буквы в словарях проверяет web/tests/i18n.test.ts."""
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 
-import pytest
 import yaml
+from app.farm.analytics.smap_policy import WARNING_CODE
 
 FARM = Path(__file__).resolve().parents[2] / "app" / "farm"
-#: переводы интерфейса лежат во фронтенде (web/); без них проверки словарей пропускаются
-LOCALES = Path(__file__).resolve().parents[3] / "web" / "src" / "locales" / "farm"
-needs_locales = pytest.mark.skipif(not (LOCALES / "ru.json").is_file(), reason="нет переводов интерфейса farm во web/")
-PLURAL = re.compile(r"_(zero|one|two|few|many|other)$")
+WEB_FARM = Path(__file__).resolve().parents[3] / "web" / "lib" / "farm"
+#: вкладка «Советы» обрабатывает этот код сама: предлагает выбрать почву
+HANDLED_BY_SCREEN = {"soil_type_missing"}
 
 
-def flat(d: dict, prefix: str = "") -> dict[str, str]:
-    out: dict[str, str] = {}
-    for k, v in d.items():
-        key = f"{prefix}.{k}" if prefix else k
-        if isinstance(v, dict):
-            out.update(flat(v, key))
-        else:
-            out[key] = v
-    return out
+def backend_codes(pattern: str) -> set[str]:
+    return {c for p in FARM.rglob("*.py") for c in re.findall(pattern, p.read_text(encoding="utf-8"))}
 
 
-def load(lang: str) -> dict[str, str]:
-    return flat(json.loads((LOCALES / f"{lang}.json").read_text(encoding="utf-8")))
-
-
-@needs_locales
-def test_all_languages_have_same_keys():
-    norm = lambda keys: {PLURAL.sub("", k) for k in keys}  # noqa: E731 — формы множественного числа у языков разные
-    ru = load("ru")
-    for lang in ("kk", "en"):
-        other = load(lang)
-        assert norm(ru) == norm(other), {"only_ru": norm(ru) - norm(other), f"only_{lang}": norm(other) - norm(ru)}
-
-
-@needs_locales
-def test_interpolation_placeholders_match():
-    ru = load("ru")
-    ph = lambda s: set(re.findall(r"{{\s*(\w+)\s*}}", s))  # noqa: E731
-    for lang in ("kk", "en"):
-        other = load(lang)
-        for key, text in ru.items():
-            if key in other:
-                assert ph(text) == ph(other[key]), (lang, key)
+def web_codes(name: str) -> set[str]:
+    """Ключи таблицы ``known`` из web/lib/farm/<name>."""
+    table = re.search(r"const known[^=]*=\s*{(.*?)\n};", (WEB_FARM / name).read_text(encoding="utf-8"), re.S)
+    assert table, name
+    return set(re.findall(r"^\s*(\w+):", table.group(1), re.M))
 
 
 def test_backend_error_codes_are_translated():
-    """Коды ошибок API, которые видит пользователь, переведены на все языки."""
-    app = FARM
-    codes = set()
-    for path in app.rglob("*.py"):
-        codes |= set(re.findall(r'HTTPException\(\s*\d+,\s*detail="(\w+)"', path.read_text(encoding="utf-8")))
+    codes = backend_codes(r'HTTPException\(\s*\d+,\s*detail="(\w+)"')
     assert {"email_taken", "invalid_credentials", "weak_password"} <= codes
-    if not LOCALES.is_dir():
-        return
-    for lang in ("ru", "kk", "en"):
-        keys = load(lang)
-        assert not {c for c in codes if f"errors.{c}" not in keys}, lang
-
-
-@needs_locales
-def test_kazakh_texts_use_kazakh_letters():
-    kk = load("kk")
-    text = "".join(kk.values()).lower()
-    assert set("әғқңөұүһі") <= set(text)
+    assert codes - web_codes("errors.ts") - HANDLED_BY_SCREEN == set()
 
 
 def test_backend_warning_codes_are_translated():
-    """Каждый код предупреждения, который может отдать бэкенд, есть в переводах."""
-    app = FARM
-    codes = set()
-    for path in app.rglob("*.py"):
-        codes |= set(re.findall(r'DataWarning\(\s*"(\w+)"', path.read_text(encoding="utf-8")))
+    codes = backend_codes(r'DataWarning\(\s*"(\w+)"')
     assert codes
-    if not LOCALES.is_dir():
-        return
-    for lang in ("ru", "kk", "en"):
-        keys = load(lang)
-        missing = {c for c in codes if f"warnings.{c}" not in keys}
-        assert not missing, (lang, missing)
+    assert codes - web_codes("warnings.ts") == set()
 
 
-def test_backend_text_templates_cover_both_languages():
+def test_smap_bias_code_is_recognised_by_the_interface():
+    """isSmap2025 в warnings.ts узнаёт код по словам smap и 2025."""
+    assert "smap" in WARNING_CODE and "2025" in WARNING_CODE
+
+
+def test_backend_text_templates_cover_all_languages():
     for name in ("explain.yaml", "report.yaml"):
         data = yaml.safe_load((FARM / "locales" / name).read_text(encoding="utf-8"))
         for key, entry in data.items():

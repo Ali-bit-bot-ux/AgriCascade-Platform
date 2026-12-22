@@ -64,7 +64,7 @@ export function AuthCard({
         )}
         <button type="button" className="secondary" disabled={busy} onClick={() => void startDemo()}>
           <Eye aria-hidden="true" />
-          {t("demoStart")}
+          {t(busy ? "demoPreparing" : "demoStart")}
         </button>
       </section>
     </div>

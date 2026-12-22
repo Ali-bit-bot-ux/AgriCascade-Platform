@@ -466,6 +466,7 @@ dialog.confirm .form-actions {
 }
 .resolution li {
   display: grid;
+  align-content: start;
   gap: 4px;
   border: 1px solid var(--line);
   border-radius: 12px;

@@ -16,8 +16,8 @@ import json
 import os
 import subprocess
 import sys
+from collections.abc import Mapping, Sequence
 from pathlib import Path
-from typing import Dict, List, Mapping, Sequence
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CORE = ROOT / "core"
@@ -53,24 +53,24 @@ def matches(path: str) -> bool:
 
 
 def git(source: Path, *args: str) -> bytes:
-    result = subprocess.run(["git", "-C", str(source), *args], capture_output=True)
+    result = subprocess.run(["git", "-C", str(source), *args], capture_output=True, check=False)
     if result.returncode != 0:
         raise SyncError(f"git {' '.join(args[:2])} завершился с ошибкой: {result.stderr.decode(errors='replace').strip()}")
     return result.stdout
 
 
-def dirty_core_paths(source: Path) -> List[str]:
+def dirty_core_paths(source: Path) -> list[str]:
     out = git(source, "status", "--porcelain", "--untracked-files=all", "--", *SEARCH_ROOTS).decode("utf-8", "replace")
     paths = [line[3:].strip().strip('"') for line in out.splitlines() if line.strip()]
     return sorted(p for p in paths if matches(p))
 
 
-def core_files_at(source: Path, commit: str) -> List[str]:
+def core_files_at(source: Path, commit: str) -> list[str]:
     out = git(source, "ls-tree", "-r", "--name-only", commit, "--", *SEARCH_ROOTS).decode("utf-8")
     return sorted(p for p in out.splitlines() if matches(p))
 
 
-def sync(source: Path, core: Path) -> Dict[str, object]:
+def sync(source: Path, core: Path) -> dict[str, object]:
     dirty = dirty_core_paths(source)
     if dirty:
         raise SyncError("в исходном репозитории изменены пути ядра, синхронизация отклонена: " + ", ".join(dirty))
@@ -78,7 +78,7 @@ def sync(source: Path, core: Path) -> Dict[str, object]:
     files = core_files_at(source, commit)
     if not files:
         raise SyncError("в исходном репозитории не найдено файлов ядра")
-    hashes: Dict[str, str] = {}
+    hashes: dict[str, str] = {}
     for rel in files:
         data = git(source, "cat-file", "blob", f"{commit}:{rel}")
         target = core / rel
@@ -92,7 +92,7 @@ def sync(source: Path, core: Path) -> Dict[str, object]:
     return manifest
 
 
-def unlisted_files(core: Path, listed: Mapping[str, object]) -> List[str]:
+def unlisted_files(core: Path, listed: Mapping[str, object]) -> list[str]:
     found = []
     for path in core.rglob("*"):
         if not path.is_file() or path.name == MANIFEST_NAME or "__pycache__" in path.parts or path.suffix == ".pyc":
@@ -103,7 +103,7 @@ def unlisted_files(core: Path, listed: Mapping[str, object]) -> List[str]:
     return sorted(found)
 
 
-def check(core: Path) -> List[str]:
+def check(core: Path) -> list[str]:
     """Список расхождений core/ с манифестом; пустой список = всё совпадает."""
     manifest_path = core / MANIFEST_NAME
     if not manifest_path.is_file():

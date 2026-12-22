@@ -14,13 +14,18 @@ test("demo, tabs, create, edit and delete against the real API", async ({ page }
   });
   await page.goto("/login");
   await page.getByRole("button", { name: ru.demoStart }).click();
-  await expect(page).toHaveURL(/\/fields$/);
+  // The backend analyses both demo fields before it answers, so the first visit takes several seconds.
+  await expect(page).toHaveURL(/\/fields$/, { timeout: 30_000 });
   await expect(page.getByTestId("field-card")).toHaveCount(2, { timeout: 30_000 });
   await expect(page.getByTestId("risk-1")).toContainText(/2\d{3}/, { timeout: 90_000 });
 
   await page.getByTestId("field-card").first().getByRole("link").click();
   await expect(page.getByText(ru.normsTitle)).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId("warnings")).toBeVisible({ timeout: 60_000 });
+
+  // Codes from the backend never reach the screen untranslated.
+  await expect(page.getByRole("rowheader", { name: ru.texture })).toBeVisible();
+  await expect(page.getByText("clay_loam")).toHaveCount(0);
 
   await page.getByRole("tab", { name: ru.tabClimate }).click();
   await expect(page.locator("svg[role='img']").first()).toBeVisible({ timeout: 90_000 });
@@ -29,9 +34,13 @@ test("demo, tabs, create, edit and delete against the real API", async ({ page }
 
   await page.getByRole("tab", { name: ru.tabBare }).click();
   await expect(page.getByRole("grid")).toBeVisible({ timeout: 90_000 });
+  await expect(page.getByRole("rowheader", { name: ru.thrNdviBare })).toBeVisible();
+  await expect(page.getByText(/ndvi_bare|lamb_2022/)).toHaveCount(0);
 
   await page.getByRole("tab", { name: ru.tabAdvice }).click();
   await expect(page.getByTestId("advice-no-soil")).toBeVisible();
+  // Looking at the example must work without internet.
+  expect(external).toEqual([]);
   await page.getByRole("link", { name: ru.adviceChooseSoil }).click();
   await page.getByLabel(ru.soilType).selectOption("chestnut_dark_light");
   await page.getByRole("button", { name: ru.save }).click();
@@ -53,5 +62,6 @@ test("demo, tabs, create, edit and delete against the real API", async ({ page }
   await page.getByRole("button", { name: /Демо|Пример|Demo/ }).click();
   await page.getByRole("button", { name: ru.logout }).click();
   await expect(page).toHaveURL(/\/login$/);
-  expect(external).toEqual([]);
+  // The field editor shows a map; its tiles are the only thing loaded from outside.
+  expect(external.filter((url) => !url.startsWith("https://tile.openstreetmap.org/"))).toEqual([]);
 });

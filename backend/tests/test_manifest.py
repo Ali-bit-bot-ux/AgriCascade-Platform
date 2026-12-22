@@ -55,10 +55,10 @@ def test_missing_manifest_is_reported(core_copy):
 
 def test_cli_check_exit_codes(core_copy):
     script = str(REPO / "scripts" / "sync_core.py")
-    ok = subprocess.run([sys.executable, script, "--check", "--core-dir", str(core_copy)], capture_output=True)
+    ok = subprocess.run([sys.executable, script, "--check", "--core-dir", str(core_copy)], capture_output=True, check=False)
     assert ok.returncode == 0
     (core_copy / "modules" / "indices.py").write_bytes(b"changed")
-    bad = subprocess.run([sys.executable, script, "--check", "--core-dir", str(core_copy)], capture_output=True)
+    bad = subprocess.run([sys.executable, script, "--check", "--core-dir", str(core_copy)], capture_output=True, check=False)
     assert bad.returncode == 1
 
 

@@ -241,6 +241,8 @@ export const bareSoilSchema = z.object({
       uncertainty: z.enum(["low", "medium", "high"]),
     }),
   ),
+  // Why there is no window, with general advice; sent only when the list above is empty.
+  cover_crop_note: z.object({ basis: i18nText, advice: i18nText.nullable().optional() }).nullable().optional(),
   sources: z.array(sourceMeta),
   warnings: z.array(warningSchema),
 });

@@ -91,12 +91,28 @@ def test_users_are_isolated_including_advice(env):
         register(b, "b@example.org")
         fid = make_field(a, soil={"soil_type": "chestnut_dark_light"})["id"]
         assert b.get(f"{P}/fields").json() == {"fields": []}
-        for path in ("", "/overview", "/seasons", "/risk", "/bare-soil", "/analyses"):
+        for path in ("", "/overview", "/monitoring", "/seasons", "/risk", "/suitability", "/bare-soil", "/analyses",
+                     "/layers/ndvi", "/report.pdf", "/report.xlsx"):
             assert b.get(f"{P}/fields/{fid}{path}").status_code == 404, path
         assert b.get(f"{P}/fields/{fid}/advice", params={"crop_id": "spring_wheat"}).status_code == 404
         assert b.put(f"{P}/fields/{fid}", json=body(), headers=H).status_code == 404
         assert b.delete(f"{P}/fields/{fid}", headers=H).status_code == 404
         assert a.get(f"{P}/fields/{fid}").status_code == 200
+
+
+def test_validation_errors_do_not_echo_input(env):
+    with TestClient(app) as c:
+        r = c.post(f"{P}/auth/login", json={"password": "my-secret-value"}, headers=H)
+        assert r.status_code == 422
+        assert r.json()["detail"][0]["loc"] == ["body", "email"]
+        assert "my-secret-value" not in r.text
+
+
+def test_lone_surrogate_in_body_is_a_client_error(env):
+    with TestClient(app, raise_server_exceptions=False) as c:
+        r = c.post(f"{P}/auth/login", content=b'{"email": "a\\ud800", "password": "x"}',
+                   headers={**H, "Content-Type": "application/json"})
+        assert r.status_code == 422
 
 
 # ---------------------------------------------------------------- регион sko

@@ -73,7 +73,7 @@ def _resolve(dataset: Any, crop_id: str, soil_id: str) -> tuple:
 def build_advice(crop_id: str, soil_id: str, stage_index: int | None, lang: str) -> Advice:
     core = load_core()
     dataset = core.dataset
-    crop, soil = _resolve(dataset, crop_id, soil_id)
+    crop, _ = _resolve(dataset, crop_id, soil_id)
     stage = _stage_text(crop, stage_index)
     roadmap = core.advisor.generate_roadmap(crop_id, soil_id, stage, lang)
     if roadmap.get("status") != "success" or roadmap["crop_profile"]["id"] != crop_id \

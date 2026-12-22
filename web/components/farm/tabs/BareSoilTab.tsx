@@ -4,6 +4,7 @@ import { errorKey } from "@/lib/farm/errors";
 import { bareSoilSchema } from "@/lib/farm/schemas";
 import { useFarm } from "@/lib/farm/useFarm";
 import { useJobPolling } from "@/lib/farm/useJobPolling";
+import type { DictKey } from "@/lib/i18n";
 import { useI18n } from "../../I18n";
 import { ErrorBox, Loading } from "../../Status";
 import { ChartCard } from "../Cards";
@@ -12,6 +13,18 @@ import { TimeChart } from "../charts/TimeChart";
 import { JobProgress } from "../JobProgress";
 import { Warnings } from "../Warnings";
 import { BareSoilGrid, useMonthNames } from "./BareSoilGrid";
+
+// Names for the thresholds and their sources; an unknown id is shown as it is.
+const thresholdKeys: Record<string, [DictKey, DictKey]> = {
+  ndvi_bare: ["thrNdviBare", "thrNdviBareUnit"],
+  erosive_wind_ms: ["thrErosiveWind", "thrErosiveWindUnit"],
+  dry_topsoil: ["thrDryTopsoil", "thrDryTopsoilUnit"],
+};
+const sourceNames: Record<string, string> = {
+  lamb_2022: "Lamb, 2022",
+  rweq_1998: "RWEQ, 1998",
+  chepil_1956: "Chepil, 1956",
+};
 
 export function BareSoilTab({ fieldId }: { fieldId: number }) {
   const { t, lang, fmt } = useI18n();
@@ -83,7 +96,13 @@ export function BareSoilTab({ fieldId }: { fieldId: number }) {
         <h3 id="windows-title">{t("bareWindowsTitle")}</h3>
         <p className="small">{t("bareWindowsHint")}</p>
         {d.cover_crop_windows.length === 0 ? (
-          <p className="notice">{t("bareWindowsEmpty")}</p>
+          <div className="notice">
+            <div>
+              <strong>{t("bareWindowsEmpty")}</strong>
+              {d.cover_crop_note && <span className="block">{text(d.cover_crop_note.basis)}</span>}
+              {d.cover_crop_note?.advice && <span className="block">{text(d.cover_crop_note.advice)}</span>}
+            </div>
+          </div>
         ) : (
           <ul className="windows">
             {d.cover_crop_windows.map((w) => (
@@ -119,10 +138,10 @@ export function BareSoilTab({ fieldId }: { fieldId: number }) {
               <tbody>
                 {d.thresholds.map((x) => (
                   <tr key={x.id}>
-                    <th scope="row">{x.id}</th>
+                    <th scope="row">{thresholdKeys[x.id] ? t(thresholdKeys[x.id][0]) : x.id}</th>
                     <td>{fmt.num(x.value, Math.abs(x.value) < 1 ? 2 : 1)}</td>
-                    <td>{x.unit}</td>
-                    <td>{x.source}</td>
+                    <td>{thresholdKeys[x.id] ? t(thresholdKeys[x.id][1]) : x.unit}</td>
+                    <td>{sourceNames[x.source] ?? x.source}</td>
                     <td>{x.status === "verified" ? t("statusVerified") : t("statusAssumption")}</td>
                   </tr>
                 ))}

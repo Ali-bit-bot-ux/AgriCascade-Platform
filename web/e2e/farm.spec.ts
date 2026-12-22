@@ -95,8 +95,10 @@ test.describe("session", () => {
     const mock = await setup(page, { loggedIn: true });
     await page.goto("/fields");
     await expect(page.getByTestId("field-card")).toHaveCount(2);
-    mock.expireNext = true;
     await page.getByRole("link", { name: ru.navSignal }).click();
+    // Without this wait the next click can come before the page has changed, and nothing is requested again.
+    await expect(page).toHaveURL(/3010\/$/);
+    mock.expireNext = true;
     await page.getByRole("link", { name: ru.navFields }).click();
     await expect(page).toHaveURL(/\/login\?next=%2Ffields&expired=1/);
     await expect(page.getByText(ru.sessionExpired)).toBeVisible();
