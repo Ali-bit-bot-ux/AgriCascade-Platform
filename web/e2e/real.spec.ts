@@ -37,6 +37,29 @@ test("demo, tabs, create, edit and delete against the real API", async ({ page }
   await expect(page.getByRole("rowheader", { name: ru.thrNdviBare })).toBeVisible();
   await expect(page.getByText(/ndvi_bare|lamb_2022/)).toHaveCount(0);
 
+  await page.getByRole("tab", { name: ru.tabRotation }).click();
+  await expect(page.getByTestId("rotation-caveats")).toBeVisible();
+  await expect(page.locator(".rot-card")).toHaveCount(4, { timeout: 60_000 });
+  await page.getByRole("button", { name: ru.rotOwnAdd }).click();
+  await expect(page.locator(".rot-card")).toHaveCount(5, { timeout: 60_000 });
+  await page.getByLabel(ru.rotOwnYear.replace("{n}", "2")).selectOption("fallow");
+  await page.getByLabel(ru.rotHorizon).selectOption("5");
+  await expect(page.getByTestId("variant-own").locator(".rot-crops li")).toHaveCount(5, { timeout: 60_000 });
+  await page.getByLabel(ru.rotStressYear).selectOption({ index: 1 });
+  await expect(page.locator(".rot-card")).toHaveCount(5, { timeout: 60_000 });
+  const before = await page.getByTestId("saved-run").count();
+  await page.getByLabel(ru.rotSaveName).fill("План E2E");
+  await page.getByRole("button", { name: ru.rotSave }).click();
+  await expect(page.getByText(ru.rotSaved)).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByTestId("saved-run")).toHaveCount(before + 1);
+  await page.getByRole("button", { name: ru.rotOpenNamed.replace("{name}", "План E2E") }).click();
+  await expect(page.getByTestId("saved-open")).toContainText("План E2E", { timeout: 30_000 });
+  await expect(page.locator(".rot-card")).toHaveCount(5);
+  await page.getByRole("button", { name: ru.rotDeleteNamed.replace("{name}", "План E2E") }).click();
+  await page.getByRole("dialog").getByRole("button", { name: ru.rotDelete }).click();
+  await expect(page.getByTestId("saved-run")).toHaveCount(before);
+  await expect(page.getByTestId("saved-open")).toHaveCount(0);
+
   await page.getByRole("tab", { name: ru.tabAdvice }).click();
   await expect(page.getByTestId("advice-no-soil")).toBeVisible();
   // Looking at the example must work without internet.

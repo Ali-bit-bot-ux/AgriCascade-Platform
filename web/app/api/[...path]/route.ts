@@ -27,7 +27,8 @@ async function forward(request: NextRequest, { params }: Params) {
       method: request.method,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: request.method === "POST" ? await request.text() : undefined,
-      signal: AbortSignal.timeout(20_000),
+      // As long as the farm proxy: the backend works through one queue, so a short request can wait behind a long one.
+      signal: AbortSignal.timeout(60_000),
       cache: "no-store",
     });
     return new Response(await response.text(), {

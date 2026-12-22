@@ -336,6 +336,7 @@ for (const lang of ["ru", "kk", "en"] as const) {
         ["/fields/1", dict.normsTitle],
         ["/fields/1?tab=climate", dict.chartRain],
         ["/fields/1?tab=bare", dict.bareGridTitle],
+        ["/fields/1?tab=rotation", dict.rotYearsTitle],
         ["/fields/1?tab=advice", dict.adviceNeedSoilTitle],
         ["/login", dict.loginTitle],
       ] as const) {

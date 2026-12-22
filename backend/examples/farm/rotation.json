@@ -1,0 +1,4114 @@
+{
+  "start_year": 2027,
+  "horizon_years": 4,
+  "priority": "max_income",
+  "weights": {
+    "income": 0.5,
+    "risk": 0.2,
+    "soil": 0.15,
+    "water": 0.15,
+    "_rule": {
+      "path": "model.priorities.max_income.weights",
+      "value": {
+        "income": 0.5,
+        "risk": 0.2,
+        "soil": 0.15,
+        "water": 0.15
+      },
+      "unit": "доля",
+      "status": "assumption",
+      "evidence": "preliminary",
+      "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+      "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+    }
+  },
+  "weights_custom": false,
+  "conditions": {
+    "region": "akmola",
+    "area_ha": 313.53,
+    "p_season_normal": 143.9,
+    "stock_normal": 109.8,
+    "p_season_dry": 122.0,
+    "stock_dry": 119.3,
+    "dry_year": 2021,
+    "p_season_ref": 154.1,
+    "stock_ref": 120.0,
+    "awc_mm": 138.0,
+    "moisture_basis": "smap"
+  },
+  "reference_water_mm": 274.1,
+  "normal_water_mm": 253.7,
+  "dry_water_mm": 241.3,
+  "scale_pool": [
+    "wheat_mono",
+    "lentil_flax",
+    "pea_rapeseed_fallow",
+    "chickpea_sunflower"
+  ],
+  "variants": [
+    {
+      "id": "wheat_mono",
+      "name": {
+        "ru": "Как сейчас: пшеница",
+        "kk": "Қазіргідей: бидай",
+        "en": "Current practice: wheat"
+      },
+      "custom": false,
+      "crops": [
+        "wheat",
+        "wheat",
+        "wheat",
+        "wheat"
+      ],
+      "years": [
+        {
+          "index": 1,
+          "year": 2027,
+          "crop": "wheat",
+          "group": "cereal",
+          "predecessor": "wheat",
+          "base_yield_t_ha": 1.001,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": true,
+          "monoculture_run": 6,
+          "monoculture_penalty_pct": -10.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 550.0,
+          "water_deficit_mm": 296.3,
+          "moisture_coef": 0.899,
+          "moisture_coef_dry": 0.838,
+          "yield_t_ha": 0.81,
+          "yield_dry_t_ha": 0.755,
+          "yield_loss_dry_pct": 6.8,
+          "price_kzt_t": 104000.0,
+          "revenue_kzt_ha": 84248,
+          "revenue_dry_kzt_ha": 78507,
+          "cost_kzt_ha": 60000.0,
+          "income_kzt_ha": 24248,
+          "income_dry_kzt_ha": 18507,
+          "nitrogen_kg_ha": -25.0,
+          "humus_t_ha": -0.5,
+          "soil_delta": -6.5,
+          "soil_index": 93.5
+        },
+        {
+          "index": 2,
+          "year": 2028,
+          "crop": "wheat",
+          "group": "cereal",
+          "predecessor": "wheat",
+          "base_yield_t_ha": 1.001,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": true,
+          "monoculture_run": 7,
+          "monoculture_penalty_pct": -10.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 550.0,
+          "water_deficit_mm": 296.3,
+          "moisture_coef": 0.899,
+          "moisture_coef_dry": 0.838,
+          "yield_t_ha": 0.81,
+          "yield_dry_t_ha": 0.755,
+          "yield_loss_dry_pct": 6.8,
+          "price_kzt_t": 104000.0,
+          "revenue_kzt_ha": 84248,
+          "revenue_dry_kzt_ha": 78507,
+          "cost_kzt_ha": 60000.0,
+          "income_kzt_ha": 24248,
+          "income_dry_kzt_ha": 18507,
+          "nitrogen_kg_ha": -25.0,
+          "humus_t_ha": -0.5,
+          "soil_delta": -6.5,
+          "soil_index": 87.0
+        },
+        {
+          "index": 3,
+          "year": 2029,
+          "crop": "wheat",
+          "group": "cereal",
+          "predecessor": "wheat",
+          "base_yield_t_ha": 1.001,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": true,
+          "monoculture_run": 8,
+          "monoculture_penalty_pct": -10.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 550.0,
+          "water_deficit_mm": 296.3,
+          "moisture_coef": 0.899,
+          "moisture_coef_dry": 0.838,
+          "yield_t_ha": 0.81,
+          "yield_dry_t_ha": 0.755,
+          "yield_loss_dry_pct": 6.8,
+          "price_kzt_t": 104000.0,
+          "revenue_kzt_ha": 84248,
+          "revenue_dry_kzt_ha": 78507,
+          "cost_kzt_ha": 60000.0,
+          "income_kzt_ha": 24248,
+          "income_dry_kzt_ha": 18507,
+          "nitrogen_kg_ha": -25.0,
+          "humus_t_ha": -0.5,
+          "soil_delta": -6.5,
+          "soil_index": 80.5
+        },
+        {
+          "index": 4,
+          "year": 2030,
+          "crop": "wheat",
+          "group": "cereal",
+          "predecessor": "wheat",
+          "base_yield_t_ha": 1.001,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": true,
+          "monoculture_run": 9,
+          "monoculture_penalty_pct": -10.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 550.0,
+          "water_deficit_mm": 296.3,
+          "moisture_coef": 0.899,
+          "moisture_coef_dry": 0.838,
+          "yield_t_ha": 0.81,
+          "yield_dry_t_ha": 0.755,
+          "yield_loss_dry_pct": 6.8,
+          "price_kzt_t": 104000.0,
+          "revenue_kzt_ha": 84248,
+          "revenue_dry_kzt_ha": 78507,
+          "cost_kzt_ha": 60000.0,
+          "income_kzt_ha": 24248,
+          "income_dry_kzt_ha": 18507,
+          "nitrogen_kg_ha": -25.0,
+          "humus_t_ha": -0.5,
+          "soil_delta": -6.5,
+          "soil_index": 74.0
+        }
+      ],
+      "totals": {
+        "income_kzt_ha": 96992,
+        "income_per_year_kzt_ha": 24248,
+        "income_field_kzt": 30409902,
+        "revenue_kzt_ha": 336992,
+        "nitrogen_kg_ha": -100.0,
+        "humus_t_ha": -2.0,
+        "soil_index_end": 74.0,
+        "soil_index_change": -26.0,
+        "water_deficit_mean_mm": 296.3,
+        "monoculture_years": 4,
+        "drought_loss_pct": 6.8,
+        "drought_loss_mean_kzt_ha": 5741
+      },
+      "stress": {
+        "per_year": [
+          {
+            "index": 1,
+            "year": 2027,
+            "crop": "wheat",
+            "income_normal_kzt_ha": 24248,
+            "income_dry_kzt_ha": 18507,
+            "loss_kzt_ha": 5741,
+            "total_if_dry_kzt_ha": 91251
+          },
+          {
+            "index": 2,
+            "year": 2028,
+            "crop": "wheat",
+            "income_normal_kzt_ha": 24248,
+            "income_dry_kzt_ha": 18507,
+            "loss_kzt_ha": 5741,
+            "total_if_dry_kzt_ha": 91251
+          },
+          {
+            "index": 3,
+            "year": 2029,
+            "crop": "wheat",
+            "income_normal_kzt_ha": 24248,
+            "income_dry_kzt_ha": 18507,
+            "loss_kzt_ha": 5741,
+            "total_if_dry_kzt_ha": 91251
+          },
+          {
+            "index": 4,
+            "year": 2030,
+            "crop": "wheat",
+            "income_normal_kzt_ha": 24248,
+            "income_dry_kzt_ha": 18507,
+            "loss_kzt_ha": 5741,
+            "total_if_dry_kzt_ha": 91251
+          }
+        ],
+        "total_normal_kzt_ha": 96992,
+        "worst_year_index": 1,
+        "worst_loss_kzt_ha": 5741,
+        "mean_loss_kzt_ha": 5741,
+        "loss_pct_of_revenue": 6.8
+      },
+      "scores": {
+        "soil": {
+          "score": 1.0,
+          "metric": "soil_index_end",
+          "value": 74.0,
+          "unit": "пункты",
+          "better": "higher",
+          "scale_min": 74.0,
+          "scale_max": 84.8,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.wheat.humus_balance_t_ha",
+              "value": -0.5,
+              "unit": "т/га в год",
+              "status": "assumption",
+              "evidence": "literature",
+              "source": "Саттыбаева З.Д. Изменение плодородия почв при сельскохозяйственном использовании // Гидрометеорология и экология. 2004. № 3: потери гумуса под зерновыми 0,5–1 т/га в год, под пропашными в 2–3 раза больше, на парах на 10 % больше, чем под пропашными",
+              "url": "https://journal.kazhydromet.kz/kazgidro/article/download/1712/1656/9214"
+            },
+            {
+              "path": "crops.wheat.nitrogen_balance_kg_ha",
+              "value": -25,
+              "unit": "кг N/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "model.monoculture.soil_penalty_points",
+              "value": -2,
+              "unit": "пункты индекса почвы в год",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "model.soil_index.humus_t_per_point",
+              "value": 0.25,
+              "unit": "т/га на 1 пункт",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "model.soil_index.nitrogen_kg_per_point",
+              "value": 10,
+              "unit": "кг N/га на 1 пункт",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            }
+          ],
+          "assumptions": 5
+        },
+        "water": {
+          "score": 1.7,
+          "metric": "water_deficit_mean_mm",
+          "value": 296.3,
+          "unit": "мм",
+          "better": "lower",
+          "scale_min": 178.5,
+          "scale_max": 321.3,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "regions.akmola.presowing_stock_norm_mm",
+              "value": 120,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Казгидромет / inform.kz: запасы продуктивной влаги в метровом слое в СКО, норма 115–166 мм; пар выше нормы на 7 %, стерня и зябь ниже на 9–25 %",
+              "url": "https://www.inform.kz/ru/zapasy-produktivnoy-vlagi-v-pochve-uvelichilis-v-sko_a3929795"
+            }
+          ],
+          "assumptions": 2
+        },
+        "income": {
+          "score": 1.0,
+          "metric": "income_kzt_ha",
+          "value": 96992,
+          "unit": "тенге/га",
+          "better": "higher",
+          "scale_min": 96992,
+          "scale_max": 158891,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.wheat.base_yield_t_ha",
+              "value": 1.1,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2025 г. в Акмолинской области: 7,6 млн т зерна, средняя урожайность 16,3 ц/га (bizmedia.kz, 02.12.2025); РК 2025 — 16,3 ц/га зерновых и зернобобовых (БНС АСПиР, «Валовый сбор сельскохозяйственных культур за 2025 год»)",
+              "url": "https://bizmedia.kz/2025-12-02-uborochnaya-kampaniya-v-akmolinskoj-oblasti-zavershilas-rekordnymi-rezultatami/"
+            },
+            {
+              "path": "crops.wheat.cost_kzt_ha",
+              "value": 60000,
+              "unit": "тенге/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.ky",
+              "value": 1.15,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.wheat.price_kzt_t",
+              "value": 104000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "model.monoculture.yield_penalty_pct",
+              "value": -10,
+              "unit": "%",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Smith E., Le Roy D., Jeffrey S., Brewin D. Economic Value of Diversified Cropping Systems. WGRF AGR1858, Final Extension Report, 2023 (данные страхования урожая Альберты и Манитобы): горох по гороху 0,85; рапс по рапсу 0,93; пшеница HRS после рапса 1,16, после гороха 1,15 к пшенице по пшенице",
+              "url": "https://poga.ca/wp-content/uploads/2022/06/Extension-Report-AGR-1858-2023011851350.pdf"
+            },
+            {
+              "path": "model.water.moisture_coef_max",
+              "value": 1.3,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "regions.akmola.presowing_stock_norm_mm",
+              "value": 120,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Казгидромет / inform.kz: запасы продуктивной влаги в метровом слое в СКО, норма 115–166 мм; пар выше нормы на 7 %, стерня и зябь ниже на 9–25 %",
+              "url": "https://www.inform.kz/ru/zapasy-produktivnoy-vlagi-v-pochve-uvelichilis-v-sko_a3929795"
+            },
+            {
+              "path": "regions.akmola.reference_season_precip_mm",
+              "value": 154.1,
+              "unit": "мм",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "NASA POWER Daily API (MERRA-2), расчёт скриптом scripts/build_region_reference.py",
+              "url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/"
+            },
+            {
+              "path": "regions.akmola.yield_index",
+              "value": 0.91,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2024 года: урожайность зерновых в СКО 18,6 ц/га, Акмолинской 14,1 ц/га, Костанайской 14,0 ц/га (рекордный год)",
+              "url": "https://dairynews.today/kz/news/kazakhstan-zavershil-uborku-zernovykh-namolocheno-26-5-mln-tonn-urozhaynost-pshenitsy-dostigla-19-8-.html"
+            }
+          ],
+          "assumptions": 7
+        },
+        "risk": {
+          "score": 1.0,
+          "metric": "drought_loss_pct",
+          "value": 6.8,
+          "unit": "%",
+          "better": "lower",
+          "scale_min": 5.4,
+          "scale_max": 6.8,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.wheat.base_yield_t_ha",
+              "value": 1.1,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2025 г. в Акмолинской области: 7,6 млн т зерна, средняя урожайность 16,3 ц/га (bizmedia.kz, 02.12.2025); РК 2025 — 16,3 ц/га зерновых и зернобобовых (БНС АСПиР, «Валовый сбор сельскохозяйственных культур за 2025 год»)",
+              "url": "https://bizmedia.kz/2025-12-02-uborochnaya-kampaniya-v-akmolinskoj-oblasti-zavershilas-rekordnymi-rezultatami/"
+            },
+            {
+              "path": "crops.wheat.ky",
+              "value": 1.15,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.wheat.price_kzt_t",
+              "value": 104000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            }
+          ],
+          "assumptions": 2
+        }
+      },
+      "weighted_score": 1.1,
+      "params_used": 15,
+      "assumptions_used": 12,
+      "confidence": {
+        "params_total": 15,
+        "params_supported": 4,
+        "share": 0.267,
+        "level": "low",
+        "by_evidence": {
+          "agronomist_review": 6,
+          "preliminary": 5,
+          "literature": 3,
+          "definition": 1
+        }
+      },
+      "economics": {
+        "revenue_kzt_ha": 336992,
+        "cost_kzt_ha": 240000,
+        "gross_margin_kzt_ha": 96992,
+        "margin_price_minus20_kzt_ha": 29594,
+        "margin_price_plus20_kzt_ha": 164390,
+        "breakeven_price_factor": 0.712,
+        "per_year": [
+          {
+            "year": 2027,
+            "crop": "wheat",
+            "revenue_kzt_ha": 84248,
+            "cost_kzt_ha": 60000.0,
+            "gross_margin_kzt_ha": 24248
+          },
+          {
+            "year": 2028,
+            "crop": "wheat",
+            "revenue_kzt_ha": 84248,
+            "cost_kzt_ha": 60000.0,
+            "gross_margin_kzt_ha": 24248
+          },
+          {
+            "year": 2029,
+            "crop": "wheat",
+            "revenue_kzt_ha": 84248,
+            "cost_kzt_ha": 60000.0,
+            "gross_margin_kzt_ha": 24248
+          },
+          {
+            "year": 2030,
+            "crop": "wheat",
+            "revenue_kzt_ha": 84248,
+            "cost_kzt_ha": 60000.0,
+            "gross_margin_kzt_ha": 24248
+          }
+        ]
+      },
+      "fits_priority": false,
+      "explanation": [
+        {
+          "code": "monoculture",
+          "ru": "Пшеница идёт 6-й год подряд (2027): накапливаются болезни и сорняки, урожайность ниже ещё на 10 %, индекс почвы теряет дополнительные пункты.",
+          "kk": "Бидай қатарынан 6-жыл егіледі (2027): аурулар мен арамшөптер жиналады, өнімділік тағы 10 % төмендейді, топырақ индексі қосымша ұпай жоғалтады.",
+          "en": "Wheat is grown for the 6th year in a row (2027): diseases and weeds build up, the yield is a further 10 % lower and the soil index loses extra points."
+        },
+        {
+          "code": "drought_single",
+          "ru": "Если год окажется засушливым, как 2021-й, пшеница потеряет около 7 % урожая.",
+          "kk": "Егер жыл 2021 жылғыдай құрғақ болса, бидай өнімнің шамамен 7 %-ын жоғалтады.",
+          "en": "In a dry year like 2021, wheat would lose about 7 % of its yield."
+        },
+        {
+          "code": "water_deficit",
+          "ru": "Самая влаголюбивая культура варианта — пшеница: на сезон нужно около 550 мм влаги, а поле в обычный год даёт около 254 мм.",
+          "kk": "Нұсқадағы ылғалды ең көп қажет ететін дақыл — бидай: оған маусымда шамамен 550 мм ылғал керек, ал егістік қалыпты жылы шамамен 254 мм береді.",
+          "en": "The thirstiest crop in this rotation is wheat: it needs about 550 mm of water per season, while the field provides about 254 mm in a normal year."
+        },
+        {
+          "code": "nitrogen_negative",
+          "ru": "За 4 года почва отдаст около 100 кг азота с гектара (без учёта удобрений).",
+          "kk": "4 жылда топырақ гектарынан шамамен 100 кг азот береді (тыңайтқыштарды есепке алмағанда).",
+          "en": "Over 4 years the soil would lose about 100 kg of nitrogen per hectare (fertiliser not included)."
+        },
+        {
+          "code": "humus",
+          "ru": "Запас гумуса за 4 года изменится примерно на −2 т/га.",
+          "kk": "4 жылда гумус қоры шамамен −2 т/га-ға өзгереді.",
+          "en": "Soil humus over 4 years would change by about −2 t/ha."
+        },
+        {
+          "code": "income_base",
+          "ru": "Доход за 4 года — около 96 992 тенге с гектара. С этим вариантом сравниваются остальные.",
+          "kk": "4 жылғы табыс — гектарынан шамамен 96 992 теңге. Қалған нұсқалар осы нұсқамен салыстырылады.",
+          "en": "Gross margin over 4 years: about 96 992 tenge per hectare. Other rotations are compared with this one."
+        },
+        {
+          "code": "assumptions",
+          "ru": "В расчёте этого варианта 12 из 15 значений пока не подтверждены источником для Северного Казахстана и требуют проверки агрономом.",
+          "kk": "Бұл нұсқаның есебіндегі 15 мәннің 12-і Солтүстік Қазақстан үшін дереккөзбен әлі расталмаған және агрономның тексеруін қажет етеді.",
+          "en": "12 of the 15 values used for this rotation are not yet confirmed by a source for Northern Kazakhstan and should be checked by an agronomist."
+        }
+      ],
+      "bare_days_per_year": 107.0,
+      "exposure_index": 0.1376,
+      "bare_soil": {
+        "status": "ok",
+        "missing_reason": null,
+        "bare_days_per_year": 107.0,
+        "mean_exposure": 0.1376,
+        "risky_days_per_year": 28.9,
+        "per_year": [
+          {
+            "index": 1,
+            "year": 2027,
+            "crop": "wheat",
+            "canopy_start": "05-31",
+            "canopy_end": "09-10",
+            "bare_days": 107,
+            "risky_days": 28.9,
+            "exposure": 0.1376
+          },
+          {
+            "index": 2,
+            "year": 2028,
+            "crop": "wheat",
+            "canopy_start": "05-31",
+            "canopy_end": "09-10",
+            "bare_days": 107,
+            "risky_days": 28.9,
+            "exposure": 0.1376
+          },
+          {
+            "index": 3,
+            "year": 2029,
+            "crop": "wheat",
+            "canopy_start": "05-31",
+            "canopy_end": "09-10",
+            "bare_days": 107,
+            "risky_days": 28.9,
+            "exposure": 0.1376
+          },
+          {
+            "index": 4,
+            "year": 2030,
+            "crop": "wheat",
+            "canopy_start": "05-31",
+            "canopy_end": "09-10",
+            "bare_days": 107,
+            "risky_days": 28.9,
+            "exposure": 0.1376
+          }
+        ],
+        "season": {
+          "start": "04-07",
+          "end": "11-02",
+          "days": 210,
+          "n_years": 11,
+          "period": {
+            "start_year": 2015,
+            "end_year": 2025
+          }
+        },
+        "rules": [
+          {
+            "path": "crops.wheat.sowing_window",
+            "value": {
+              "start": "05-15",
+              "end": "05-31"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна сева",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "РГП «Казгидромет», Управление агрометеорологического прогнозирования. Окончательный прогноз оптимальных сроков сева яровых зерновых культур по территории Казахстана весной 2025 года, табл. 2: Шортанды 14.05–24.05, Атбасар 11.05–21.05, Акколь 14.05–24.05, Костанай 13.05–23.05, Карабалык 17.05–27.05; «прогнозируются несколько раньше установленных климатических сроков»",
+            "url": "https://kazhydromet.kz/uploads/files_calendar/8211/file/68149e8f99317okonchatelnyy-prognoz-srokov-seva-2025-g_.pdf"
+          },
+          {
+            "path": "crops.wheat.harvest_window",
+            "value": {
+              "start": "08-20",
+              "end": "10-01"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна уборки",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "РГП «Казгидромет». Прогноз сроков созревания яровых зерновых культур в 2026 году по территории Казахстана (окончательный), табл. 1: даты сева и восковой спелости яровой пшеницы по постам — Шортанды 18.05 / 11.08, Атбасар 19.05 / 11.08, Костанай 24.05 / 07.08, Карабалык 22.05 / 10.08; в северных областях восковая спелость в основном в первой половине августа, в обычные сроки",
+            "url": "https://kazhydromet.kz/uploads/files_calendar/12253/file/6a697347e3ef3prognoz-sozrevaniya-okonchatelnyy-za-2026-g.pdf"
+          },
+          {
+            "path": "erosion.planner.canopy_start",
+            "value": "sowing_end",
+            "unit": "граница окна сева: sowing_start | sowing_mid | sowing_end",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.planner.canopy_end",
+            "value": "harvest_mid",
+            "unit": "граница окна уборки: harvest_start | harvest_mid | harvest_end",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.erosive_wind.speed_ms",
+            "value": 5.0,
+            "unit": "м/с на высоте 2 м (POWER WS2M_MAX)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Fryrear D.W., Saleh A., Bilbro J.D., Schomberg H.M., Stout J.E., Zobeck T.M. Revised Wind Erosion Equation (RWEQ). Technical Bulletin No. 1. USDA-ARS, Southern Plains Area Cropping Systems Research Laboratory, Wind Erosion and Water Conservation Research Unit, 1998: пороговая скорость эрозионного ветра 5 м/с на высоте 2 м; снежный покров глубже 25,4 мм защищает почву",
+            "url": "https://www.soilerosion.net/old/sen/doc/report_6/RWEQmod.htm"
+          },
+          {
+            "path": "erosion.dry_topsoil.smap_wilting_point_factor",
+            "value": 1.0,
+            "unit": "× влажность завядания слоя 0–5 см (θ_wp, Saxton–Rawls по SoilGrids)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Chepil W.S. Influence of moisture on erodibility of soil by wind. Soil Science Society of America Proceedings 20:288–292, 1956: влага до ~1/3 влажности при 15 атм (завядание) почти не влияет на эродируемость, при влажности завядания эродируемость в среднем падает до нуля",
+            "url": "https://doi.org/10.2136/sssaj1956.03615995002000020033x"
+          },
+          {
+            "path": "erosion.dry_topsoil.gwettop_min_pairs",
+            "value": 60,
+            "unit": "общих дней SMAP и GWETTOP",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.snow.power_frsno_min",
+            "value": 0.5,
+            "unit": "доля ячейки под снегом (POWER FRSNO)",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.snow.power_snodp_min_cm",
+            "value": 2.54,
+            "unit": "см (POWER SNODP)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Fryrear D.W., Saleh A., Bilbro J.D., Schomberg H.M., Stout J.E., Zobeck T.M. Revised Wind Erosion Equation (RWEQ). Technical Bulletin No. 1. USDA-ARS, Southern Plains Area Cropping Systems Research Laboratory, Wind Erosion and Water Conservation Research Unit, 1998: пороговая скорость эрозионного ветра 5 м/с на высоте 2 м; снежный покров глубже 25,4 мм защищает почву",
+            "url": "https://www.soilerosion.net/old/sen/doc/report_6/RWEQmod.htm"
+          },
+          {
+            "path": "erosion.month.min_known_fraction",
+            "value": 0.5,
+            "unit": "доля дней месяца",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.climatology.min_years",
+            "value": 3,
+            "unit": "лет с посчитанным месяцем",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.cover_crop.harvest_end.akmola",
+            "value": "10-01",
+            "unit": "ММ-ДД (типичное окончание уборки зерновых в области)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Сводки об окончании уборки зерновых по областям (новости по данным акиматов): Костанайская — завершена к 07.10.2022 (caravan.kz), 95,1 % площади на 16.10.2025 (inbusiness.kz); Акмолинская — завершена 26.10.2025 (zakon.kz, https://www.zakon.kz/sobytiia/6495657-akmolinskaya-oblast-sobrala-rekordnye-76-milliona-tonn-zerna.html; https://www.inbusiness.kz/ru/last/uborka-2025-s-kakimi-pokazatelyami-idut-k-finishu-dva-severnyh-regiona-rk)",
+            "url": "https://www.caravan.kz/news/v-kostanajjskojj-oblasti-zavershili-uborochnye-raboty-zernovykh-i-zernobobovykh-kultur-882853/"
+          }
+        ],
+        "in_score": false
+      }
+    },
+    {
+      "id": "lentil_flax",
+      "name": {
+        "ru": "С чечевицей и льном",
+        "kk": "Жасымық пен зығырмен",
+        "en": "With lentil and flax"
+      },
+      "custom": false,
+      "crops": [
+        "wheat",
+        "lentil",
+        "wheat",
+        "flax"
+      ],
+      "years": [
+        {
+          "index": 1,
+          "year": 2027,
+          "crop": "wheat",
+          "group": "cereal",
+          "predecessor": "wheat",
+          "base_yield_t_ha": 1.001,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": true,
+          "monoculture_run": 6,
+          "monoculture_penalty_pct": -10.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 550.0,
+          "water_deficit_mm": 296.3,
+          "moisture_coef": 0.899,
+          "moisture_coef_dry": 0.838,
+          "yield_t_ha": 0.81,
+          "yield_dry_t_ha": 0.755,
+          "yield_loss_dry_pct": 6.8,
+          "price_kzt_t": 104000.0,
+          "revenue_kzt_ha": 84248,
+          "revenue_dry_kzt_ha": 78507,
+          "cost_kzt_ha": 60000.0,
+          "income_kzt_ha": 24248,
+          "income_dry_kzt_ha": 18507,
+          "nitrogen_kg_ha": -25.0,
+          "humus_t_ha": -0.5,
+          "soil_delta": -6.5,
+          "soil_index": 93.5
+        },
+        {
+          "index": 2,
+          "year": 2028,
+          "crop": "lentil",
+          "group": "legume",
+          "predecessor": "wheat",
+          "base_yield_t_ha": 0.819,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": false,
+          "monoculture_run": 0,
+          "monoculture_penalty_pct": 0.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 400.0,
+          "water_deficit_mm": 146.3,
+          "moisture_coef": 0.926,
+          "moisture_coef_dry": 0.88,
+          "yield_t_ha": 0.758,
+          "yield_dry_t_ha": 0.721,
+          "yield_loss_dry_pct": 4.9,
+          "price_kzt_t": 127000.0,
+          "revenue_kzt_ha": 96272,
+          "revenue_dry_kzt_ha": 91566,
+          "cost_kzt_ha": 80000.0,
+          "income_kzt_ha": 16272,
+          "income_dry_kzt_ha": 11566,
+          "nitrogen_kg_ha": 15.0,
+          "humus_t_ha": -0.3,
+          "soil_delta": 0.3,
+          "soil_index": 93.8
+        },
+        {
+          "index": 3,
+          "year": 2029,
+          "crop": "wheat",
+          "group": "cereal",
+          "predecessor": "lentil",
+          "base_yield_t_ha": 1.001,
+          "predecessor_effect_pct": 18.0,
+          "predecessor_rule": "wheat_after_lentil",
+          "monoculture": false,
+          "monoculture_run": 1,
+          "monoculture_penalty_pct": 0.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 550.0,
+          "water_deficit_mm": 296.3,
+          "moisture_coef": 0.899,
+          "moisture_coef_dry": 0.838,
+          "yield_t_ha": 1.062,
+          "yield_dry_t_ha": 0.99,
+          "yield_loss_dry_pct": 6.8,
+          "price_kzt_t": 104000.0,
+          "revenue_kzt_ha": 110459,
+          "revenue_dry_kzt_ha": 102932,
+          "cost_kzt_ha": 60000.0,
+          "income_kzt_ha": 50459,
+          "income_dry_kzt_ha": 42932,
+          "nitrogen_kg_ha": -25.0,
+          "humus_t_ha": -0.5,
+          "soil_delta": -4.5,
+          "soil_index": 89.3
+        },
+        {
+          "index": 4,
+          "year": 2030,
+          "crop": "flax",
+          "group": "oilseed",
+          "predecessor": "wheat",
+          "base_yield_t_ha": 0.728,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": false,
+          "monoculture_run": 0,
+          "monoculture_penalty_pct": 0.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 450.0,
+          "water_deficit_mm": 196.3,
+          "moisture_coef": 0.926,
+          "moisture_coef_dry": 0.88,
+          "yield_t_ha": 0.674,
+          "yield_dry_t_ha": 0.641,
+          "yield_loss_dry_pct": 4.9,
+          "price_kzt_t": 211000.0,
+          "revenue_kzt_ha": 142176,
+          "revenue_dry_kzt_ha": 135227,
+          "cost_kzt_ha": 75000.0,
+          "income_kzt_ha": 67176,
+          "income_dry_kzt_ha": 60227,
+          "nitrogen_kg_ha": -25.0,
+          "humus_t_ha": -0.5,
+          "soil_delta": -4.5,
+          "soil_index": 84.8
+        }
+      ],
+      "totals": {
+        "income_kzt_ha": 158155,
+        "income_per_year_kzt_ha": 39539,
+        "income_field_kzt": 49586337,
+        "revenue_kzt_ha": 433155,
+        "nitrogen_kg_ha": -60.0,
+        "humus_t_ha": -1.8,
+        "soil_index_end": 84.8,
+        "soil_index_change": -15.2,
+        "water_deficit_mean_mm": 233.8,
+        "monoculture_years": 1,
+        "drought_loss_pct": 5.8,
+        "drought_loss_mean_kzt_ha": 6231
+      },
+      "stress": {
+        "per_year": [
+          {
+            "index": 1,
+            "year": 2027,
+            "crop": "wheat",
+            "income_normal_kzt_ha": 24248,
+            "income_dry_kzt_ha": 18507,
+            "loss_kzt_ha": 5741,
+            "total_if_dry_kzt_ha": 152414
+          },
+          {
+            "index": 2,
+            "year": 2028,
+            "crop": "lentil",
+            "income_normal_kzt_ha": 16272,
+            "income_dry_kzt_ha": 11566,
+            "loss_kzt_ha": 4706,
+            "total_if_dry_kzt_ha": 153449
+          },
+          {
+            "index": 3,
+            "year": 2029,
+            "crop": "wheat",
+            "income_normal_kzt_ha": 50459,
+            "income_dry_kzt_ha": 42932,
+            "loss_kzt_ha": 7527,
+            "total_if_dry_kzt_ha": 150628
+          },
+          {
+            "index": 4,
+            "year": 2030,
+            "crop": "flax",
+            "income_normal_kzt_ha": 67176,
+            "income_dry_kzt_ha": 60227,
+            "loss_kzt_ha": 6949,
+            "total_if_dry_kzt_ha": 151206
+          }
+        ],
+        "total_normal_kzt_ha": 158155,
+        "worst_year_index": 3,
+        "worst_loss_kzt_ha": 7527,
+        "mean_loss_kzt_ha": 6231,
+        "loss_pct_of_revenue": 5.8
+      },
+      "scores": {
+        "soil": {
+          "score": 5.0,
+          "metric": "soil_index_end",
+          "value": 84.8,
+          "unit": "пункты",
+          "better": "higher",
+          "scale_min": 74.0,
+          "scale_max": 84.8,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.flax.humus_balance_t_ha",
+              "value": -0.5,
+              "unit": "т/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Саттыбаева З.Д. Изменение плодородия почв при сельскохозяйственном использовании // Гидрометеорология и экология. 2004. № 3: потери гумуса под зерновыми 0,5–1 т/га в год, под пропашными в 2–3 раза больше, на парах на 10 % больше, чем под пропашными",
+              "url": "https://journal.kazhydromet.kz/kazgidro/article/download/1712/1656/9214"
+            },
+            {
+              "path": "crops.flax.nitrogen_balance_kg_ha",
+              "value": -25,
+              "unit": "кг N/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.lentil.humus_balance_t_ha",
+              "value": -0.3,
+              "unit": "т/га в год",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.lentil.nitrogen_balance_kg_ha",
+              "value": 15,
+              "unit": "кг N/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Walley F.L. et al. Nitrogen economy of pulse crop production in the Northern Great Plains. Agronomy Journal 99:1710–1718, 2007",
+              "url": "https://doi.org/10.2134/agronj2006.0314s"
+            },
+            {
+              "path": "crops.wheat.humus_balance_t_ha",
+              "value": -0.5,
+              "unit": "т/га в год",
+              "status": "assumption",
+              "evidence": "literature",
+              "source": "Саттыбаева З.Д. Изменение плодородия почв при сельскохозяйственном использовании // Гидрометеорология и экология. 2004. № 3: потери гумуса под зерновыми 0,5–1 т/га в год, под пропашными в 2–3 раза больше, на парах на 10 % больше, чем под пропашными",
+              "url": "https://journal.kazhydromet.kz/kazgidro/article/download/1712/1656/9214"
+            },
+            {
+              "path": "crops.wheat.nitrogen_balance_kg_ha",
+              "value": -25,
+              "unit": "кг N/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "model.monoculture.soil_penalty_points",
+              "value": -2,
+              "unit": "пункты индекса почвы в год",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "model.soil_index.humus_t_per_point",
+              "value": 0.25,
+              "unit": "т/га на 1 пункт",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "model.soil_index.nitrogen_kg_per_point",
+              "value": 10,
+              "unit": "кг N/га на 1 пункт",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            }
+          ],
+          "assumptions": 9
+        },
+        "water": {
+          "score": 3.5,
+          "metric": "water_deficit_mean_mm",
+          "value": 233.8,
+          "unit": "мм",
+          "better": "lower",
+          "scale_min": 178.5,
+          "scale_max": 321.3,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.flax.water_need_mm",
+              "value": 450,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.lentil.water_need_mm",
+              "value": 400,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "regions.akmola.presowing_stock_norm_mm",
+              "value": 120,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Казгидромет / inform.kz: запасы продуктивной влаги в метровом слое в СКО, норма 115–166 мм; пар выше нормы на 7 %, стерня и зябь ниже на 9–25 %",
+              "url": "https://www.inform.kz/ru/zapasy-produktivnoy-vlagi-v-pochve-uvelichilis-v-sko_a3929795"
+            }
+          ],
+          "assumptions": 4
+        },
+        "income": {
+          "score": 5.0,
+          "metric": "income_kzt_ha",
+          "value": 158155,
+          "unit": "тенге/га",
+          "better": "higher",
+          "scale_min": 96992,
+          "scale_max": 158891,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.flax.base_yield_t_ha",
+              "value": 0.8,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.flax.cost_kzt_ha",
+              "value": 75000,
+              "unit": "тенге/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.flax.ky",
+              "value": 1.0,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.flax.price_kzt_t",
+              "value": 211000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.flax.water_need_mm",
+              "value": 450,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.lentil.base_yield_t_ha",
+              "value": 0.9,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.lentil.cost_kzt_ha",
+              "value": 80000,
+              "unit": "тенге/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.lentil.ky",
+              "value": 1.0,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.lentil.price_kzt_t",
+              "value": 127000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.lentil.water_need_mm",
+              "value": 400,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.base_yield_t_ha",
+              "value": 1.1,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2025 г. в Акмолинской области: 7,6 млн т зерна, средняя урожайность 16,3 ц/га (bizmedia.kz, 02.12.2025); РК 2025 — 16,3 ц/га зерновых и зернобобовых (БНС АСПиР, «Валовый сбор сельскохозяйственных культур за 2025 год»)",
+              "url": "https://bizmedia.kz/2025-12-02-uborochnaya-kampaniya-v-akmolinskoj-oblasti-zavershilas-rekordnymi-rezultatami/"
+            },
+            {
+              "path": "crops.wheat.cost_kzt_ha",
+              "value": 60000,
+              "unit": "тенге/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.ky",
+              "value": 1.15,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.wheat.price_kzt_t",
+              "value": 104000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "model.monoculture.yield_penalty_pct",
+              "value": -10,
+              "unit": "%",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Smith E., Le Roy D., Jeffrey S., Brewin D. Economic Value of Diversified Cropping Systems. WGRF AGR1858, Final Extension Report, 2023 (данные страхования урожая Альберты и Манитобы): горох по гороху 0,85; рапс по рапсу 0,93; пшеница HRS после рапса 1,16, после гороха 1,15 к пшенице по пшенице",
+              "url": "https://poga.ca/wp-content/uploads/2022/06/Extension-Report-AGR-1858-2023011851350.pdf"
+            },
+            {
+              "path": "model.water.moisture_coef_max",
+              "value": 1.3,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "predecessors.wheat_after_lentil.yield_effect_pct",
+              "value": 18,
+              "unit": "%",
+              "status": "assumption",
+              "evidence": "literature",
+              "source": "Saskatchewan Pulse Growers: исследование последовательностей культур с зернобобовыми (пшеница после гороха +26 %, после чечевицы +18 % к пшенице по пшенице)",
+              "url": "https://saskpulse.com/research/listing/moving-forward-to-sustainable-development-of-the-saskatchewan-pulse-industry/"
+            },
+            {
+              "path": "regions.akmola.presowing_stock_norm_mm",
+              "value": 120,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Казгидромет / inform.kz: запасы продуктивной влаги в метровом слое в СКО, норма 115–166 мм; пар выше нормы на 7 %, стерня и зябь ниже на 9–25 %",
+              "url": "https://www.inform.kz/ru/zapasy-produktivnoy-vlagi-v-pochve-uvelichilis-v-sko_a3929795"
+            },
+            {
+              "path": "regions.akmola.reference_season_precip_mm",
+              "value": 154.1,
+              "unit": "мм",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "NASA POWER Daily API (MERRA-2), расчёт скриптом scripts/build_region_reference.py",
+              "url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/"
+            },
+            {
+              "path": "regions.akmola.yield_index",
+              "value": 0.91,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2024 года: урожайность зерновых в СКО 18,6 ц/га, Акмолинской 14,1 ц/га, Костанайской 14,0 ц/га (рекордный год)",
+              "url": "https://dairynews.today/kz/news/kazakhstan-zavershil-uborku-zernovykh-namolocheno-26-5-mln-tonn-urozhaynost-pshenitsy-dostigla-19-8-.html"
+            }
+          ],
+          "assumptions": 16
+        },
+        "risk": {
+          "score": 3.9,
+          "metric": "drought_loss_pct",
+          "value": 5.8,
+          "unit": "%",
+          "better": "lower",
+          "scale_min": 5.4,
+          "scale_max": 6.8,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.flax.base_yield_t_ha",
+              "value": 0.8,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.flax.ky",
+              "value": 1.0,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.flax.price_kzt_t",
+              "value": 211000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.flax.water_need_mm",
+              "value": 450,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.lentil.base_yield_t_ha",
+              "value": 0.9,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.lentil.ky",
+              "value": 1.0,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.lentil.price_kzt_t",
+              "value": 127000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.lentil.water_need_mm",
+              "value": 400,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.base_yield_t_ha",
+              "value": 1.1,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2025 г. в Акмолинской области: 7,6 млн т зерна, средняя урожайность 16,3 ц/га (bizmedia.kz, 02.12.2025); РК 2025 — 16,3 ц/га зерновых и зернобобовых (БНС АСПиР, «Валовый сбор сельскохозяйственных культур за 2025 год»)",
+              "url": "https://bizmedia.kz/2025-12-02-uborochnaya-kampaniya-v-akmolinskoj-oblasti-zavershilas-rekordnymi-rezultatami/"
+            },
+            {
+              "path": "crops.wheat.ky",
+              "value": 1.15,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.wheat.price_kzt_t",
+              "value": 104000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            }
+          ],
+          "assumptions": 8
+        }
+      },
+      "weighted_score": 4.55,
+      "params_used": 30,
+      "assumptions_used": 25,
+      "confidence": {
+        "params_total": 30,
+        "params_supported": 7,
+        "share": 0.233,
+        "level": "low",
+        "by_evidence": {
+          "agronomist_review": 14,
+          "preliminary": 9,
+          "literature": 6,
+          "definition": 1
+        }
+      },
+      "economics": {
+        "revenue_kzt_ha": 433155,
+        "cost_kzt_ha": 275000,
+        "gross_margin_kzt_ha": 158155,
+        "margin_price_minus20_kzt_ha": 71524,
+        "margin_price_plus20_kzt_ha": 244786,
+        "breakeven_price_factor": 0.635,
+        "per_year": [
+          {
+            "year": 2027,
+            "crop": "wheat",
+            "revenue_kzt_ha": 84248,
+            "cost_kzt_ha": 60000.0,
+            "gross_margin_kzt_ha": 24248
+          },
+          {
+            "year": 2028,
+            "crop": "lentil",
+            "revenue_kzt_ha": 96272,
+            "cost_kzt_ha": 80000.0,
+            "gross_margin_kzt_ha": 16272
+          },
+          {
+            "year": 2029,
+            "crop": "wheat",
+            "revenue_kzt_ha": 110459,
+            "cost_kzt_ha": 60000.0,
+            "gross_margin_kzt_ha": 50459
+          },
+          {
+            "year": 2030,
+            "crop": "flax",
+            "revenue_kzt_ha": 142176,
+            "cost_kzt_ha": 75000.0,
+            "gross_margin_kzt_ha": 67176
+          }
+        ]
+      },
+      "fits_priority": true,
+      "explanation": [
+        {
+          "code": "monoculture",
+          "ru": "Пшеница идёт 6-й год подряд (2027): накапливаются болезни и сорняки, урожайность ниже ещё на 10 %, индекс почвы теряет дополнительные пункты.",
+          "kk": "Бидай қатарынан 6-жыл егіледі (2027): аурулар мен арамшөптер жиналады, өнімділік тағы 10 % төмендейді, топырақ индексі қосымша ұпай жоғалтады.",
+          "en": "Wheat is grown for the 6th year in a row (2027): diseases and weeds build up, the yield is a further 10 % lower and the soil index loses extra points."
+        },
+        {
+          "code": "legume_then_cereal",
+          "ru": "Предшественник — чечевица: бобовая культура берёт азот из воздуха и оставляет его в почве. Поэтому пшеница в 2029 году даст примерно на 18 % больше, чем по зерновому предшественнику.",
+          "kk": "Алғы дақыл — жасымық: бұршақ дақылы азотты ауадан алып, топырақта қалдырады. Сондықтан 2029 жылы бидай астық алғы дақылына қарағанда шамамен 18 % артық өнім береді.",
+          "en": "Previous crop — lentil: a legume takes nitrogen from the air and leaves it in the soil. So wheat in 2029 should yield about 18 % more than after a cereal."
+        },
+        {
+          "code": "drought_compare",
+          "ru": "Если год окажется засушливым, как 2021-й, меньше всего урожая потеряет чечевица (около 5 %), больше всего — пшеница (около 7 %).",
+          "kk": "Егер жыл 2021 жылғыдай құрғақ болса, өнімді ең аз жоғалтатын — жасымық (шамамен 5 %), ең көп жоғалтатын — бидай (шамамен 7 %).",
+          "en": "In a dry year like 2021, lentil would lose the least yield (about 5 %) and wheat the most (about 7 %)."
+        },
+        {
+          "code": "water_deficit",
+          "ru": "Самая влаголюбивая культура варианта — пшеница: на сезон нужно около 550 мм влаги, а поле в обычный год даёт около 254 мм.",
+          "kk": "Нұсқадағы ылғалды ең көп қажет ететін дақыл — бидай: оған маусымда шамамен 550 мм ылғал керек, ал егістік қалыпты жылы шамамен 254 мм береді.",
+          "en": "The thirstiest crop in this rotation is wheat: it needs about 550 mm of water per season, while the field provides about 254 mm in a normal year."
+        },
+        {
+          "code": "nitrogen_negative",
+          "ru": "За 4 года почва отдаст около 60 кг азота с гектара (без учёта удобрений).",
+          "kk": "4 жылда топырақ гектарынан шамамен 60 кг азот береді (тыңайтқыштарды есепке алмағанда).",
+          "en": "Over 4 years the soil would lose about 60 kg of nitrogen per hectare (fertiliser not included)."
+        },
+        {
+          "code": "humus",
+          "ru": "Запас гумуса за 4 года изменится примерно на −1,8 т/га.",
+          "kk": "4 жылда гумус қоры шамамен −1,8 т/га-ға өзгереді.",
+          "en": "Soil humus over 4 years would change by about −1.8 t/ha."
+        },
+        {
+          "code": "income_more",
+          "ru": "Доход за 4 года — около 158 155 тенге с гектара: на 61 163 тенге/га больше, чем вариант «Как сейчас: пшеница».",
+          "kk": "4 жылғы табыс — гектарынан шамамен 158 155 теңге: «Қазіргідей: бидай» нұсқасынан 61 163 теңге/га артық.",
+          "en": "Gross margin over 4 years: about 158 155 tenge per hectare, 61 163 tenge/ha more than «Current practice: wheat»."
+        },
+        {
+          "code": "fits_priority",
+          "ru": "По выбранному приоритету «Максимальный доход» у этого варианта самый высокий взвешенный балл: 4,55 из 5. Остальные варианты тоже остаются на выбор — решение за вами.",
+          "kk": "Таңдалған «Барынша жоғары табыс» басымдығы бойынша бұл нұсқаның өлшенген ұпайы ең жоғары: 5-тен 4,55. Қалған нұсқалар да таңдауда қалады — шешім өзіңізде.",
+          "en": "For the selected priority «Maximise income» this rotation has the highest weighted score: 4.55 out of 5. The other rotations remain options — the decision is yours."
+        },
+        {
+          "code": "assumptions",
+          "ru": "В расчёте этого варианта 25 из 30 значений пока не подтверждены источником для Северного Казахстана и требуют проверки агрономом.",
+          "kk": "Бұл нұсқаның есебіндегі 30 мәннің 25-і Солтүстік Қазақстан үшін дереккөзбен әлі расталмаған және агрономның тексеруін қажет етеді.",
+          "en": "25 of the 30 values used for this rotation are not yet confirmed by a source for Northern Kazakhstan and should be checked by an agronomist."
+        }
+      ],
+      "bare_days_per_year": 109.8,
+      "exposure_index": 0.141,
+      "bare_soil": {
+        "status": "ok",
+        "missing_reason": null,
+        "bare_days_per_year": 109.8,
+        "mean_exposure": 0.141,
+        "risky_days_per_year": 29.6,
+        "per_year": [
+          {
+            "index": 1,
+            "year": 2027,
+            "crop": "wheat",
+            "canopy_start": "05-31",
+            "canopy_end": "09-10",
+            "bare_days": 107,
+            "risky_days": 28.9,
+            "exposure": 0.1376
+          },
+          {
+            "index": 2,
+            "year": 2028,
+            "crop": "lentil",
+            "canopy_start": "05-31",
+            "canopy_end": "08-25",
+            "bare_days": 123,
+            "risky_days": 33.4,
+            "exposure": 0.1589
+          },
+          {
+            "index": 3,
+            "year": 2029,
+            "crop": "wheat",
+            "canopy_start": "05-31",
+            "canopy_end": "09-10",
+            "bare_days": 107,
+            "risky_days": 28.9,
+            "exposure": 0.1376
+          },
+          {
+            "index": 4,
+            "year": 2030,
+            "crop": "flax",
+            "canopy_start": "05-31",
+            "canopy_end": "09-15",
+            "bare_days": 102,
+            "risky_days": 27.3,
+            "exposure": 0.1299
+          }
+        ],
+        "season": {
+          "start": "04-07",
+          "end": "11-02",
+          "days": 210,
+          "n_years": 11,
+          "period": {
+            "start_year": 2015,
+            "end_year": 2025
+          }
+        },
+        "rules": [
+          {
+            "path": "crops.wheat.sowing_window",
+            "value": {
+              "start": "05-15",
+              "end": "05-31"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна сева",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "РГП «Казгидромет», Управление агрометеорологического прогнозирования. Окончательный прогноз оптимальных сроков сева яровых зерновых культур по территории Казахстана весной 2025 года, табл. 2: Шортанды 14.05–24.05, Атбасар 11.05–21.05, Акколь 14.05–24.05, Костанай 13.05–23.05, Карабалык 17.05–27.05; «прогнозируются несколько раньше установленных климатических сроков»",
+            "url": "https://kazhydromet.kz/uploads/files_calendar/8211/file/68149e8f99317okonchatelnyy-prognoz-srokov-seva-2025-g_.pdf"
+          },
+          {
+            "path": "crops.wheat.harvest_window",
+            "value": {
+              "start": "08-20",
+              "end": "10-01"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна уборки",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "РГП «Казгидромет». Прогноз сроков созревания яровых зерновых культур в 2026 году по территории Казахстана (окончательный), табл. 1: даты сева и восковой спелости яровой пшеницы по постам — Шортанды 18.05 / 11.08, Атбасар 19.05 / 11.08, Костанай 24.05 / 07.08, Карабалык 22.05 / 10.08; в северных областях восковая спелость в основном в первой половине августа, в обычные сроки",
+            "url": "https://kazhydromet.kz/uploads/files_calendar/12253/file/6a697347e3ef3prognoz-sozrevaniya-okonchatelnyy-za-2026-g.pdf"
+          },
+          {
+            "path": "crops.lentil.sowing_window",
+            "value": {
+              "start": "05-15",
+              "end": "05-31"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна сева",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "crops.lentil.harvest_window",
+            "value": {
+              "start": "08-10",
+              "end": "09-10"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна уборки",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "crops.flax.sowing_window",
+            "value": {
+              "start": "05-15",
+              "end": "05-31"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна сева",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "crops.flax.harvest_window",
+            "value": {
+              "start": "09-01",
+              "end": "09-30"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна уборки",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "erosion.planner.canopy_start",
+            "value": "sowing_end",
+            "unit": "граница окна сева: sowing_start | sowing_mid | sowing_end",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.planner.canopy_end",
+            "value": "harvest_mid",
+            "unit": "граница окна уборки: harvest_start | harvest_mid | harvest_end",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.erosive_wind.speed_ms",
+            "value": 5.0,
+            "unit": "м/с на высоте 2 м (POWER WS2M_MAX)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Fryrear D.W., Saleh A., Bilbro J.D., Schomberg H.M., Stout J.E., Zobeck T.M. Revised Wind Erosion Equation (RWEQ). Technical Bulletin No. 1. USDA-ARS, Southern Plains Area Cropping Systems Research Laboratory, Wind Erosion and Water Conservation Research Unit, 1998: пороговая скорость эрозионного ветра 5 м/с на высоте 2 м; снежный покров глубже 25,4 мм защищает почву",
+            "url": "https://www.soilerosion.net/old/sen/doc/report_6/RWEQmod.htm"
+          },
+          {
+            "path": "erosion.dry_topsoil.smap_wilting_point_factor",
+            "value": 1.0,
+            "unit": "× влажность завядания слоя 0–5 см (θ_wp, Saxton–Rawls по SoilGrids)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Chepil W.S. Influence of moisture on erodibility of soil by wind. Soil Science Society of America Proceedings 20:288–292, 1956: влага до ~1/3 влажности при 15 атм (завядание) почти не влияет на эродируемость, при влажности завядания эродируемость в среднем падает до нуля",
+            "url": "https://doi.org/10.2136/sssaj1956.03615995002000020033x"
+          },
+          {
+            "path": "erosion.dry_topsoil.gwettop_min_pairs",
+            "value": 60,
+            "unit": "общих дней SMAP и GWETTOP",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.snow.power_frsno_min",
+            "value": 0.5,
+            "unit": "доля ячейки под снегом (POWER FRSNO)",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.snow.power_snodp_min_cm",
+            "value": 2.54,
+            "unit": "см (POWER SNODP)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Fryrear D.W., Saleh A., Bilbro J.D., Schomberg H.M., Stout J.E., Zobeck T.M. Revised Wind Erosion Equation (RWEQ). Technical Bulletin No. 1. USDA-ARS, Southern Plains Area Cropping Systems Research Laboratory, Wind Erosion and Water Conservation Research Unit, 1998: пороговая скорость эрозионного ветра 5 м/с на высоте 2 м; снежный покров глубже 25,4 мм защищает почву",
+            "url": "https://www.soilerosion.net/old/sen/doc/report_6/RWEQmod.htm"
+          },
+          {
+            "path": "erosion.month.min_known_fraction",
+            "value": 0.5,
+            "unit": "доля дней месяца",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.climatology.min_years",
+            "value": 3,
+            "unit": "лет с посчитанным месяцем",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.cover_crop.harvest_end.akmola",
+            "value": "10-01",
+            "unit": "ММ-ДД (типичное окончание уборки зерновых в области)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Сводки об окончании уборки зерновых по областям (новости по данным акиматов): Костанайская — завершена к 07.10.2022 (caravan.kz), 95,1 % площади на 16.10.2025 (inbusiness.kz); Акмолинская — завершена 26.10.2025 (zakon.kz, https://www.zakon.kz/sobytiia/6495657-akmolinskaya-oblast-sobrala-rekordnye-76-milliona-tonn-zerna.html; https://www.inbusiness.kz/ru/last/uborka-2025-s-kakimi-pokazatelyami-idut-k-finishu-dva-severnyh-regiona-rk)",
+            "url": "https://www.caravan.kz/news/v-kostanajjskojj-oblasti-zavershili-uborochnye-raboty-zernovykh-i-zernobobovykh-kultur-882853/"
+          }
+        ],
+        "in_score": false
+      }
+    },
+    {
+      "id": "pea_rapeseed_fallow",
+      "name": {
+        "ru": "С горохом, рапсом и паром",
+        "kk": "Асбұршақ, рапс және пармен",
+        "en": "With pea, rapeseed and fallow"
+      },
+      "custom": false,
+      "crops": [
+        "wheat",
+        "pea",
+        "rapeseed",
+        "fallow"
+      ],
+      "years": [
+        {
+          "index": 1,
+          "year": 2027,
+          "crop": "wheat",
+          "group": "cereal",
+          "predecessor": "wheat",
+          "base_yield_t_ha": 1.001,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": true,
+          "monoculture_run": 6,
+          "monoculture_penalty_pct": -10.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 550.0,
+          "water_deficit_mm": 296.3,
+          "moisture_coef": 0.899,
+          "moisture_coef_dry": 0.838,
+          "yield_t_ha": 0.81,
+          "yield_dry_t_ha": 0.755,
+          "yield_loss_dry_pct": 6.8,
+          "price_kzt_t": 104000.0,
+          "revenue_kzt_ha": 84248,
+          "revenue_dry_kzt_ha": 78507,
+          "cost_kzt_ha": 60000.0,
+          "income_kzt_ha": 24248,
+          "income_dry_kzt_ha": 18507,
+          "nitrogen_kg_ha": -25.0,
+          "humus_t_ha": -0.5,
+          "soil_delta": -6.5,
+          "soil_index": 93.5
+        },
+        {
+          "index": 2,
+          "year": 2028,
+          "crop": "pea",
+          "group": "legume",
+          "predecessor": "wheat",
+          "base_yield_t_ha": 1.001,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": false,
+          "monoculture_run": 0,
+          "monoculture_penalty_pct": 0.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 425.0,
+          "water_deficit_mm": 171.3,
+          "moisture_coef": 0.907,
+          "moisture_coef_dry": 0.85,
+          "yield_t_ha": 0.908,
+          "yield_dry_t_ha": 0.851,
+          "yield_loss_dry_pct": 6.3,
+          "price_kzt_t": 100000.0,
+          "revenue_kzt_ha": 90761,
+          "revenue_dry_kzt_ha": 85085,
+          "cost_kzt_ha": 70000.0,
+          "income_kzt_ha": 20761,
+          "income_dry_kzt_ha": 15085,
+          "nitrogen_kg_ha": 20.0,
+          "humus_t_ha": -0.3,
+          "soil_delta": 0.8,
+          "soil_index": 94.3
+        },
+        {
+          "index": 3,
+          "year": 2029,
+          "crop": "rapeseed",
+          "group": "oilseed",
+          "predecessor": "pea",
+          "base_yield_t_ha": 0.819,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": false,
+          "monoculture_run": 0,
+          "monoculture_penalty_pct": 0.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 500.0,
+          "water_deficit_mm": 246.3,
+          "moisture_coef": 0.926,
+          "moisture_coef_dry": 0.88,
+          "yield_t_ha": 0.758,
+          "yield_dry_t_ha": 0.721,
+          "yield_loss_dry_pct": 4.9,
+          "price_kzt_t": 225000.0,
+          "revenue_kzt_ha": 170560,
+          "revenue_dry_kzt_ha": 162224,
+          "cost_kzt_ha": 95000.0,
+          "income_kzt_ha": 75560,
+          "income_dry_kzt_ha": 67224,
+          "nitrogen_kg_ha": -30.0,
+          "humus_t_ha": -0.5,
+          "soil_delta": -5.0,
+          "soil_index": 89.3
+        },
+        {
+          "index": 4,
+          "year": 2030,
+          "crop": "fallow",
+          "group": "fallow",
+          "predecessor": "rapeseed",
+          "base_yield_t_ha": 0.0,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": false,
+          "monoculture_run": 0,
+          "monoculture_penalty_pct": 0.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 0.0,
+          "water_deficit_mm": 0.0,
+          "moisture_coef": 1.0,
+          "moisture_coef_dry": 1.0,
+          "yield_t_ha": 0.0,
+          "yield_dry_t_ha": 0.0,
+          "yield_loss_dry_pct": 0.0,
+          "price_kzt_t": 0.0,
+          "revenue_kzt_ha": 0,
+          "revenue_dry_kzt_ha": 0,
+          "cost_kzt_ha": 15000.0,
+          "income_kzt_ha": -15000,
+          "income_dry_kzt_ha": -15000,
+          "nitrogen_kg_ha": 0.0,
+          "humus_t_ha": -1.5,
+          "soil_delta": -6.0,
+          "soil_index": 83.3
+        }
+      ],
+      "totals": {
+        "income_kzt_ha": 105569,
+        "income_per_year_kzt_ha": 26392,
+        "income_field_kzt": 33099049,
+        "revenue_kzt_ha": 345569,
+        "nitrogen_kg_ha": -35.0,
+        "humus_t_ha": -2.8,
+        "soil_index_end": 83.3,
+        "soil_index_change": -16.7,
+        "water_deficit_mean_mm": 178.5,
+        "monoculture_years": 1,
+        "drought_loss_pct": 5.7,
+        "drought_loss_mean_kzt_ha": 4938
+      },
+      "stress": {
+        "per_year": [
+          {
+            "index": 1,
+            "year": 2027,
+            "crop": "wheat",
+            "income_normal_kzt_ha": 24248,
+            "income_dry_kzt_ha": 18507,
+            "loss_kzt_ha": 5741,
+            "total_if_dry_kzt_ha": 99828
+          },
+          {
+            "index": 2,
+            "year": 2028,
+            "crop": "pea",
+            "income_normal_kzt_ha": 20761,
+            "income_dry_kzt_ha": 15085,
+            "loss_kzt_ha": 5676,
+            "total_if_dry_kzt_ha": 99893
+          },
+          {
+            "index": 3,
+            "year": 2029,
+            "crop": "rapeseed",
+            "income_normal_kzt_ha": 75560,
+            "income_dry_kzt_ha": 67224,
+            "loss_kzt_ha": 8336,
+            "total_if_dry_kzt_ha": 97233
+          },
+          {
+            "index": 4,
+            "year": 2030,
+            "crop": "fallow",
+            "income_normal_kzt_ha": -15000,
+            "income_dry_kzt_ha": -15000,
+            "loss_kzt_ha": 0,
+            "total_if_dry_kzt_ha": 105569
+          }
+        ],
+        "total_normal_kzt_ha": 105569,
+        "worst_year_index": 3,
+        "worst_loss_kzt_ha": 8336,
+        "mean_loss_kzt_ha": 4938,
+        "loss_pct_of_revenue": 5.7
+      },
+      "scores": {
+        "soil": {
+          "score": 4.4,
+          "metric": "soil_index_end",
+          "value": 83.3,
+          "unit": "пункты",
+          "better": "higher",
+          "scale_min": 74.0,
+          "scale_max": 84.8,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.fallow.humus_balance_t_ha",
+              "value": -1.5,
+              "unit": "т/га в год",
+              "status": "assumption",
+              "evidence": "literature",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.fallow.nitrogen_balance_kg_ha",
+              "value": 0,
+              "unit": "кг N/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.pea.humus_balance_t_ha",
+              "value": -0.3,
+              "unit": "т/га в год",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.pea.nitrogen_balance_kg_ha",
+              "value": 20,
+              "unit": "кг N/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Walley F.L. et al. Nitrogen economy of pulse crop production in the Northern Great Plains. Agronomy Journal 99:1710–1718, 2007",
+              "url": "https://doi.org/10.2134/agronj2006.0314s"
+            },
+            {
+              "path": "crops.rapeseed.humus_balance_t_ha",
+              "value": -0.5,
+              "unit": "т/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Саттыбаева З.Д. Изменение плодородия почв при сельскохозяйственном использовании // Гидрометеорология и экология. 2004. № 3: потери гумуса под зерновыми 0,5–1 т/га в год, под пропашными в 2–3 раза больше, на парах на 10 % больше, чем под пропашными",
+              "url": "https://journal.kazhydromet.kz/kazgidro/article/download/1712/1656/9214"
+            },
+            {
+              "path": "crops.rapeseed.nitrogen_balance_kg_ha",
+              "value": -30,
+              "unit": "кг N/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.humus_balance_t_ha",
+              "value": -0.5,
+              "unit": "т/га в год",
+              "status": "assumption",
+              "evidence": "literature",
+              "source": "Саттыбаева З.Д. Изменение плодородия почв при сельскохозяйственном использовании // Гидрометеорология и экология. 2004. № 3: потери гумуса под зерновыми 0,5–1 т/га в год, под пропашными в 2–3 раза больше, на парах на 10 % больше, чем под пропашными",
+              "url": "https://journal.kazhydromet.kz/kazgidro/article/download/1712/1656/9214"
+            },
+            {
+              "path": "crops.wheat.nitrogen_balance_kg_ha",
+              "value": -25,
+              "unit": "кг N/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "model.monoculture.soil_penalty_points",
+              "value": -2,
+              "unit": "пункты индекса почвы в год",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "model.soil_index.humus_t_per_point",
+              "value": 0.25,
+              "unit": "т/га на 1 пункт",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "model.soil_index.nitrogen_kg_per_point",
+              "value": 10,
+              "unit": "кг N/га на 1 пункт",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            }
+          ],
+          "assumptions": 11
+        },
+        "water": {
+          "score": 5.0,
+          "metric": "water_deficit_mean_mm",
+          "value": 178.5,
+          "unit": "мм",
+          "better": "lower",
+          "scale_min": 178.5,
+          "scale_max": 321.3,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.fallow.water_need_mm",
+              "value": 0,
+              "unit": "мм",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "crops.pea.water_need_mm",
+              "value": 425,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "literature",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "crops.rapeseed.water_need_mm",
+              "value": 500,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "regions.akmola.presowing_stock_norm_mm",
+              "value": 120,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Казгидромет / inform.kz: запасы продуктивной влаги в метровом слое в СКО, норма 115–166 мм; пар выше нормы на 7 %, стерня и зябь ниже на 9–25 %",
+              "url": "https://www.inform.kz/ru/zapasy-produktivnoy-vlagi-v-pochve-uvelichilis-v-sko_a3929795"
+            }
+          ],
+          "assumptions": 4
+        },
+        "income": {
+          "score": 1.6,
+          "metric": "income_kzt_ha",
+          "value": 105569,
+          "unit": "тенге/га",
+          "better": "higher",
+          "scale_min": 96992,
+          "scale_max": 158891,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.fallow.base_yield_t_ha",
+              "value": 0,
+              "unit": "т/га",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "crops.fallow.cost_kzt_ha",
+              "value": 15000,
+              "unit": "тенге/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.fallow.ky",
+              "value": 0,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "crops.fallow.price_kzt_t",
+              "value": 0,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "crops.fallow.water_need_mm",
+              "value": 0,
+              "unit": "мм",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "crops.pea.base_yield_t_ha",
+              "value": 1.1,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.pea.cost_kzt_ha",
+              "value": 70000,
+              "unit": "тенге/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.pea.ky",
+              "value": 1.15,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.pea.price_kzt_t",
+              "value": 100000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.pea.water_need_mm",
+              "value": 425,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "literature",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "crops.rapeseed.base_yield_t_ha",
+              "value": 0.9,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.rapeseed.cost_kzt_ha",
+              "value": 95000,
+              "unit": "тенге/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.rapeseed.ky",
+              "value": 1.0,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.rapeseed.price_kzt_t",
+              "value": 225000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.rapeseed.water_need_mm",
+              "value": 500,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.base_yield_t_ha",
+              "value": 1.1,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2025 г. в Акмолинской области: 7,6 млн т зерна, средняя урожайность 16,3 ц/га (bizmedia.kz, 02.12.2025); РК 2025 — 16,3 ц/га зерновых и зернобобовых (БНС АСПиР, «Валовый сбор сельскохозяйственных культур за 2025 год»)",
+              "url": "https://bizmedia.kz/2025-12-02-uborochnaya-kampaniya-v-akmolinskoj-oblasti-zavershilas-rekordnymi-rezultatami/"
+            },
+            {
+              "path": "crops.wheat.cost_kzt_ha",
+              "value": 60000,
+              "unit": "тенге/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.ky",
+              "value": 1.15,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.wheat.price_kzt_t",
+              "value": 104000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "model.monoculture.yield_penalty_pct",
+              "value": -10,
+              "unit": "%",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Smith E., Le Roy D., Jeffrey S., Brewin D. Economic Value of Diversified Cropping Systems. WGRF AGR1858, Final Extension Report, 2023 (данные страхования урожая Альберты и Манитобы): горох по гороху 0,85; рапс по рапсу 0,93; пшеница HRS после рапса 1,16, после гороха 1,15 к пшенице по пшенице",
+              "url": "https://poga.ca/wp-content/uploads/2022/06/Extension-Report-AGR-1858-2023011851350.pdf"
+            },
+            {
+              "path": "model.water.moisture_coef_max",
+              "value": 1.3,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "regions.akmola.presowing_stock_norm_mm",
+              "value": 120,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Казгидромет / inform.kz: запасы продуктивной влаги в метровом слое в СКО, норма 115–166 мм; пар выше нормы на 7 %, стерня и зябь ниже на 9–25 %",
+              "url": "https://www.inform.kz/ru/zapasy-produktivnoy-vlagi-v-pochve-uvelichilis-v-sko_a3929795"
+            },
+            {
+              "path": "regions.akmola.reference_season_precip_mm",
+              "value": 154.1,
+              "unit": "мм",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "NASA POWER Daily API (MERRA-2), расчёт скриптом scripts/build_region_reference.py",
+              "url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/"
+            },
+            {
+              "path": "regions.akmola.yield_index",
+              "value": 0.91,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2024 года: урожайность зерновых в СКО 18,6 ц/га, Акмолинской 14,1 ц/га, Костанайской 14,0 ц/га (рекордный год)",
+              "url": "https://dairynews.today/kz/news/kazakhstan-zavershil-uborku-zernovykh-namolocheno-26-5-mln-tonn-urozhaynost-pshenitsy-dostigla-19-8-.html"
+            }
+          ],
+          "assumptions": 15
+        },
+        "risk": {
+          "score": 4.1,
+          "metric": "drought_loss_pct",
+          "value": 5.7,
+          "unit": "%",
+          "better": "lower",
+          "scale_min": 5.4,
+          "scale_max": 6.8,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.fallow.base_yield_t_ha",
+              "value": 0,
+              "unit": "т/га",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "crops.fallow.ky",
+              "value": 0,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "crops.fallow.price_kzt_t",
+              "value": 0,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "crops.fallow.water_need_mm",
+              "value": 0,
+              "unit": "мм",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "crops.pea.base_yield_t_ha",
+              "value": 1.1,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.pea.ky",
+              "value": 1.15,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.pea.price_kzt_t",
+              "value": 100000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.pea.water_need_mm",
+              "value": 425,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "literature",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "crops.rapeseed.base_yield_t_ha",
+              "value": 0.9,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.rapeseed.ky",
+              "value": 1.0,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.rapeseed.price_kzt_t",
+              "value": 225000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.rapeseed.water_need_mm",
+              "value": 500,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.base_yield_t_ha",
+              "value": 1.1,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2025 г. в Акмолинской области: 7,6 млн т зерна, средняя урожайность 16,3 ц/га (bizmedia.kz, 02.12.2025); РК 2025 — 16,3 ц/га зерновых и зернобобовых (БНС АСПиР, «Валовый сбор сельскохозяйственных культур за 2025 год»)",
+              "url": "https://bizmedia.kz/2025-12-02-uborochnaya-kampaniya-v-akmolinskoj-oblasti-zavershilas-rekordnymi-rezultatami/"
+            },
+            {
+              "path": "crops.wheat.ky",
+              "value": 1.15,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.wheat.price_kzt_t",
+              "value": 104000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            }
+          ],
+          "assumptions": 7
+        }
+      },
+      "weighted_score": 3.03,
+      "params_used": 36,
+      "assumptions_used": 26,
+      "confidence": {
+        "params_total": 36,
+        "params_supported": 13,
+        "share": 0.361,
+        "level": "medium",
+        "by_evidence": {
+          "definition": 5,
+          "preliminary": 11,
+          "literature": 8,
+          "agronomist_review": 12
+        }
+      },
+      "economics": {
+        "revenue_kzt_ha": 345569,
+        "cost_kzt_ha": 240000,
+        "gross_margin_kzt_ha": 105569,
+        "margin_price_minus20_kzt_ha": 36455,
+        "margin_price_plus20_kzt_ha": 174683,
+        "breakeven_price_factor": 0.695,
+        "per_year": [
+          {
+            "year": 2027,
+            "crop": "wheat",
+            "revenue_kzt_ha": 84248,
+            "cost_kzt_ha": 60000.0,
+            "gross_margin_kzt_ha": 24248
+          },
+          {
+            "year": 2028,
+            "crop": "pea",
+            "revenue_kzt_ha": 90761,
+            "cost_kzt_ha": 70000.0,
+            "gross_margin_kzt_ha": 20761
+          },
+          {
+            "year": 2029,
+            "crop": "rapeseed",
+            "revenue_kzt_ha": 170560,
+            "cost_kzt_ha": 95000.0,
+            "gross_margin_kzt_ha": 75560
+          },
+          {
+            "year": 2030,
+            "crop": "fallow",
+            "revenue_kzt_ha": 0,
+            "cost_kzt_ha": 15000.0,
+            "gross_margin_kzt_ha": -15000
+          }
+        ]
+      },
+      "fits_priority": false,
+      "explanation": [
+        {
+          "code": "monoculture",
+          "ru": "Пшеница идёт 6-й год подряд (2027): накапливаются болезни и сорняки, урожайность ниже ещё на 10 %, индекс почвы теряет дополнительные пункты.",
+          "kk": "Бидай қатарынан 6-жыл егіледі (2027): аурулар мен арамшөптер жиналады, өнімділік тағы 10 % төмендейді, топырақ индексі қосымша ұпай жоғалтады.",
+          "en": "Wheat is grown for the 6th year in a row (2027): diseases and weeds build up, the yield is a further 10 % lower and the soil index loses extra points."
+        },
+        {
+          "code": "fallow_last",
+          "ru": "Пар в 2030 году дохода не даёт и теряет гумус (около 1,5 т/га), но накапливает влагу для следующего сезона.",
+          "kk": "2030 жылғы пар табыс бермейді және гумус жоғалтады (шамамен 1,5 т/га), бірақ келесі маусымға ылғал жинайды.",
+          "en": "Fallow in 2030 brings no income and loses humus (about 1.5 t/ha), but stores moisture for the next season."
+        },
+        {
+          "code": "drought_compare",
+          "ru": "Если год окажется засушливым, как 2021-й, меньше всего урожая потеряет рапс (около 5 %), больше всего — пшеница (около 7 %).",
+          "kk": "Егер жыл 2021 жылғыдай құрғақ болса, өнімді ең аз жоғалтатын — рапс (шамамен 5 %), ең көп жоғалтатын — бидай (шамамен 7 %).",
+          "en": "In a dry year like 2021, rapeseed would lose the least yield (about 5 %) and wheat the most (about 7 %)."
+        },
+        {
+          "code": "water_deficit",
+          "ru": "Самая влаголюбивая культура варианта — пшеница: на сезон нужно около 550 мм влаги, а поле в обычный год даёт около 254 мм.",
+          "kk": "Нұсқадағы ылғалды ең көп қажет ететін дақыл — бидай: оған маусымда шамамен 550 мм ылғал керек, ал егістік қалыпты жылы шамамен 254 мм береді.",
+          "en": "The thirstiest crop in this rotation is wheat: it needs about 550 mm of water per season, while the field provides about 254 mm in a normal year."
+        },
+        {
+          "code": "nitrogen_negative",
+          "ru": "За 4 года почва отдаст около 35 кг азота с гектара (без учёта удобрений).",
+          "kk": "4 жылда топырақ гектарынан шамамен 35 кг азот береді (тыңайтқыштарды есепке алмағанда).",
+          "en": "Over 4 years the soil would lose about 35 kg of nitrogen per hectare (fertiliser not included)."
+        },
+        {
+          "code": "humus",
+          "ru": "Запас гумуса за 4 года изменится примерно на −2,8 т/га.",
+          "kk": "4 жылда гумус қоры шамамен −2,8 т/га-ға өзгереді.",
+          "en": "Soil humus over 4 years would change by about −2.8 t/ha."
+        },
+        {
+          "code": "income_more",
+          "ru": "Доход за 4 года — около 105 569 тенге с гектара: на 8 577 тенге/га больше, чем вариант «Как сейчас: пшеница».",
+          "kk": "4 жылғы табыс — гектарынан шамамен 105 569 теңге: «Қазіргідей: бидай» нұсқасынан 8 577 теңге/га артық.",
+          "en": "Gross margin over 4 years: about 105 569 tenge per hectare, 8 577 tenge/ha more than «Current practice: wheat»."
+        },
+        {
+          "code": "assumptions",
+          "ru": "В расчёте этого варианта 26 из 36 значений пока не подтверждены источником для Северного Казахстана и требуют проверки агрономом.",
+          "kk": "Бұл нұсқаның есебіндегі 36 мәннің 26-і Солтүстік Қазақстан үшін дереккөзбен әлі расталмаған және агрономның тексеруін қажет етеді.",
+          "en": "26 of the 36 values used for this rotation are not yet confirmed by a source for Northern Kazakhstan and should be checked by an agronomist."
+        }
+      ],
+      "bare_days_per_year": 135.0,
+      "exposure_index": 0.1718,
+      "bare_soil": {
+        "status": "ok",
+        "missing_reason": null,
+        "bare_days_per_year": 135.0,
+        "mean_exposure": 0.1718,
+        "risky_days_per_year": 36.1,
+        "per_year": [
+          {
+            "index": 1,
+            "year": 2027,
+            "crop": "wheat",
+            "canopy_start": "05-31",
+            "canopy_end": "09-10",
+            "bare_days": 107,
+            "risky_days": 28.9,
+            "exposure": 0.1376
+          },
+          {
+            "index": 2,
+            "year": 2028,
+            "crop": "pea",
+            "canopy_start": "05-20",
+            "canopy_end": "08-16",
+            "bare_days": 121,
+            "risky_days": 31.9,
+            "exposure": 0.1517
+          },
+          {
+            "index": 3,
+            "year": 2029,
+            "crop": "rapeseed",
+            "canopy_start": "05-31",
+            "canopy_end": "09-15",
+            "bare_days": 102,
+            "risky_days": 27.3,
+            "exposure": 0.1299
+          },
+          {
+            "index": 4,
+            "year": 2030,
+            "crop": "fallow",
+            "canopy_start": null,
+            "canopy_end": null,
+            "bare_days": 210,
+            "risky_days": 56.2,
+            "exposure": 0.2678
+          }
+        ],
+        "season": {
+          "start": "04-07",
+          "end": "11-02",
+          "days": 210,
+          "n_years": 11,
+          "period": {
+            "start_year": 2015,
+            "end_year": 2025
+          }
+        },
+        "rules": [
+          {
+            "path": "crops.wheat.sowing_window",
+            "value": {
+              "start": "05-15",
+              "end": "05-31"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна сева",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "РГП «Казгидромет», Управление агрометеорологического прогнозирования. Окончательный прогноз оптимальных сроков сева яровых зерновых культур по территории Казахстана весной 2025 года, табл. 2: Шортанды 14.05–24.05, Атбасар 11.05–21.05, Акколь 14.05–24.05, Костанай 13.05–23.05, Карабалык 17.05–27.05; «прогнозируются несколько раньше установленных климатических сроков»",
+            "url": "https://kazhydromet.kz/uploads/files_calendar/8211/file/68149e8f99317okonchatelnyy-prognoz-srokov-seva-2025-g_.pdf"
+          },
+          {
+            "path": "crops.wheat.harvest_window",
+            "value": {
+              "start": "08-20",
+              "end": "10-01"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна уборки",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "РГП «Казгидромет». Прогноз сроков созревания яровых зерновых культур в 2026 году по территории Казахстана (окончательный), табл. 1: даты сева и восковой спелости яровой пшеницы по постам — Шортанды 18.05 / 11.08, Атбасар 19.05 / 11.08, Костанай 24.05 / 07.08, Карабалык 22.05 / 10.08; в северных областях восковая спелость в основном в первой половине августа, в обычные сроки",
+            "url": "https://kazhydromet.kz/uploads/files_calendar/12253/file/6a697347e3ef3prognoz-sozrevaniya-okonchatelnyy-za-2026-g.pdf"
+          },
+          {
+            "path": "crops.pea.sowing_window",
+            "value": {
+              "start": "05-05",
+              "end": "05-20"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна сева",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "crops.pea.harvest_window",
+            "value": {
+              "start": "08-01",
+              "end": "08-31"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна уборки",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "crops.rapeseed.sowing_window",
+            "value": {
+              "start": "05-15",
+              "end": "05-31"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна сева",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "crops.rapeseed.harvest_window",
+            "value": {
+              "start": "09-01",
+              "end": "09-30"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна уборки",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "crops.fallow.bare_whole_season",
+            "value": true,
+            "unit": "—",
+            "status": "verified",
+            "evidence": "definition",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.planner.canopy_start",
+            "value": "sowing_end",
+            "unit": "граница окна сева: sowing_start | sowing_mid | sowing_end",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.planner.canopy_end",
+            "value": "harvest_mid",
+            "unit": "граница окна уборки: harvest_start | harvest_mid | harvest_end",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.erosive_wind.speed_ms",
+            "value": 5.0,
+            "unit": "м/с на высоте 2 м (POWER WS2M_MAX)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Fryrear D.W., Saleh A., Bilbro J.D., Schomberg H.M., Stout J.E., Zobeck T.M. Revised Wind Erosion Equation (RWEQ). Technical Bulletin No. 1. USDA-ARS, Southern Plains Area Cropping Systems Research Laboratory, Wind Erosion and Water Conservation Research Unit, 1998: пороговая скорость эрозионного ветра 5 м/с на высоте 2 м; снежный покров глубже 25,4 мм защищает почву",
+            "url": "https://www.soilerosion.net/old/sen/doc/report_6/RWEQmod.htm"
+          },
+          {
+            "path": "erosion.dry_topsoil.smap_wilting_point_factor",
+            "value": 1.0,
+            "unit": "× влажность завядания слоя 0–5 см (θ_wp, Saxton–Rawls по SoilGrids)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Chepil W.S. Influence of moisture on erodibility of soil by wind. Soil Science Society of America Proceedings 20:288–292, 1956: влага до ~1/3 влажности при 15 атм (завядание) почти не влияет на эродируемость, при влажности завядания эродируемость в среднем падает до нуля",
+            "url": "https://doi.org/10.2136/sssaj1956.03615995002000020033x"
+          },
+          {
+            "path": "erosion.dry_topsoil.gwettop_min_pairs",
+            "value": 60,
+            "unit": "общих дней SMAP и GWETTOP",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.snow.power_frsno_min",
+            "value": 0.5,
+            "unit": "доля ячейки под снегом (POWER FRSNO)",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.snow.power_snodp_min_cm",
+            "value": 2.54,
+            "unit": "см (POWER SNODP)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Fryrear D.W., Saleh A., Bilbro J.D., Schomberg H.M., Stout J.E., Zobeck T.M. Revised Wind Erosion Equation (RWEQ). Technical Bulletin No. 1. USDA-ARS, Southern Plains Area Cropping Systems Research Laboratory, Wind Erosion and Water Conservation Research Unit, 1998: пороговая скорость эрозионного ветра 5 м/с на высоте 2 м; снежный покров глубже 25,4 мм защищает почву",
+            "url": "https://www.soilerosion.net/old/sen/doc/report_6/RWEQmod.htm"
+          },
+          {
+            "path": "erosion.month.min_known_fraction",
+            "value": 0.5,
+            "unit": "доля дней месяца",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.climatology.min_years",
+            "value": 3,
+            "unit": "лет с посчитанным месяцем",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.cover_crop.harvest_end.akmola",
+            "value": "10-01",
+            "unit": "ММ-ДД (типичное окончание уборки зерновых в области)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Сводки об окончании уборки зерновых по областям (новости по данным акиматов): Костанайская — завершена к 07.10.2022 (caravan.kz), 95,1 % площади на 16.10.2025 (inbusiness.kz); Акмолинская — завершена 26.10.2025 (zakon.kz, https://www.zakon.kz/sobytiia/6495657-akmolinskaya-oblast-sobrala-rekordnye-76-milliona-tonn-zerna.html; https://www.inbusiness.kz/ru/last/uborka-2025-s-kakimi-pokazatelyami-idut-k-finishu-dva-severnyh-regiona-rk)",
+            "url": "https://www.caravan.kz/news/v-kostanajjskojj-oblasti-zavershili-uborochnye-raboty-zernovykh-i-zernobobovykh-kultur-882853/"
+          }
+        ],
+        "in_score": false
+      }
+    },
+    {
+      "id": "chickpea_sunflower",
+      "name": {
+        "ru": "С нутом и подсолнечником",
+        "kk": "Ноқат пен күнбағыспен",
+        "en": "With chickpea and sunflower"
+      },
+      "custom": false,
+      "crops": [
+        "wheat",
+        "chickpea",
+        "sunflower",
+        "wheat"
+      ],
+      "years": [
+        {
+          "index": 1,
+          "year": 2027,
+          "crop": "wheat",
+          "group": "cereal",
+          "predecessor": "wheat",
+          "base_yield_t_ha": 1.001,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": true,
+          "monoculture_run": 6,
+          "monoculture_penalty_pct": -10.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 550.0,
+          "water_deficit_mm": 296.3,
+          "moisture_coef": 0.899,
+          "moisture_coef_dry": 0.838,
+          "yield_t_ha": 0.81,
+          "yield_dry_t_ha": 0.755,
+          "yield_loss_dry_pct": 6.8,
+          "price_kzt_t": 104000.0,
+          "revenue_kzt_ha": 84248,
+          "revenue_dry_kzt_ha": 78507,
+          "cost_kzt_ha": 60000.0,
+          "income_kzt_ha": 24248,
+          "income_dry_kzt_ha": 18507,
+          "nitrogen_kg_ha": -25.0,
+          "humus_t_ha": -0.5,
+          "soil_delta": -6.5,
+          "soil_index": 93.5
+        },
+        {
+          "index": 2,
+          "year": 2028,
+          "crop": "chickpea",
+          "group": "legume",
+          "predecessor": "wheat",
+          "base_yield_t_ha": 0.728,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": false,
+          "monoculture_run": 0,
+          "monoculture_penalty_pct": 0.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 400.0,
+          "water_deficit_mm": 146.3,
+          "moisture_coef": 0.926,
+          "moisture_coef_dry": 0.88,
+          "yield_t_ha": 0.674,
+          "yield_dry_t_ha": 0.641,
+          "yield_loss_dry_pct": 4.9,
+          "price_kzt_t": 150000.0,
+          "revenue_kzt_ha": 101073,
+          "revenue_dry_kzt_ha": 96133,
+          "cost_kzt_ha": 75000.0,
+          "income_kzt_ha": 26073,
+          "income_dry_kzt_ha": 21133,
+          "nitrogen_kg_ha": 5.0,
+          "humus_t_ha": -0.3,
+          "soil_delta": -0.7,
+          "soil_index": 92.8
+        },
+        {
+          "index": 3,
+          "year": 2029,
+          "crop": "sunflower",
+          "group": "oilseed",
+          "predecessor": "chickpea",
+          "base_yield_t_ha": 0.819,
+          "predecessor_effect_pct": 0.0,
+          "predecessor_rule": null,
+          "monoculture": false,
+          "monoculture_run": 0,
+          "monoculture_penalty_pct": 0.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 800.0,
+          "water_deficit_mm": 546.3,
+          "moisture_coef": 0.935,
+          "moisture_coef_dry": 0.896,
+          "yield_t_ha": 0.766,
+          "yield_dry_t_ha": 0.734,
+          "yield_loss_dry_pct": 4.2,
+          "price_kzt_t": 221000.0,
+          "revenue_kzt_ha": 169322,
+          "revenue_dry_kzt_ha": 162224,
+          "cost_kzt_ha": 85000.0,
+          "income_kzt_ha": 84322,
+          "income_dry_kzt_ha": 77224,
+          "nitrogen_kg_ha": -25.0,
+          "humus_t_ha": -1.0,
+          "soil_delta": -6.5,
+          "soil_index": 86.3
+        },
+        {
+          "index": 4,
+          "year": 2030,
+          "crop": "wheat",
+          "group": "cereal",
+          "predecessor": "sunflower",
+          "base_yield_t_ha": 1.001,
+          "predecessor_effect_pct": -10.0,
+          "predecessor_rule": "cereal_after_sunflower",
+          "monoculture": false,
+          "monoculture_run": 1,
+          "monoculture_penalty_pct": 0.0,
+          "after_fallow": false,
+          "stock_mm": 109.8,
+          "water_available_mm": 253.7,
+          "water_need_mm": 550.0,
+          "water_deficit_mm": 296.3,
+          "moisture_coef": 0.899,
+          "moisture_coef_dry": 0.838,
+          "yield_t_ha": 0.81,
+          "yield_dry_t_ha": 0.755,
+          "yield_loss_dry_pct": 6.8,
+          "price_kzt_t": 104000.0,
+          "revenue_kzt_ha": 84248,
+          "revenue_dry_kzt_ha": 78507,
+          "cost_kzt_ha": 60000.0,
+          "income_kzt_ha": 24248,
+          "income_dry_kzt_ha": 18507,
+          "nitrogen_kg_ha": -25.0,
+          "humus_t_ha": -0.5,
+          "soil_delta": -4.5,
+          "soil_index": 81.8
+        }
+      ],
+      "totals": {
+        "income_kzt_ha": 158891,
+        "income_per_year_kzt_ha": 39723,
+        "income_field_kzt": 49817095,
+        "revenue_kzt_ha": 438891,
+        "nitrogen_kg_ha": -70.0,
+        "humus_t_ha": -2.3,
+        "soil_index_end": 81.8,
+        "soil_index_change": -18.2,
+        "water_deficit_mean_mm": 321.3,
+        "monoculture_years": 1,
+        "drought_loss_pct": 5.4,
+        "drought_loss_mean_kzt_ha": 5880
+      },
+      "stress": {
+        "per_year": [
+          {
+            "index": 1,
+            "year": 2027,
+            "crop": "wheat",
+            "income_normal_kzt_ha": 24248,
+            "income_dry_kzt_ha": 18507,
+            "loss_kzt_ha": 5741,
+            "total_if_dry_kzt_ha": 153150
+          },
+          {
+            "index": 2,
+            "year": 2028,
+            "crop": "chickpea",
+            "income_normal_kzt_ha": 26073,
+            "income_dry_kzt_ha": 21133,
+            "loss_kzt_ha": 4940,
+            "total_if_dry_kzt_ha": 153951
+          },
+          {
+            "index": 3,
+            "year": 2029,
+            "crop": "sunflower",
+            "income_normal_kzt_ha": 84322,
+            "income_dry_kzt_ha": 77224,
+            "loss_kzt_ha": 7098,
+            "total_if_dry_kzt_ha": 151793
+          },
+          {
+            "index": 4,
+            "year": 2030,
+            "crop": "wheat",
+            "income_normal_kzt_ha": 24248,
+            "income_dry_kzt_ha": 18507,
+            "loss_kzt_ha": 5741,
+            "total_if_dry_kzt_ha": 153150
+          }
+        ],
+        "total_normal_kzt_ha": 158891,
+        "worst_year_index": 3,
+        "worst_loss_kzt_ha": 7098,
+        "mean_loss_kzt_ha": 5880,
+        "loss_pct_of_revenue": 5.4
+      },
+      "scores": {
+        "soil": {
+          "score": 3.9,
+          "metric": "soil_index_end",
+          "value": 81.8,
+          "unit": "пункты",
+          "better": "higher",
+          "scale_min": 74.0,
+          "scale_max": 84.8,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.chickpea.humus_balance_t_ha",
+              "value": -0.3,
+              "unit": "т/га в год",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.chickpea.nitrogen_balance_kg_ha",
+              "value": 5,
+              "unit": "кг N/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Walley F.L. et al. Nitrogen economy of pulse crop production in the Northern Great Plains. Agronomy Journal 99:1710–1718, 2007",
+              "url": "https://doi.org/10.2134/agronj2006.0314s"
+            },
+            {
+              "path": "crops.sunflower.humus_balance_t_ha",
+              "value": -1.0,
+              "unit": "т/га в год",
+              "status": "assumption",
+              "evidence": "literature",
+              "source": "Саттыбаева З.Д. Изменение плодородия почв при сельскохозяйственном использовании // Гидрометеорология и экология. 2004. № 3: потери гумуса под зерновыми 0,5–1 т/га в год, под пропашными в 2–3 раза больше, на парах на 10 % больше, чем под пропашными",
+              "url": "https://journal.kazhydromet.kz/kazgidro/article/download/1712/1656/9214"
+            },
+            {
+              "path": "crops.sunflower.nitrogen_balance_kg_ha",
+              "value": -25,
+              "unit": "кг N/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.humus_balance_t_ha",
+              "value": -0.5,
+              "unit": "т/га в год",
+              "status": "assumption",
+              "evidence": "literature",
+              "source": "Саттыбаева З.Д. Изменение плодородия почв при сельскохозяйственном использовании // Гидрометеорология и экология. 2004. № 3: потери гумуса под зерновыми 0,5–1 т/га в год, под пропашными в 2–3 раза больше, на парах на 10 % больше, чем под пропашными",
+              "url": "https://journal.kazhydromet.kz/kazgidro/article/download/1712/1656/9214"
+            },
+            {
+              "path": "crops.wheat.nitrogen_balance_kg_ha",
+              "value": -25,
+              "unit": "кг N/га в год",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "model.monoculture.soil_penalty_points",
+              "value": -2,
+              "unit": "пункты индекса почвы в год",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "model.soil_index.humus_t_per_point",
+              "value": 0.25,
+              "unit": "т/га на 1 пункт",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "model.soil_index.nitrogen_kg_per_point",
+              "value": 10,
+              "unit": "кг N/га на 1 пункт",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            }
+          ],
+          "assumptions": 9
+        },
+        "water": {
+          "score": 1.0,
+          "metric": "water_deficit_mean_mm",
+          "value": 321.3,
+          "unit": "мм",
+          "better": "lower",
+          "scale_min": 178.5,
+          "scale_max": 321.3,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.chickpea.water_need_mm",
+              "value": 400,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.sunflower.water_need_mm",
+              "value": 800,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "regions.akmola.presowing_stock_norm_mm",
+              "value": 120,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Казгидромет / inform.kz: запасы продуктивной влаги в метровом слое в СКО, норма 115–166 мм; пар выше нормы на 7 %, стерня и зябь ниже на 9–25 %",
+              "url": "https://www.inform.kz/ru/zapasy-produktivnoy-vlagi-v-pochve-uvelichilis-v-sko_a3929795"
+            }
+          ],
+          "assumptions": 4
+        },
+        "income": {
+          "score": 5.0,
+          "metric": "income_kzt_ha",
+          "value": 158891,
+          "unit": "тенге/га",
+          "better": "higher",
+          "scale_min": 96992,
+          "scale_max": 158891,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.chickpea.base_yield_t_ha",
+              "value": 0.8,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.chickpea.cost_kzt_ha",
+              "value": 75000,
+              "unit": "тенге/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.chickpea.ky",
+              "value": 1.0,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.chickpea.price_kzt_t",
+              "value": 150000,
+              "unit": "тенге/т",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.chickpea.water_need_mm",
+              "value": 400,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.sunflower.base_yield_t_ha",
+              "value": 0.9,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.sunflower.cost_kzt_ha",
+              "value": 85000,
+              "unit": "тенге/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.sunflower.ky",
+              "value": 0.95,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.sunflower.price_kzt_t",
+              "value": 221000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.sunflower.water_need_mm",
+              "value": 800,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "crops.wheat.base_yield_t_ha",
+              "value": 1.1,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2025 г. в Акмолинской области: 7,6 млн т зерна, средняя урожайность 16,3 ц/га (bizmedia.kz, 02.12.2025); РК 2025 — 16,3 ц/га зерновых и зернобобовых (БНС АСПиР, «Валовый сбор сельскохозяйственных культур за 2025 год»)",
+              "url": "https://bizmedia.kz/2025-12-02-uborochnaya-kampaniya-v-akmolinskoj-oblasti-zavershilas-rekordnymi-rezultatami/"
+            },
+            {
+              "path": "crops.wheat.cost_kzt_ha",
+              "value": 60000,
+              "unit": "тенге/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.wheat.ky",
+              "value": 1.15,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.wheat.price_kzt_t",
+              "value": 104000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "model.monoculture.yield_penalty_pct",
+              "value": -10,
+              "unit": "%",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Smith E., Le Roy D., Jeffrey S., Brewin D. Economic Value of Diversified Cropping Systems. WGRF AGR1858, Final Extension Report, 2023 (данные страхования урожая Альберты и Манитобы): горох по гороху 0,85; рапс по рапсу 0,93; пшеница HRS после рапса 1,16, после гороха 1,15 к пшенице по пшенице",
+              "url": "https://poga.ca/wp-content/uploads/2022/06/Extension-Report-AGR-1858-2023011851350.pdf"
+            },
+            {
+              "path": "model.water.moisture_coef_max",
+              "value": 1.3,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+              "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+            },
+            {
+              "path": "predecessors.cereal_after_sunflower.yield_effect_pct",
+              "value": -10,
+              "unit": "%",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "regions.akmola.presowing_stock_norm_mm",
+              "value": 120,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Казгидромет / inform.kz: запасы продуктивной влаги в метровом слое в СКО, норма 115–166 мм; пар выше нормы на 7 %, стерня и зябь ниже на 9–25 %",
+              "url": "https://www.inform.kz/ru/zapasy-produktivnoy-vlagi-v-pochve-uvelichilis-v-sko_a3929795"
+            },
+            {
+              "path": "regions.akmola.reference_season_precip_mm",
+              "value": 154.1,
+              "unit": "мм",
+              "status": "verified",
+              "evidence": "definition",
+              "source": "NASA POWER Daily API (MERRA-2), расчёт скриптом scripts/build_region_reference.py",
+              "url": "https://power.larc.nasa.gov/docs/services/api/temporal/daily/"
+            },
+            {
+              "path": "regions.akmola.yield_index",
+              "value": 0.91,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2024 года: урожайность зерновых в СКО 18,6 ц/га, Акмолинской 14,1 ц/га, Костанайской 14,0 ц/га (рекордный год)",
+              "url": "https://dairynews.today/kz/news/kazakhstan-zavershil-uborku-zernovykh-namolocheno-26-5-mln-tonn-urozhaynost-pshenitsy-dostigla-19-8-.html"
+            }
+          ],
+          "assumptions": 16
+        },
+        "risk": {
+          "score": 5.0,
+          "metric": "drought_loss_pct",
+          "value": 5.4,
+          "unit": "%",
+          "better": "lower",
+          "scale_min": 5.4,
+          "scale_max": 6.8,
+          "pool_size": 4,
+          "params": [
+            {
+              "path": "crops.chickpea.base_yield_t_ha",
+              "value": 0.8,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.chickpea.ky",
+              "value": 1.0,
+              "unit": "—",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.chickpea.price_kzt_t",
+              "value": 150000,
+              "unit": "тенге/т",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.chickpea.water_need_mm",
+              "value": 400,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Экспертная оценка разработчиков без первоисточника",
+              "url": "TODO: ссылка"
+            },
+            {
+              "path": "crops.sunflower.base_yield_t_ha",
+              "value": 0.9,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "preliminary",
+              "source": "Бюро национальной статистики АСПиР РК: урожайность сельскохозяйственных культур по областям",
+              "url": "https://stat.gov.kz/industries/busi-ness-statistics/stat-forrest-village-hunt-fish/publications/"
+            },
+            {
+              "path": "crops.sunflower.ky",
+              "value": 0.95,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.sunflower.price_kzt_t",
+              "value": 221000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.sunflower.water_need_mm",
+              "value": 800,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            },
+            {
+              "path": "crops.wheat.base_yield_t_ha",
+              "value": 1.1,
+              "unit": "т/га",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Итоги уборки 2025 г. в Акмолинской области: 7,6 млн т зерна, средняя урожайность 16,3 ц/га (bizmedia.kz, 02.12.2025); РК 2025 — 16,3 ц/га зерновых и зернобобовых (БНС АСПиР, «Валовый сбор сельскохозяйственных культур за 2025 год»)",
+              "url": "https://bizmedia.kz/2025-12-02-uborochnaya-kampaniya-v-akmolinskoj-oblasti-zavershilas-rekordnymi-rezultatami/"
+            },
+            {
+              "path": "crops.wheat.ky",
+              "value": 1.15,
+              "unit": "—",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Allen R.G. et al. Crop evapotranspiration. FAO Irrigation and Drainage Paper 56, 1998, табл. 24 (коэффициенты Ky)",
+              "url": "https://www.fao.org/3/x0490e/x0490e0e.htm"
+            },
+            {
+              "path": "crops.wheat.price_kzt_t",
+              "value": 104000,
+              "unit": "тенге/т",
+              "status": "verified",
+              "evidence": "literature",
+              "source": "Минсельхоз РК: рекомендации по торговой стратегии для производителей зерна, масличных и бобовых, 27.07.2026 (цены с элеватора, тг/кг: пшеница 3 кл. 104–115, лён 211, рапс 225, подсолнечник 221, горох 100, чечевица красная 127 без НДС)",
+              "url": "https://www.gov.kz/memleket/entities/moa/press/news/details/1263807?lang=ru"
+            },
+            {
+              "path": "crops.wheat.water_need_mm",
+              "value": 550,
+              "unit": "мм",
+              "status": "assumption",
+              "evidence": "agronomist_review",
+              "source": "Brouwer C., Heibloem M. Irrigation Water Management: Irrigation Water Needs. FAO Training Manual 3, 1986, гл. 2 (потребность культур в воде за сезон)",
+              "url": "https://www.fao.org/4/s2022e/s2022e02.htm"
+            }
+          ],
+          "assumptions": 8
+        }
+      },
+      "weighted_score": 4.24,
+      "params_used": 30,
+      "assumptions_used": 25,
+      "confidence": {
+        "params_total": 30,
+        "params_supported": 7,
+        "share": 0.233,
+        "level": "low",
+        "by_evidence": {
+          "preliminary": 13,
+          "agronomist_review": 10,
+          "literature": 6,
+          "definition": 1
+        }
+      },
+      "economics": {
+        "revenue_kzt_ha": 438891,
+        "cost_kzt_ha": 280000,
+        "gross_margin_kzt_ha": 158891,
+        "margin_price_minus20_kzt_ha": 71113,
+        "margin_price_plus20_kzt_ha": 246669,
+        "breakeven_price_factor": 0.638,
+        "per_year": [
+          {
+            "year": 2027,
+            "crop": "wheat",
+            "revenue_kzt_ha": 84248,
+            "cost_kzt_ha": 60000.0,
+            "gross_margin_kzt_ha": 24248
+          },
+          {
+            "year": 2028,
+            "crop": "chickpea",
+            "revenue_kzt_ha": 101073,
+            "cost_kzt_ha": 75000.0,
+            "gross_margin_kzt_ha": 26073
+          },
+          {
+            "year": 2029,
+            "crop": "sunflower",
+            "revenue_kzt_ha": 169322,
+            "cost_kzt_ha": 85000.0,
+            "gross_margin_kzt_ha": 84322
+          },
+          {
+            "year": 2030,
+            "crop": "wheat",
+            "revenue_kzt_ha": 84248,
+            "cost_kzt_ha": 60000.0,
+            "gross_margin_kzt_ha": 24248
+          }
+        ]
+      },
+      "fits_priority": false,
+      "explanation": [
+        {
+          "code": "monoculture",
+          "ru": "Пшеница идёт 6-й год подряд (2027): накапливаются болезни и сорняки, урожайность ниже ещё на 10 %, индекс почвы теряет дополнительные пункты.",
+          "kk": "Бидай қатарынан 6-жыл егіледі (2027): аурулар мен арамшөптер жиналады, өнімділік тағы 10 % төмендейді, топырақ индексі қосымша ұпай жоғалтады.",
+          "en": "Wheat is grown for the 6th year in a row (2027): diseases and weeds build up, the yield is a further 10 % lower and the soil index loses extra points."
+        },
+        {
+          "code": "bad_predecessor",
+          "ru": "Предшественник — подсолнечник: для культуры «пшеница» это неудачное соседство, в 2030 году урожайность ниже примерно на 10 %.",
+          "kk": "Алғы дақыл — күнбағыс: «бидай» дақылы үшін бұл сәтсіз кезек, 2030 жылы өнімділік шамамен 10 % төмен.",
+          "en": "Previous crop — sunflower: a poor predecessor for wheat; in 2030 the yield is about 10 % lower."
+        },
+        {
+          "code": "drought_compare",
+          "ru": "Если год окажется засушливым, как 2021-й, меньше всего урожая потеряет подсолнечник (около 4 %), больше всего — пшеница (около 7 %).",
+          "kk": "Егер жыл 2021 жылғыдай құрғақ болса, өнімді ең аз жоғалтатын — күнбағыс (шамамен 4 %), ең көп жоғалтатын — бидай (шамамен 7 %).",
+          "en": "In a dry year like 2021, sunflower would lose the least yield (about 4 %) and wheat the most (about 7 %)."
+        },
+        {
+          "code": "water_deficit",
+          "ru": "Самая влаголюбивая культура варианта — подсолнечник: на сезон нужно около 800 мм влаги, а поле в обычный год даёт около 254 мм.",
+          "kk": "Нұсқадағы ылғалды ең көп қажет ететін дақыл — күнбағыс: оған маусымда шамамен 800 мм ылғал керек, ал егістік қалыпты жылы шамамен 254 мм береді.",
+          "en": "The thirstiest crop in this rotation is sunflower: it needs about 800 mm of water per season, while the field provides about 254 mm in a normal year."
+        },
+        {
+          "code": "nitrogen_negative",
+          "ru": "За 4 года почва отдаст около 70 кг азота с гектара (без учёта удобрений).",
+          "kk": "4 жылда топырақ гектарынан шамамен 70 кг азот береді (тыңайтқыштарды есепке алмағанда).",
+          "en": "Over 4 years the soil would lose about 70 kg of nitrogen per hectare (fertiliser not included)."
+        },
+        {
+          "code": "humus",
+          "ru": "Запас гумуса за 4 года изменится примерно на −2,3 т/га.",
+          "kk": "4 жылда гумус қоры шамамен −2,3 т/га-ға өзгереді.",
+          "en": "Soil humus over 4 years would change by about −2.3 t/ha."
+        },
+        {
+          "code": "income_more",
+          "ru": "Доход за 4 года — около 158 891 тенге с гектара: на 61 899 тенге/га больше, чем вариант «Как сейчас: пшеница».",
+          "kk": "4 жылғы табыс — гектарынан шамамен 158 891 теңге: «Қазіргідей: бидай» нұсқасынан 61 899 теңге/га артық.",
+          "en": "Gross margin over 4 years: about 158 891 tenge per hectare, 61 899 tenge/ha more than «Current practice: wheat»."
+        },
+        {
+          "code": "assumptions",
+          "ru": "В расчёте этого варианта 25 из 30 значений пока не подтверждены источником для Северного Казахстана и требуют проверки агрономом.",
+          "kk": "Бұл нұсқаның есебіндегі 30 мәннің 25-і Солтүстік Қазақстан үшін дереккөзбен әлі расталмаған және агрономның тексеруін қажет етеді.",
+          "en": "25 of the 30 values used for this rotation are not yet confirmed by a source for Northern Kazakhstan and should be checked by an agronomist."
+        }
+      ],
+      "bare_days_per_year": 100.5,
+      "exposure_index": 0.1277,
+      "bare_soil": {
+        "status": "ok",
+        "missing_reason": null,
+        "bare_days_per_year": 100.5,
+        "mean_exposure": 0.1277,
+        "risky_days_per_year": 26.9,
+        "per_year": [
+          {
+            "index": 1,
+            "year": 2027,
+            "crop": "wheat",
+            "canopy_start": "05-31",
+            "canopy_end": "09-10",
+            "bare_days": 107,
+            "risky_days": 28.9,
+            "exposure": 0.1376
+          },
+          {
+            "index": 2,
+            "year": 2028,
+            "crop": "chickpea",
+            "canopy_start": "05-25",
+            "canopy_end": "09-04",
+            "bare_days": 107,
+            "risky_days": 29.0,
+            "exposure": 0.1379
+          },
+          {
+            "index": 3,
+            "year": 2029,
+            "crop": "sunflower",
+            "canopy_start": "05-25",
+            "canopy_end": "09-30",
+            "bare_days": 81,
+            "risky_days": 20.6,
+            "exposure": 0.0979
+          },
+          {
+            "index": 4,
+            "year": 2030,
+            "crop": "wheat",
+            "canopy_start": "05-31",
+            "canopy_end": "09-10",
+            "bare_days": 107,
+            "risky_days": 28.9,
+            "exposure": 0.1376
+          }
+        ],
+        "season": {
+          "start": "04-07",
+          "end": "11-02",
+          "days": 210,
+          "n_years": 11,
+          "period": {
+            "start_year": 2015,
+            "end_year": 2025
+          }
+        },
+        "rules": [
+          {
+            "path": "crops.wheat.sowing_window",
+            "value": {
+              "start": "05-15",
+              "end": "05-31"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна сева",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "РГП «Казгидромет», Управление агрометеорологического прогнозирования. Окончательный прогноз оптимальных сроков сева яровых зерновых культур по территории Казахстана весной 2025 года, табл. 2: Шортанды 14.05–24.05, Атбасар 11.05–21.05, Акколь 14.05–24.05, Костанай 13.05–23.05, Карабалык 17.05–27.05; «прогнозируются несколько раньше установленных климатических сроков»",
+            "url": "https://kazhydromet.kz/uploads/files_calendar/8211/file/68149e8f99317okonchatelnyy-prognoz-srokov-seva-2025-g_.pdf"
+          },
+          {
+            "path": "crops.wheat.harvest_window",
+            "value": {
+              "start": "08-20",
+              "end": "10-01"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна уборки",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "РГП «Казгидромет». Прогноз сроков созревания яровых зерновых культур в 2026 году по территории Казахстана (окончательный), табл. 1: даты сева и восковой спелости яровой пшеницы по постам — Шортанды 18.05 / 11.08, Атбасар 19.05 / 11.08, Костанай 24.05 / 07.08, Карабалык 22.05 / 10.08; в северных областях восковая спелость в основном в первой половине августа, в обычные сроки",
+            "url": "https://kazhydromet.kz/uploads/files_calendar/12253/file/6a697347e3ef3prognoz-sozrevaniya-okonchatelnyy-za-2026-g.pdf"
+          },
+          {
+            "path": "crops.chickpea.sowing_window",
+            "value": {
+              "start": "05-10",
+              "end": "05-25"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна сева",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "crops.chickpea.harvest_window",
+            "value": {
+              "start": "08-20",
+              "end": "09-20"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна уборки",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "crops.sunflower.sowing_window",
+            "value": {
+              "start": "05-10",
+              "end": "05-25"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна сева",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "crops.sunflower.harvest_window",
+            "value": {
+              "start": "09-15",
+              "end": "10-15"
+            },
+            "unit": "ММ-ДД, начало и конец типичного окна уборки",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Экспертная оценка разработчиков без первоисточника",
+            "url": "TODO: ссылка"
+          },
+          {
+            "path": "erosion.planner.canopy_start",
+            "value": "sowing_end",
+            "unit": "граница окна сева: sowing_start | sowing_mid | sowing_end",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.planner.canopy_end",
+            "value": "harvest_mid",
+            "unit": "граница окна уборки: harvest_start | harvest_mid | harvest_end",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.erosive_wind.speed_ms",
+            "value": 5.0,
+            "unit": "м/с на высоте 2 м (POWER WS2M_MAX)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Fryrear D.W., Saleh A., Bilbro J.D., Schomberg H.M., Stout J.E., Zobeck T.M. Revised Wind Erosion Equation (RWEQ). Technical Bulletin No. 1. USDA-ARS, Southern Plains Area Cropping Systems Research Laboratory, Wind Erosion and Water Conservation Research Unit, 1998: пороговая скорость эрозионного ветра 5 м/с на высоте 2 м; снежный покров глубже 25,4 мм защищает почву",
+            "url": "https://www.soilerosion.net/old/sen/doc/report_6/RWEQmod.htm"
+          },
+          {
+            "path": "erosion.dry_topsoil.smap_wilting_point_factor",
+            "value": 1.0,
+            "unit": "× влажность завядания слоя 0–5 см (θ_wp, Saxton–Rawls по SoilGrids)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Chepil W.S. Influence of moisture on erodibility of soil by wind. Soil Science Society of America Proceedings 20:288–292, 1956: влага до ~1/3 влажности при 15 атм (завядание) почти не влияет на эродируемость, при влажности завядания эродируемость в среднем падает до нуля",
+            "url": "https://doi.org/10.2136/sssaj1956.03615995002000020033x"
+          },
+          {
+            "path": "erosion.dry_topsoil.gwettop_min_pairs",
+            "value": 60,
+            "unit": "общих дней SMAP и GWETTOP",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.snow.power_frsno_min",
+            "value": 0.5,
+            "unit": "доля ячейки под снегом (POWER FRSNO)",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.snow.power_snodp_min_cm",
+            "value": 2.54,
+            "unit": "см (POWER SNODP)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Fryrear D.W., Saleh A., Bilbro J.D., Schomberg H.M., Stout J.E., Zobeck T.M. Revised Wind Erosion Equation (RWEQ). Technical Bulletin No. 1. USDA-ARS, Southern Plains Area Cropping Systems Research Laboratory, Wind Erosion and Water Conservation Research Unit, 1998: пороговая скорость эрозионного ветра 5 м/с на высоте 2 м; снежный покров глубже 25,4 мм защищает почву",
+            "url": "https://www.soilerosion.net/old/sen/doc/report_6/RWEQmod.htm"
+          },
+          {
+            "path": "erosion.month.min_known_fraction",
+            "value": 0.5,
+            "unit": "доля дней месяца",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.climatology.min_years",
+            "value": 3,
+            "unit": "лет с посчитанным месяцем",
+            "status": "assumption",
+            "evidence": "preliminary",
+            "source": "Параметр конструкции модели (выбор разработчиков, не агрономический факт)",
+            "url": "https://github.com/Zenyqtoo/Nasa-space-apps/blob/main/docs/MODEL_AUDIT.md"
+          },
+          {
+            "path": "erosion.cover_crop.harvest_end.akmola",
+            "value": "10-01",
+            "unit": "ММ-ДД (типичное окончание уборки зерновых в области)",
+            "status": "assumption",
+            "evidence": "agronomist_review",
+            "source": "Сводки об окончании уборки зерновых по областям (новости по данным акиматов): Костанайская — завершена к 07.10.2022 (caravan.kz), 95,1 % площади на 16.10.2025 (inbusiness.kz); Акмолинская — завершена 26.10.2025 (zakon.kz, https://www.zakon.kz/sobytiia/6495657-akmolinskaya-oblast-sobrala-rekordnye-76-milliona-tonn-zerna.html; https://www.inbusiness.kz/ru/last/uborka-2025-s-kakimi-pokazatelyami-idut-k-finishu-dva-severnyh-regiona-rk)",
+            "url": "https://www.caravan.kz/news/v-kostanajjskojj-oblasti-zavershili-uborochnye-raboty-zernovykh-i-zernobobovykh-kultur-882853/"
+          }
+        ],
+        "in_score": false
+      }
+    }
+  ],
+  "best_variant_id": "lentil_flax",
+  "baseline_variant_id": "wheat_mono",
+  "bare_soil_season": {
+    "status": "ok",
+    "missing_reason": null,
+    "period": {
+      "start_year": 2015,
+      "end_year": 2025
+    },
+    "start": "04-07",
+    "end": "11-02",
+    "days": 210,
+    "n_years": 11,
+    "months": [
+      {
+        "month": 4,
+        "p_wind_dry": 0.0441,
+        "n_years": 10,
+        "season_days": 24
+      },
+      {
+        "month": 5,
+        "p_wind_dry": 0.3097,
+        "n_years": 10,
+        "season_days": 31
+      },
+      {
+        "month": 6,
+        "p_wind_dry": 0.3067,
+        "n_years": 10,
+        "season_days": 30
+      },
+      {
+        "month": 7,
+        "p_wind_dry": 0.2613,
+        "n_years": 10,
+        "season_days": 31
+      },
+      {
+        "month": 8,
+        "p_wind_dry": 0.2097,
+        "n_years": 10,
+        "season_days": 31
+      },
+      {
+        "month": 9,
+        "p_wind_dry": 0.3233,
+        "n_years": 10,
+        "season_days": 30
+      },
+      {
+        "month": 10,
+        "p_wind_dry": 0.3625,
+        "n_years": 10,
+        "season_days": 31
+      },
+      {
+        "month": 11,
+        "p_wind_dry": 0.4167,
+        "n_years": 6,
+        "season_days": 2
+      }
+    ]
+  },
+  "priority_name": {
+    "ru": "Максимальный доход",
+    "kk": "Барынша жоғары табыс",
+    "en": "Maximise income"
+  },
+  "history": [
+    {
+      "year": 2022,
+      "crop": "wheat"
+    },
+    {
+      "year": 2023,
+      "crop": "wheat"
+    },
+    {
+      "year": 2024,
+      "crop": "wheat"
+    },
+    {
+      "year": 2025,
+      "crop": "wheat"
+    },
+    {
+      "year": 2026,
+      "crop": "wheat"
+    }
+  ],
+  "field": {
+    "area_ha": 313.5,
+    "centroid": {
+      "lat": 51.68569,
+      "lon": 70.93175
+    },
+    "bbox": [
+      70.9138,
+      51.6781,
+      70.9475,
+      51.6935
+    ],
+    "region": "akmola",
+    "region_name": {
+      "ru": "Акмолинская область",
+      "kk": "Ақмола облысы",
+      "en": "Akmola Region"
+    },
+    "is_demo": true,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [
+            70.9186,
+            51.6916
+          ],
+          [
+            70.9465,
+            51.6935
+          ],
+          [
+            70.9475,
+            51.6808
+          ],
+          [
+            70.93,
+            51.6781
+          ],
+          [
+            70.9138,
+            51.6802
+          ],
+          [
+            70.9186,
+            51.6916
+          ]
+        ]
+      ]
+    }
+  },
+  "drought": {
+    "stress_year": 2021,
+    "stress_year_reason": "default_year",
+    "dry_years": [
+      2008,
+      2010,
+      2017,
+      2021,
+      2022,
+      2023
+    ],
+    "share": 0.24,
+    "every_nth": 4
+  },
+  "moisture_state": {
+    "status": "ready",
+    "origin": "demo"
+  },
+  "warnings": [
+    {
+      "code": "ndvi_missing_years",
+      "source": "modis",
+      "params": {
+        "years": [
+          2011,
+          2012
+        ]
+      }
+    },
+    {
+      "code": "smap_bias_2025",
+      "source": "smap",
+      "params": {
+        "from_year": 2025,
+        "years": [
+          2025,
+          2026
+        ]
+      }
+    },
+    {
+      "code": "resolution_power",
+      "source": "power",
+      "params": {}
+    },
+    {
+      "code": "resolution_smap",
+      "source": "smap",
+      "params": {}
+    },
+    {
+      "code": "soil_is_model_map",
+      "source": "soilgrids",
+      "params": {}
+    },
+    {
+      "code": "soil_humus_suspicious",
+      "source": "soilgrids",
+      "params": {
+        "humus_pct": 8.1
+      }
+    }
+  ]
+}

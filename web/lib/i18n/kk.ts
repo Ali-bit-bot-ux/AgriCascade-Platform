@@ -1,9 +1,11 @@
 import type { Dict } from "./types";
 import { farmKk } from "./farm.kk";
+import { rotationKk } from "./rotation.kk";
 
 // Written without a native review: see KK_REVIEW.md.
 export const kk: Dict = {
   ...farmKk,
+  ...rotationKk,
   brand: "AgriCascade",
   brandSub: "Құрғақшылық сигналы",
   language: "Тіл",

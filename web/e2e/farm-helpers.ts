@@ -18,7 +18,9 @@ export type FarmMock = {
   expireNext: boolean;
   jobPolls: number;
   bareSoilCalls: number;
+  saved: SavedRun[];
 };
+export type SavedRun = { id: number; title: string; created_at: string; summary: Record<string, unknown> };
 export type FarmOptions = {
   loggedIn?: boolean;
   tiles?: "ok" | "fail";
@@ -48,6 +50,7 @@ export async function mockFarm(page: Page, options: FarmOptions = {}): Promise<F
     expireNext: false,
     jobPolls: 0,
     bareSoilCalls: 0,
+    saved: example<{ analyses: SavedRun[] }>("analyses").analyses,
   };
   let nextId = 100;
   page.on("request", (request: Request) => {
@@ -134,6 +137,30 @@ export async function mockFarm(page: Page, options: FarmOptions = {}): Promise<F
         return json(route, data);
       }
       return json(route, example(kind));
+    }
+    if (path === "/rotations/compare" && method === "POST") {
+      const body = JSON.parse(request.postData() ?? "{}") as { priority: string; variants?: { id: string; crops: string[] }[] };
+      const data = example<{ variants: { id: string }[] }>("rotation");
+      const own = body.variants?.find((v) => v.id === "own");
+      const extra = own ? [{ ...data.variants[1], id: "own", custom: true, crops: own.crops }] : [];
+      return json(route, { ...data, priority: body.priority, variants: [...data.variants, ...extra] });
+    }
+    if (/^\/fields\/\d+\/analyses$/.test(path)) {
+      if (method === "GET") return json(route, { analyses: state.saved });
+      const body = JSON.parse(request.postData() ?? "{}") as { title: string };
+      const run: SavedRun = { ...(example<{ analyses: SavedRun[] }>("analyses").analyses[0] as SavedRun), id: nextId++, title: body.title };
+      state.saved = [run, ...state.saved];
+      return json(route, { ...run, result: example("rotation") }, 201);
+    }
+    const run = /^\/analyses\/(\d+)$/.exec(path);
+    if (run) {
+      const found = state.saved.find((x) => x.id === Number(run[1]));
+      if (!found) return err(route, 404, "analysis_not_found");
+      if (method === "DELETE") {
+        state.saved = state.saved.filter((x) => x !== found);
+        return route.fulfill({ status: 204 });
+      }
+      return json(route, { ...found, result: example("rotation") });
     }
     const job = /^\/jobs\/(.+)$/.exec(path);
     if (job) {

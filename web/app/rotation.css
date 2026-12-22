@@ -1,0 +1,171 @@
+/* "Crop rotation" tab. Same tokens as globals.css and farm.css. */
+.rot-settings,
+.rot-own-years {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px 18px;
+  margin: 14px 0 10px;
+}
+.rot-own-add {
+  margin-top: 14px;
+}
+.rot-own {
+  margin: 14px 0 0;
+  padding: 12px 16px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.rot-own legend {
+  padding: 0 6px;
+  font-weight: 620;
+}
+.rot-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.rot-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfcf8;
+}
+.rot-card[data-best="true"] {
+  border: 2px solid var(--green);
+}
+/* Keeps the cards aligned: only one of them carries the badge. */
+.rot-badge {
+  min-height: 48px;
+}
+@media (max-width: 700px) {
+  .rot-badge {
+    min-height: 0;
+  }
+}
+.rot-card h4 {
+  margin-top: 6px;
+  font-size: 18px;
+}
+.rot-card button[aria-pressed="true"] {
+  background: var(--soft);
+}
+.rot-crops {
+  display: grid;
+  gap: 4px;
+}
+.rot-crops li {
+  padding: 5px 10px;
+  border-left: 4px solid #c9a24b;
+  border-radius: 4px;
+  background: #fff;
+  font-weight: 560;
+}
+.rot-crops li[data-crop="lentil"],
+.rot-crops li[data-crop="pea"],
+.rot-crops li[data-crop="chickpea"] {
+  border-left-color: var(--green);
+}
+.rot-crops li[data-crop="flax"],
+.rot-crops li[data-crop="rapeseed"],
+.rot-crops li[data-crop="sunflower"] {
+  border-left-color: #2a6a8e;
+}
+.rot-crops li[data-crop="fallow"] {
+  border-left-color: #8a8f86;
+}
+.rot-income {
+  font-size: 26px;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+.rot-range {
+  position: relative;
+  height: 14px;
+  margin: 8px 0 6px;
+  border-radius: 7px;
+  background: #edf1e9;
+}
+.rot-range span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.rot-band {
+  border-radius: 7px;
+  background: #a9cbae;
+}
+.rot-mark {
+  width: 3px;
+  margin-left: -1px;
+  background: #173b25;
+}
+.rot-zero {
+  width: 1px;
+  background: #7a857b;
+}
+.rot-facts {
+  display: grid;
+  gap: 6px;
+}
+.rot-facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+.rot-facts dt {
+  color: var(--muted);
+}
+.rot-facts dd {
+  font-weight: 620;
+  text-align: right;
+  white-space: nowrap;
+}
+.rot-why {
+  display: grid;
+  gap: 8px;
+  margin: 10px 0 20px;
+  padding-left: 20px;
+  list-style: disc;
+}
+[data-testid="variant-details"] > p,
+[data-testid="variant-details"] .table-scroll {
+  margin: 8px 0;
+}
+.rot-source {
+  min-width: 260px;
+  overflow-wrap: anywhere;
+}
+.rot-save {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 12px 0;
+}
+.rot-save .field {
+  flex: 1 1 260px;
+}
+.rot-saved {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.rot-saved > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+[data-testid="saved-open"] .secondary {
+  margin-top: 12px;
+}

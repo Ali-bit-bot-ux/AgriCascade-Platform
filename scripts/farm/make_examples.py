@@ -39,7 +39,10 @@ def main() -> None:
         for name in ("overview", "monitoring", "bare-soil", "seasons", "risk", "suitability"):
             save(name, c.get(f"{base}/{name}"))
         save("config", c.get("/api/farm/config"))
+        save("analyses", c.get(f"{base}/analyses"))
         body = c.get(base).json()
+        request = {**{k: body[k] for k in ("region", "geometry", "history")}, "priority": "max_income", "horizon_years": 4}
+        save("rotation", c.post("/api/farm/rotations/compare", json=request, headers=H))
         body["soil"] = {**body["soil"], "soil_type": "chernozem_southern_ordinary"}
         put = {k: body[k] for k in ("name", "region", "geometry", "history", "history_is_scenario", "soil", "notes")}
         assert c.put(base, json=put, headers=H).status_code == 200

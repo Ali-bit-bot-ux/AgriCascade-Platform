@@ -3,7 +3,7 @@ import { z } from "zod";
 // Shapes of the "My fields" API (docs/CONTRACT_FARM.md, ported from nispvl).
 // Unknown numbers are null, never 0. Extra keys from the server are ignored.
 const num = z.number().nullable();
-const i18nText = z.object({ ru: z.string(), kk: z.string(), en: z.string().optional() });
+export const i18nText = z.object({ ru: z.string(), kk: z.string(), en: z.string().optional() });
 const langSchema = z.enum(["ru", "kk", "en"]);
 
 export const userSchema = z.object({
@@ -54,6 +54,9 @@ export const farmConfigSchema = z.object({
   crops: z.array(z.object({ id: z.string(), name: i18nText })).min(1),
   regions: z.array(z.object({ id: z.string(), name: i18nText })).min(1),
   history: z.object({ min_years: z.number().int(), max_years: z.number().int() }),
+  priorities: z.array(z.object({ id: z.string(), name: i18nText, weights: z.record(z.string(), z.number()) })).min(1),
+  default_variants: z.array(z.object({ id: z.string(), name: i18nText, crops: z.array(z.string()).min(1) })).min(1),
+  horizon: z.object({ default_years: z.number().int(), min_years: z.number().int(), max_years: z.number().int() }),
 });
 
 export const jobSchema = z.object({

@@ -20,13 +20,15 @@ import { AdviceTab } from "./tabs/AdviceTab";
 import { BareSoilTab } from "./tabs/BareSoilTab";
 import { ClimateTab } from "./tabs/ClimateTab";
 import { OverviewTab } from "./tabs/OverviewTab";
+import { RotationTab } from "./tabs/RotationTab";
 
-const TABS = ["overview", "climate", "bare", "advice"] as const;
+const TABS = ["overview", "climate", "bare", "rotation", "advice"] as const;
 type TabId = (typeof TABS)[number];
 const tabKeys: Record<TabId, DictKey> = {
   overview: "tabOverview",
   climate: "tabClimate",
   bare: "tabBare",
+  rotation: "tabRotation",
   advice: "tabAdvice",
 };
 const noContent = z.undefined();
@@ -122,6 +124,7 @@ export function FieldPage() {
         {tab === "overview" && <OverviewTab field={f} overview={overview} catalog={catalog.data} regionName={regionName} />}
         {tab === "climate" && <ClimateTab fieldId={f.id} overviewWarnings={overview.data?.warnings ?? []} />}
         {tab === "bare" && <BareSoilTab fieldId={f.id} />}
+        {tab === "rotation" && <RotationTab field={f} dryYears={overview.data?.drought.dry_years ?? []} />}
         {tab === "advice" && <AdviceTab field={f} catalog={catalog.data} />}
       </div>
       {confirm && (
