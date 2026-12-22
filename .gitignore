@@ -10,3 +10,24 @@ next-env.d.ts
 test-results/
 playwright-report/
 .pytest_cache/
+
+# Секреты: настройки, ключи и токены. Примеры без значений (.env.example) остаются в git.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+_netrc
+credentials*.json
+service-account*.json
+secrets/
+
+# Базы с учётными записями пользователей
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
