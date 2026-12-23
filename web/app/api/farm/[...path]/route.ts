@@ -3,6 +3,7 @@ import {
   MAX_BODY_BYTES,
   clientResponseHeaders,
   farmUpstreamUrl,
+  fetchWithRetry,
   isFarmMethod,
   upstreamRequestHeaders,
 } from "@/lib/proxy";
@@ -26,7 +27,7 @@ async function forward(request: NextRequest, { params }: Params) {
   const body = hasBody ? await request.arrayBuffer() : undefined;
   if (body && body.byteLength > MAX_BODY_BYTES) return fail(413, "invalid_input", "Request too large");
   try {
-    const response = await fetch(url, {
+    const response = await fetchWithRetry(url, {
       method: request.method,
       headers: upstreamRequestHeaders(request.headers),
       body,

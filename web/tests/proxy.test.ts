@@ -1,7 +1,7 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   clientResponseHeaders,
-  farmUpstreamUrl,
+  farmUpstreamUrl, fetchWithRetry,
   isFarmMethod,
   upstreamRequestHeaders,
 } from "@/lib/proxy";
@@ -75,5 +75,23 @@ describe("headers", () => {
     for (const h of ["connection", "keep-alive", "transfer-encoding", "content-length", "content-encoding", "server"])
       expect(out.has(h), h).toBe(false);
     expect(out.get("cache-control")).toBe("no-store");
+  });
+});
+
+describe("retry after a dropped connection", () => {
+  const drop = () => Promise.reject(new TypeError("fetch failed"));
+  afterEach(() => vi.unstubAllGlobals());
+  it("repeats a GET once", async () => {
+    const mock = vi.fn().mockImplementationOnce(drop).mockResolvedValueOnce(new Response("ok"));
+    vi.stubGlobal("fetch", mock);
+    expect(await (await fetchWithRetry("http://x", { method: "GET" })).text()).toBe("ok");
+    expect(mock).toHaveBeenCalledTimes(2);
+  });
+  it("never repeats a change or a timed-out request", async () => {
+    const mock = vi.fn().mockImplementation(drop);
+    vi.stubGlobal("fetch", mock);
+    await expect(fetchWithRetry("http://x", { method: "POST" })).rejects.toThrow();
+    await expect(fetchWithRetry("http://x", { method: "GET", signal: AbortSignal.abort() })).rejects.toThrow();
+    expect(mock).toHaveBeenCalledTimes(2);
   });
 });

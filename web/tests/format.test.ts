@@ -14,6 +14,8 @@ describe("formatter null handling", () => {
   });
   it("keeps a real zero as zero", () => {
     expect(fmt.num(0)).toBe("0");
+    expect(fmt.num(-0.02)).toBe("0");
+    expect(fmt.num(-0.02, 2)).toBe("\u22120,02");
     expect(fmt.share(0)).toMatch(/^0\s%$/);
   });
 });

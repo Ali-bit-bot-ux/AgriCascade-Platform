@@ -14,6 +14,7 @@ from ..model.rules import canonical_region, get_rules
 from ..schemas import AnalysisIn, CompareRequest, FieldIn
 from ..soil_types import migrate_soil
 from .comparison import run_compare
+from .demo_cache import shared
 
 FIELD_JSON = ("geometry", "soil", "history")
 
@@ -136,19 +137,21 @@ def _summary(result: dict) -> dict:
     }
 
 
-async def create_analysis(user_id: int, field_id: int, a: AnalysisIn) -> dict:
-    field = get_field(user_id, field_id)
-    req = compare_request(field, a)
-    result, _ = await run_compare(req)
-    summary = _summary(result)
+def _insert_analysis(user_id: int, field_id: int, a: AnalysisIn, summary: dict, result: dict) -> int:
     with db.connect() as conn:
         cur = conn.execute(
             "INSERT INTO analyses (user_id, field_id, title, request, summary, result, created_at) VALUES (?,?,?,?,?,?,?)",
             (user_id, field_id, a.title, a.model_dump_json(), json.dumps(summary, ensure_ascii=False),
              json.dumps(result, ensure_ascii=False), db.now_iso()),
         )
-        aid = cur.lastrowid
-    return get_analysis(user_id, aid)
+        return cur.lastrowid
+
+
+async def create_analysis(user_id: int, field_id: int, a: AnalysisIn) -> dict:
+    field = get_field(user_id, field_id)
+    req = compare_request(field, a)
+    result, _ = await run_compare(req)
+    return get_analysis(user_id, _insert_analysis(user_id, field_id, a, _summary(result), result))
 
 
 def list_analyses(user_id: int, field_id: int | None = None, limit: int = 50) -> list[dict]:
@@ -198,6 +201,19 @@ def cleanup_demo_users(ttl_days: int) -> int:
     return cur.rowcount
 
 
+async def demo_analysis(rec: dict) -> tuple[AnalysisIn, dict, dict]:
+    a = AnalysisIn(priority=rec.get("priority", "max_income"), horizon_years=rec.get("horizon_years", 4))
+    result = await compare_shared(compare_request({k: rec[k] for k in ("geometry", "region", "history")}, a))
+    return a, _summary(result), result
+
+
+async def compare_shared(req: CompareRequest) -> dict:
+    async def compute() -> dict:
+        return (await run_compare(req))[0]
+
+    return await shared("compare", req.geometry, compute, req.model_dump(mode="json", exclude={"geometry"}))
+
+
 async def create_demo_user(lang: str = "ru") -> dict:
     """Отдельная песочница для каждого посетителя: демо-поля с сохранёнными данными и по одному анализу."""
     email = f"demo-{secrets.token_hex(6)}@demo.invalid"
@@ -215,8 +231,7 @@ async def create_demo_user(lang: str = "ru") -> dict:
             FieldIn(name=name, region=rec["region"], geometry=rec["geometry"], history=rec["history"],
                     history_is_scenario=bool(rec.get("history_is_scenario")), notes=note),
         )
-        await create_analysis(user_id, field["id"], AnalysisIn(priority=rec.get("priority", "max_income"),
-                                                                horizon_years=rec.get("horizon_years", 4)))
+        _insert_analysis(user_id, field["id"], *await demo_analysis(rec))
     with db.connect() as conn:
         row = conn.execute("SELECT * FROM users WHERE id = ?", (user_id,)).fetchone()
     return dict(row)

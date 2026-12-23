@@ -25,6 +25,17 @@ export function farmUpstreamUrl(base: string, segments: string[], search: string
   return `${base.replace(/\/+$/, "")}/api/farm/${segments.join("/")}${search}`;
 }
 
+// The backend may close an idle connection just as we reuse it, and the request then fails before reaching it.
+// Reading is safe to repeat, so a GET gets one more try; a timeout does not, and changes are never repeated.
+export async function fetchWithRetry(url: string, init: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch (error) {
+    if ((init.method ?? "GET") !== "GET" || init.signal?.aborted) throw error;
+    return fetch(url, init);
+  }
+}
+
 export function isFarmMethod(method: string): boolean {
   return (FARM_METHODS as readonly string[]).includes(method);
 }

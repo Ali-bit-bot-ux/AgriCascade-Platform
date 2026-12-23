@@ -1,8 +1,6 @@
 """API на сохранённых демо-данных в режиме OFFLINE (без сети)."""
 from __future__ import annotations
 
-import json
-
 import pytest
 from app.farm.config import get_settings
 from app.farm.data_sources.base import demo_field_record
@@ -103,12 +101,8 @@ def test_unknown_layer_404(client):
     assert client.get("/api/farm/layers/lava?bbox=70,51,71,52").status_code == 404
 
 
-def test_retro_submission_saved_as_unverified(client, tmp_path, monkeypatch):
+def test_anonymous_visitor_cannot_write_files(client, tmp_path, monkeypatch):
+    """Заявки с контактами убраны: сайт их не использует, а запись на диск была открыта без входа."""
     monkeypatch.setattr(get_settings(), "data_dir", tmp_path)
-    body = {"farm_name": "Тест", "contact": "test@example.com", "region": "akmola",
-            "history": [{"year": 2023, "crop": "pea"}, {"year": 2024, "crop": "wheat"}], "consent": True}
-    r = client.post("/api/farm/retro/submissions", json=body)
-    assert r.status_code == 201
-    saved = list((tmp_path / "retro" / "submissions").glob("*.json"))
-    assert len(saved) == 1 and json.loads(saved[0].read_text(encoding="utf-8"))["status"] == "unverified"
-    assert client.get("/api/farm/retro").json()["fields"] == []  # неподтверждённые заявки не публикуются
+    assert client.post("/api/farm/retro/submissions", json={"farm_name": "x"}).status_code in (404, 405)
+    assert not (tmp_path / "retro").exists()

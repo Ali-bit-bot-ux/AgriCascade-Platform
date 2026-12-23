@@ -1,7 +1,9 @@
 """Маршруты учётных записей, полей и сохранённых анализов."""
 from __future__ import annotations
 
+import asyncio
 import sqlite3
+import threading
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
@@ -13,11 +15,10 @@ from ..config import get_settings
 from ..geometry import GeometryError, parse_field
 from ..model.rules import RulesError
 from ..schemas import AnalysisIn, BareSoilOut, FieldIn, FieldReportIn, LoginIn, ProfileIn, RegisterIn
-from ..services import bare_soil as bare_soil_svc
+from ..services import field_data
 from ..services import fields as fs
 from ..services import layers as layer_svc
-from ..services import monitoring as mon
-from ..services.analysis import AnalysisError, analyze
+from ..services.analysis import AnalysisError
 
 router = APIRouter()
 
@@ -192,7 +193,7 @@ async def field_overview(field_id: int, user: dict = Depends(auth.current_user))
     """Анализ данных поля (как /api/field/analyze) для сохранённого поля; запускает фоновые загрузки."""
     try:
         f = fs.get_field(user["id"], field_id)
-        return (await analyze(f["geometry"], f["region"], start_jobs=True)).response
+        return await field_data.overview(f)
     except HANDLED as exc:
         raise _err(exc) from exc
 
@@ -205,7 +206,7 @@ async def field_monitoring(field_id: int, start: str | None = None, end: str | N
             raise HTTPException(422, detail="start/end must be YYYY-MM")
     try:
         f = fs.get_field(user["id"], field_id)
-        return await mon.monitoring(f["geometry"], f["region"], start, end)
+        return await field_data.monitoring(f, start, end)
     except HANDLED as exc:
         raise _err(exc) from exc
 
@@ -216,8 +217,7 @@ async def field_bare_soil(field_id: int, start_year: int | None = None, end_year
     """Часы голой почвы по месяцам. Форма ответа — docs/contracts/bare_soil.example.json."""
     try:
         f = fs.get_field(user["id"], field_id)
-        return await bare_soil_svc.bare_soil(f["id"], f["geometry"], start_year, end_year,
-                                            region=f["region"])
+        return await field_data.bare_soil(f, start_year, end_year)
     except HANDLED as exc:
         raise _err(exc) from exc
 
@@ -226,7 +226,7 @@ async def field_bare_soil(field_id: int, start_year: int | None = None, end_year
 async def field_seasons(field_id: int, user: dict = Depends(auth.current_user)) -> dict:
     try:
         f = fs.get_field(user["id"], field_id)
-        return await mon.seasons(f["geometry"], f["region"])
+        return await field_data.seasons(f)
     except HANDLED as exc:
         raise _err(exc) from exc
 
@@ -235,7 +235,7 @@ async def field_seasons(field_id: int, user: dict = Depends(auth.current_user)) 
 async def field_risk(field_id: int, user: dict = Depends(auth.current_user)) -> dict:
     try:
         f = fs.get_field(user["id"], field_id)
-        return await mon.risk(f["geometry"], f["region"])
+        return await field_data.risk(f)
     except HANDLED as exc:
         raise _err(exc) from exc
 
@@ -244,7 +244,7 @@ async def field_risk(field_id: int, user: dict = Depends(auth.current_user)) -> 
 async def field_suitability(field_id: int, user: dict = Depends(auth.current_user)) -> dict:
     try:
         f = fs.get_field(user["id"], field_id)
-        return await mon.suitability(f["geometry"], f["region"], f["history"])
+        return await field_data.suitability(f)
     except HANDLED as exc:
         raise _err(exc) from exc
 
@@ -299,6 +299,19 @@ async def _report_data(user: dict, field_id: int, analysis_id: int | None, setti
     return await gather(fs.compare_request(then, AnalysisIn(**saved["request"])), info, result)
 
 
+_report_lock = threading.Lock()  # matplotlib.pyplot не рассчитан на несколько потоков
+
+
+async def _report_response(data, lang: str, ext: str, variant: str | None = None) -> Response:
+    """Отчёт готовится секунды: в отдельном потоке, чтобы остальные посетители не ждали."""
+
+    def build() -> Response:
+        with _report_lock:
+            return _report_file(data, lang, ext, variant)
+
+    return await asyncio.to_thread(build)
+
+
 def _report_file(data, lang: str, ext: str, variant: str | None = None) -> Response:
     from .routes import report_filename
 
@@ -324,7 +337,7 @@ async def field_report(field_id: int, ext: Literal["pdf", "xlsx"], lang: str = "
         data = await _report_data(user, field_id, analysis_id)
     except HANDLED as exc:
         raise _err(exc) from exc
-    return _report_file(data, lang, ext, variant)
+    return await _report_response(data, lang, ext, variant)
 
 
 @router.post("/fields/{field_id}/report.{ext}")
@@ -335,4 +348,4 @@ async def field_report_current(field_id: int, ext: Literal["pdf", "xlsx"], body:
         data = await _report_data(user, field_id, None, body)
     except HANDLED as exc:
         raise _err(exc) from exc
-    return _report_file(data, body.lang, ext)
+    return await _report_response(data, body.lang, ext)

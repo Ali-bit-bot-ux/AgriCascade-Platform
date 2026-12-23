@@ -113,6 +113,10 @@ export default function MapView({
     });
     map.pm.setGlobalOptions({ pathOptions: STYLE, snappable: true });
     map.pm.setLang(lang === "en" ? "en" : "ru");
+    // The tool buttons are icons; their names live in a sibling tooltip, out of reach of screen readers.
+    map.getContainer().querySelectorAll<HTMLElement>(".button-container").forEach((box) => {
+      if (box.title) box.querySelector(".leaflet-buttons-control-button")?.setAttribute("aria-label", box.title);
+    });
     const emit = (layer: Leaflet.Polygon) => {
       const p = toPolygon(layer);
       lastJson.current = JSON.stringify(p);

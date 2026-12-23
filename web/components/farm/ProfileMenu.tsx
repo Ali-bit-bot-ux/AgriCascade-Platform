@@ -48,6 +48,7 @@ export function ProfileMenu() {
       <button
         type="button"
         className="profile-btn"
+        aria-label={label}
         aria-expanded={open}
         aria-controls="profile-menu"
         onClick={() => setOpen((v) => !v)}

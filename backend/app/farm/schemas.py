@@ -66,16 +66,6 @@ class ReportRequest(CompareRequest):
     stress_year_index: int | None = Field(default=None, ge=1, le=5)
 
 
-class RetroSubmission(_RegionMixin):
-    farm_name: str = Field(min_length=1, max_length=120)
-    contact: str = Field(min_length=3, max_length=160)
-    region: str
-    geometry: dict[str, Any] | None = None
-    history: list[HistoryItem] = Field(min_length=2, max_length=30)
-    evidence: str = Field(default="", max_length=2000)
-    consent: bool
-
-
 # ---------------------------------------------------------------- учётные записи и поля
 class RegisterIn(BaseModel):
     email: str = Field(max_length=254)

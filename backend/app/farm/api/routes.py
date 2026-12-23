@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 import json
-import re
-from datetime import UTC, datetime
 
 import yaml
 from fastapi import APIRouter, HTTPException, Query
@@ -15,10 +13,11 @@ from ..data_sources.base import demo_field_record
 from ..data_sources.registry import describe_sources
 from ..geometry import GeometryError
 from ..model.rules import EVIDENCE, RulesError, get_rules
-from ..schemas import CompareRequest, FieldRequest, ReportRequest, RetroSubmission
+from ..schemas import CompareRequest, FieldRequest, ReportRequest
 from ..services import layers
 from ..services.analysis import AnalysisError, analyze
-from ..services.comparison import default_variants, run_compare
+from ..services.comparison import default_variants
+from ..services.fields import compare_shared
 
 router = APIRouter()
 
@@ -86,7 +85,7 @@ async def job_status(job_id: str) -> dict:
 @router.post("/rotations/compare")
 async def rotations_compare(req: CompareRequest) -> dict:
     try:
-        result, _ = await run_compare(req)
+        result = await compare_shared(req)
     except (GeometryError, RulesError, ValueError) as exc:
         raise _bad_request(exc) from exc
     except AnalysisError as exc:
@@ -187,24 +186,3 @@ async def retro_fields() -> dict:
             except (OSError, json.JSONDecodeError):
                 continue
     return {"fields": out}
-
-
-@router.post("/retro/submissions", status_code=201)
-async def retro_submit(sub: RetroSubmission) -> dict:
-    """Заявка на добавление поля. Сохраняется как неподтверждённая и на сайте не показывается."""
-    if not sub.consent:
-        raise HTTPException(status_code=422, detail="consent is required")
-    try:
-        get_rules().region(sub.region)
-    except RulesError as exc:
-        raise _bad_request(exc) from exc
-    folder = _retro_dir() / "submissions"
-    folder.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    slug = re.sub(r"[^a-z0-9]+", "-", sub.farm_name.lower())[:30].strip("-") or "field"
-    path = folder / f"{stamp}-{slug}.json"
-    path.write_text(
-        json.dumps({"received_at": stamp, "status": "unverified", **sub.model_dump()}, ensure_ascii=False, indent=1),
-        encoding="utf-8",
-    )
-    return {"status": "received", "id": path.stem}

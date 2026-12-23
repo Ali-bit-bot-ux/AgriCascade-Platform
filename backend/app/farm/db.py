@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 from datetime import UTC, datetime
@@ -74,6 +75,26 @@ def _path():
 
 
 _ready: set[str] = set()
+# По одному бездействующему соединению на файл. Без него каждое закрытие было бы последним, и SQLite
+# каждый раз переносил бы журнал WAL в базу с записью на диск (около 0,1 с на запрос).
+_keepers: dict[str, sqlite3.Connection] = {}
+_keepers_lock = threading.Lock()
+
+
+def _keep_open(path) -> None:
+    with _keepers_lock:
+        if str(path) not in _keepers:
+            keeper = sqlite3.connect(path, timeout=10, check_same_thread=False)
+            keeper.execute("PRAGMA schema_version").fetchone()  # открывает файл, транзакцию не держит
+            _keepers[str(path)] = keeper
+
+
+def close_keepers() -> None:
+    """Отпускает файлы базы: при остановке сервера и в тестах."""
+    with _keepers_lock:
+        for keeper in _keepers.values():
+            keeper.close()
+        _keepers.clear()
 
 
 @contextmanager
@@ -83,9 +104,11 @@ def connect() -> Iterator[sqlite3.Connection]:
     if str(path) not in _ready:  # схема создаётся при первом обращении к файлу (не зависит от lifespan приложения)
         _ready.add(str(path))
         init_db()
+    _keep_open(path)
     conn = sqlite3.connect(path, timeout=10)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("PRAGMA synchronous = NORMAL")  # для WAL безопасно: сбой не портит базу
     try:
         yield conn
         conn.commit()

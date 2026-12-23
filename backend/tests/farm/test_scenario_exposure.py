@@ -15,6 +15,7 @@ from app.farm.analytics import scenario_exposure as se
 from app.farm.config import get_settings
 from app.farm.data_sources.base import demo_field_record
 from app.farm.model.rules import RULES_DIR, RulesError, get_rules, load_rules, parse_window
+from app.farm.services import demo_cache
 from app.main import app
 from fastapi.testclient import TestClient
 
@@ -210,6 +211,7 @@ def test_bare_soil_does_not_change_scores(env, monkeypatch):
     with TestClient(app) as c:
         with_bs = c.post("/api/farm/rotations/compare", json=_compare_body()).json()
         monkeypatch.setattr(se, "attach", lambda *a, **k: None)
+        demo_cache.clear()  # тот же запрос иначе вернёт готовый ответ
         without = c.post("/api/farm/rotations/compare", json=_compare_body()).json()
     assert "bare_soil" not in without["variants"][0]
     for a, b in zip(with_bs["variants"], without["variants"]):

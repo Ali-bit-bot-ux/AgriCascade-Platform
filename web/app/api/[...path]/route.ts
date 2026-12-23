@@ -1,4 +1,5 @@
 import type { NextRequest } from "next/server";
+import { fetchWithRetry } from "@/lib/proxy";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +24,7 @@ async function forward(request: NextRequest, { params }: Params) {
   }
   const url = `${upstream}/api/${endpoint}${request.nextUrl.search}`;
   try {
-    const response = await fetch(url, {
+    const response = await fetchWithRetry(url, {
       method: request.method,
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: request.method === "POST" ? await request.text() : undefined,

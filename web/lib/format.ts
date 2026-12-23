@@ -22,6 +22,7 @@ export function makeFormat(lang: Lang, noData: string) {
       minimumFractionDigits: 0,
     })
       .format(value)
+      .replace(/^-(?=[0.,]*$)/, "") // -0.02 rounded to "-0" is just 0
       .replace("-", "\u2212");
   }
   // Takes a share in 0..1 and shows percent.

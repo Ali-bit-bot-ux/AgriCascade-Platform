@@ -189,3 +189,80 @@ def test_demo_sandbox_is_isolated_and_seeded(env):
     with client() as other:
         other.post("/api/farm/auth/demo", headers=H)
         assert {f["id"] for f in other.get("/api/farm/fields").json()["fields"]}.isdisjoint({f["id"] for f in fields})
+
+
+def test_demo_calculation_is_shared_but_records_are_not(env, monkeypatch):
+    """Демо-поля считаются один раз в день на всех, а записи у каждого посетителя свои."""
+    from app.farm.services import demo_cache
+    from app.farm.services import fields as fs
+
+    demo_cache.clear()
+    calls = []
+    real = fs.run_compare
+
+    async def counted(req):
+        calls.append(req.region)
+        return await real(req)
+
+    monkeypatch.setattr(fs, "run_compare", counted)
+    lists = []
+    for _ in range(2):
+        with client() as c:
+            assert c.post("/api/farm/auth/demo", headers=H).status_code == 201
+            lists.append(c.get("/api/farm/analyses").json()["analyses"])
+    assert len(calls) == 2 and len(set(calls)) == 2  # два поля, по одному расчёту
+    assert {a["id"] for a in lists[0]}.isdisjoint(a["id"] for a in lists[1])
+    assert [a["summary"] for a in lists[0]] == [a["summary"] for a in lists[1]]
+
+
+def test_shared_cache_skips_own_fields_and_unfinished_loading(env):
+    import asyncio
+
+    from app.farm.services import demo_cache
+
+    demo_cache.clear()
+    runs = []
+
+    async def compute(answer):
+        runs.append(1)
+        return answer
+
+    def ask(geometry, answer, *inputs):
+        return asyncio.run(demo_cache.shared("t", geometry, lambda: compute(answer), *inputs))
+
+    demo = demo_field_record()["geometry"]
+    own = {"type": "Polygon", "coordinates": [[[70.0, 52.0], [70.02, 52.0], [70.02, 52.01], [70.0, 52.0]]]}
+    ask(own, {"a": 1})
+    ask(own, {"a": 1})
+    assert len(runs) == 2  # обычное поле считается каждый раз
+    ask(demo, {"modis": {"status": "pending"}})
+    assert ask(demo, {"a": 2}) == {"a": 2}  # незавершённая загрузка не запомнилась
+    assert ask(demo, {"a": 3}) == {"a": 2} and ask(demo, {"a": 3}, "другие входы") == {"a": 3}
+    demo_cache.clear()
+
+
+def test_shared_cache_waits_for_the_same_running_calculation():
+    import asyncio
+
+    from app.farm.services import demo_cache
+
+    demo_cache.clear()
+    demo, runs = demo_field_record()["geometry"], []
+
+    async def compute(fail):
+        runs.append(1)
+        await asyncio.sleep(0.05)
+        if fail:
+            raise ValueError("сбой")
+        return {"n": len(runs)}
+
+    async def both(fail_first):
+        return await asyncio.gather(demo_cache.shared("w", demo, lambda: compute(fail_first), fail_first),
+                                    demo_cache.shared("w", demo, lambda: compute(False), fail_first),
+                                    return_exceptions=True)
+
+    first, second = asyncio.run(both(False))
+    assert first == second and len(runs) == 1
+    first, second = asyncio.run(both(True))
+    assert isinstance(first, ValueError) and second == {"n": 3}  # чужой сбой не мешает посчитать самому
+    demo_cache.clear()
