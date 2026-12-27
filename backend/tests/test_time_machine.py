@@ -40,7 +40,7 @@ def test_shape(body, seasons):
     for year, season in seasons.items():
         assert set(season) == {"year", "window", "first_possible", "rain_date", "total", "regions", "points"}
         assert season["window"] == [f"{year}-05-21", f"{year}-07-31"]
-        assert len(season["points"]) == 160 and [r["region"] for r in season["regions"]] == list(REGIONS)
+        assert len(season["points"]) == 133 and [r["region"] for r in season["regions"]] == list(REGIONS)
         for stats in [season["total"], *_regions(season).values()]:
             assert set(stats) == STATS_KEYS
         for p in season["points"]:
@@ -48,12 +48,12 @@ def test_shape(body, seasons):
                 assert alarm is None or season["first_possible"][first] <= alarm <= season["window"][1]
 
 
-# Медиана NDVI Павлодара - 25.06. Черновик давал 09.06 из-за ошибки groupby().median() на датах с NaT в pandas 2.3.
+# Только точки внутри Казахстана (points_kz.csv). Медианы считаются явно: groupby().median() в pandas 2.3 неверен с NaT.
 @pytest.mark.parametrize("region,smai,ndvi,bad", [
     ("sko", "2021-05-31", "2021-07-11", 0.70),
-    ("kostanay", "2021-06-30", "2021-07-11", 0.70),
-    ("akmola", "2021-07-10", "2021-07-11", 0.775),
-    ("pavlodar", "2021-06-10", "2021-06-25", 0.05),
+    ("kostanay", "2021-06-30", "2021-07-11", 0.7273),
+    ("akmola", "2021-07-31", "2021-07-11", 0.8065),
+    ("pavlodar", "2021-06-10", "2021-06-09", 0.069),
 ])
 def test_2021_regions(seasons, region, smai, ndvi, bad):
     stats = _regions(seasons[2021])[region]
@@ -66,7 +66,7 @@ def test_median_dates_recomputed_from_points(seasons):
             for name in ("smai", "ndvi"):
                 days = sorted(np.datetime64(p[f"{name}_alarm"]).astype(int) for p in season["points"]
                               if p["region"] == region and p[f"{name}_alarm"])
-                expected = str(np.datetime64(int(np.median(days)), "D")) if len(days) >= 20 else None
+                expected = str(np.datetime64(int(np.median(days)), "D")) if len(days) >= stats["points"] / 2 else None
                 assert stats[f"{name}_date"] == expected, (season["year"], region, name)
 
 
@@ -78,24 +78,24 @@ def test_2021_sko_on_31_may(seasons):
 
 def test_2021_lead(seasons):
     lead = seasons[2021]["total"]["lead"]
-    assert (lead["median"], lead["p25"], lead["p75"], lead["n"]) == (15, -1, 25, 133)
-    assert lead["earlier_share"] == pytest.approx(0.73, abs=0.005)
+    assert (lead["median"], lead["p25"], lead["p75"], lead["n"]) == (13, -1, 31, 110)
+    assert lead["earlier_share"] == pytest.approx(0.709, abs=0.005)
 
 
 def test_2021_mistakes(seasons):
     stats = _regions(seasons[2021])
-    assert (stats["pavlodar"]["false_alarms"], stats["pavlodar"]["smai_alarms"], stats["pavlodar"]["bad_points"]) == (38, 40, 2)
+    assert (stats["pavlodar"]["false_alarms"], stats["pavlodar"]["smai_alarms"], stats["pavlodar"]["bad_points"]) == (27, 29, 2)
     assert stats["akmola"]["lead"]["median"] < 0  # почва отстала от NDVI
 
 
-@pytest.mark.parametrize("year,smai,bad", [(2021, 0.96, 0.56), (2022, 0.59, 0.38), (2023, 0.81, 0.63), (2024, 0.07, 0.01)])
+@pytest.mark.parametrize("year,smai,bad", [(2021, 0.955, 0.594), (2022, 0.556, 0.346), (2023, 0.782, 0.617), (2024, 0.075, 0.0)])
 def test_shares_by_year(seasons, year, smai, bad):
     total = seasons[year]["total"]
     assert total["smai_share"] == pytest.approx(smai, abs=0.006) and total["bad_share"] == pytest.approx(bad, abs=0.0065)
 
 
 def test_rain_2021_and_few_pairs(seasons):
-    assert seasons[2021]["total"]["rain_share"] == pytest.approx(0.81, abs=0.005)
+    assert seasons[2021]["total"]["rain_share"] == pytest.approx(0.82, abs=0.005)
     assert seasons[2021]["rain_date"] == "2021-06-30"
     assert seasons[2024]["total"]["lead"] == {"median": None, "p25": None, "p75": None, "n": 4, "earlier_share": None}
     assert seasons[2024]["total"]["smai_date"] is None
@@ -103,6 +103,7 @@ def test_rain_2021_and_few_pairs(seasons):
 
 def test_smai_recomputed_independently(seasons):
     smap = pd.read_parquet(PHASE12 / "smap_daily.parquet").dropna()
+    smap = smap[smap["point_id"].isin({p["id"] for p in seasons[2021]["points"]})]
     smap = smap.assign(y=smap["date"].dt.year, m=smap["date"].dt.month, d=np.minimum((smap["date"].dt.day - 1) // 10, 2))
     dekads = smap.groupby(["point_id", "m", "d", "y"])["soil_moisture"].mean().unstack("y")
     base = dekads[list(range(2015, 2021))]

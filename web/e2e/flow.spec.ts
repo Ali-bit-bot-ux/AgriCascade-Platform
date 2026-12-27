@@ -76,7 +76,9 @@ for (const { lang, label } of langs) {
       // Trust dialog.
       await page.getByRole("button", { name: dict.trustButton }).first().click();
       const dialog = page.getByRole("dialog");
-      await expect(dialog).toContainText("160");
+      await expect(dialog).toContainText("138");
+      // The later check that did not repeat the lead stands next to it.
+      await expect(dialog).toContainText(makeT(lang)("trustSecondText", { from: 2000, to: 2014, median: "−1", lo: "−1", hi: "14", n: 249, events: 374 }));
       await expect(dialog).toContainText(dict.trustHypothesisNo);
       await expect(dialog.getByRole("link", { name: /SMAP/ })).toBeVisible();
       await page.screenshot({ path: path.join(shotsDir, `${lang}-${vp.name}-4-trust.png`) });

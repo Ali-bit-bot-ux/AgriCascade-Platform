@@ -12,7 +12,8 @@ describe("real backend responses match the frontend schemas", () => {
     expect([c.regions.length, c.soils.length, c.crops.length]).toEqual([4, 7, 16]);
   });
   it.each(["signal_sko_2021", "signal_akmola_2024"])("%s", (name) => {
-    expect(signalSchema.parse(load(name)).points).toHaveLength(40);
+    const signal = signalSchema.parse(load(name));
+    expect(signal.points).toHaveLength(signal.points_total);
   });
   it("validation", () => {
     expect(validationSchema.parse(load("validation")).hypothesis_supported).toBe(false);

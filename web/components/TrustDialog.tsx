@@ -79,6 +79,19 @@ function Numbers({ v }: { v: Validation }) {
               events: lead.n_events,
             })}
       </p>
+      {v.second_test && (
+        <p>
+          {t("trustSecondText", {
+            from: v.second_test.years[0],
+            to: v.second_test.years[1],
+            median: fmt.num(v.second_test.median, 0),
+            lo: fmt.num(v.second_test.ci[0], 0),
+            hi: fmt.num(v.second_test.ci[1], 0),
+            n: v.second_test.n,
+            events: v.second_test.n_events,
+          })}
+        </p>
+      )}
       <h3>{t("trustReadTitle")}</h3>
       <ul style={{ display: "grid", gap: 8 }}>
         <li>{t("trustRead1")}</li>

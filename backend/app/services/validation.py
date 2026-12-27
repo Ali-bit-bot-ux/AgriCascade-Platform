@@ -1,51 +1,50 @@
-"""Проверка Phase 12: числа читаются из results.json, в коде не дублируются."""
+"""Проверка сигнала: числа читаются из validation_kz.json (scripts/recheck_points.py), в коде не дублируются.
+
+results.json ядра посчитан по 160 точкам, из которых 22 лежат в России, поэтому здесь он не используется."""
 
 import json
 from collections.abc import Mapping
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from ..errors import CoreUnavailable
-from ..schemas import LeadDays, Skill, Validation
-from ..settings import get_settings
+from ..schemas import LeadDays, SecondTest, Skill, Validation
+
+RESULTS = Path(__file__).resolve().parent.parent / "data" / "validation_kz.json"
 
 
 @lru_cache(maxsize=1)
 def _results() -> Mapping[str, Any]:
-    path = get_settings().core_dir / "data" / "processed" / "phase12" / "results.json"
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
+        return json.loads(RESULTS.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
-        raise CoreUnavailable("results.json недоступен.") from exc
+        raise CoreUnavailable("validation_kz.json недоступен.") from exc
 
 
-def _skill(block: Mapping[str, Any] | None) -> Skill:
-    block = block or {}
-    ci = block.get("youden_ci95")
-    return Skill(precision=block.get("precision"), recall=block.get("recall"),
-                 false_alarm_rate=block.get("false_alarm_rate"), youden=block.get("youden"),
-                 youden_ci=tuple(ci) if ci else None)
+def _skill(block: Mapping[str, Any]) -> Skill:
+    return Skill(precision=block["precision"], recall=block["recall"], false_alarm_rate=block["false_alarm_rate"],
+                 youden=block["youden"], youden_ci=tuple(block["youden_ci95"]))
 
 
-def _lead(block: Mapping[str, Any] | None, n_events: int | None) -> LeadDays:
-    block = block or {}
-    ci = block.get("ci95")
-    return LeadDays(median=block.get("median"), ci=tuple(ci) if ci else None, n=block.get("n"), n_events=n_events)
+def _second(block: Mapping[str, Any] | None) -> SecondTest | None:
+    if not block:
+        return None
+    return SecondTest(years=tuple(block["years"]), median=block["median"], ci=tuple(block["ci95"]),
+                      n=block["n"], n_events=block["n_events"])
 
 
 @lru_cache(maxsize=1)
 def build_validation() -> Validation:
     try:
         results = _results()
-        cell = results["primary"]["cell"]
-        years = results["primary"]["years"]
+        lead = results["lead_days"]
         return Validation(
-            points=sum(results["coverage"]["points_per_region"].values()),
-            years=(min(years), max(years)),
-            hypothesis_supported=bool(results["decision"]["hypothesis_supported"]),
-            smai=_skill(cell.get("smai_selected_oos")),
-            precip=_skill(cell.get("baseline_power_p20")),
-            lead_days=_lead(cell.get("lead_days"), cell.get("n_events")),
+            points=results["points"], years=tuple(results["years"]),
+            hypothesis_supported=results["hypothesis_supported"],
+            smai=_skill(results["smai"]), precip=_skill(results["precip"]),
+            lead_days=LeadDays(median=lead["median"], ci=tuple(lead["ci95"]), n=lead["n"], n_events=lead["n_events"]),
+            second_test=_second(results.get("second_test")),
         )
     except (KeyError, TypeError, ValueError) as exc:
-        raise CoreUnavailable("results.json имеет неожиданную структуру.") from exc
+        raise CoreUnavailable("validation_kz.json имеет неожиданную структуру.") from exc

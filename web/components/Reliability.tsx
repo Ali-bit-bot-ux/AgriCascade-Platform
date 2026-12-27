@@ -48,6 +48,16 @@ export function Reliability({
               })}
             </li>
           )}
+          {v.second_test && (
+            <li>
+              <ChevronRight size={16} aria-hidden="true" />
+              {t("reliabilitySecond", {
+                from: v.second_test.years[0],
+                to: v.second_test.years[1],
+                median: fmt.num(v.second_test.median, 0),
+              })}
+            </li>
+          )}
           <li>
             <ChevronRight size={16} aria-hidden="true" />
             {v.hypothesis_supported ? t("reliabilitySupported") : t("reliabilityNoAdvantage")}

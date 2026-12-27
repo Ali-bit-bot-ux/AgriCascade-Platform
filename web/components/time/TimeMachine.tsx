@@ -106,7 +106,7 @@ function Loaded({ data }: { data: TimeMachineData }) {
               {t(lit ? "tmLegendOn" : "tmLegendOff")}
             </li>
           ))}
-          <li>{t("tmLegendPoints", { n: season.total.points, k: season.regions[0].stats.points })}</li>
+          <li>{t("tmLegendPoints", { n: season.total.points })}</li>
         </ul>
         <p className="small tm-note">
           {t("tmFirst", {
@@ -147,7 +147,11 @@ export function TimeMachine() {
       {data.status === "loading" && <Loading />}
       {data.status === "error" && <ErrorBox onRetry={data.retry} />}
       {data.data && <Loaded data={data.data} />}
-      <Reliability validation={validation} onMore={openTrust} note={(v) => t("tmCheckNote", { from: v.years[0], to: v.years[1] })} />
+      <Reliability
+        validation={validation}
+        onMore={openTrust}
+        note={(v) => t("tmCheckNote", { from: v.years[0], to: v.years[1], points: v.points })}
+      />
       <section className="sheet panel" aria-labelledby="tm-next-title">
         <h3 id="tm-next-title">{t("tmNextTitle")}</h3>
         <div className="inline-actions">

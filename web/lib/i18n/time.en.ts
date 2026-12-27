@@ -4,7 +4,7 @@ export const timeEn: { [K in keyof typeof timeRu]: string } = {
   navTime: "Time machine",
   tmTitle: "Time machine: past seasons",
   tmIntro:
-    "Early warning: soil often dries out before it shows in the plants. See for yourself on past seasons: soil moisture on the left, crop greenness on the right.",
+    "In some seasons soil dries out before it shows in the plants, in others it does not. See for yourself on past seasons: soil moisture on the left, crop greenness on the right.",
   tmYear: "Season",
   tmYearDry: "drought",
   tmYearCalm: "calm",
@@ -17,7 +17,7 @@ export const timeEn: { [K in keyof typeof timeRu]: string } = {
   tmMapDesc: "{title}, {date}. Points with an alarm: {share} of {n}. By region: {regions}.",
   tmLegendOn: "Alarm raised",
   tmLegendOff: "No alarm yet",
-  tmLegendPoints: "{n} cropland points, {k} in each region",
+  tmLegendPoints: "{n} cropland points in four regions",
   tmFirst:
     "A soil alarm is not possible before {smai}, a plant alarm not before {ndvi}: the rule watches the season from {start}. Soil data come every ten days and NDVI every 16 days, so the dates are only that precise.",
   tmShort_sko: "North Kazakhstan",
@@ -68,7 +68,7 @@ export const timeEn: { [K in keyof typeof timeRu]: string } = {
     "Needless alarm: soil gave a signal, but greenness stayed normal. Missed: the season was bad and soil stayed silent. The rainfall rule is simple: little rain fell in May and June. Its answer is known only on 30 June.",
 
   tmCheckNote:
-    "This is a separate check over {from}–{to} at the same points. Its normal conditions and alarm rule differ, so the numbers do not match the tables above.",
+    "This is a separate check over {from}–{to}. It has {points} points: these and a few in Karaganda region. Its normal conditions and alarm rule differ, so the numbers do not match the tables above.",
 
   tmNextTitle: "What to do next",
   tmNextAdvice: "Advice for a crop and soil",

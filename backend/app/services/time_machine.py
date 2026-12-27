@@ -29,6 +29,7 @@ from .signal_stats import window_bounds
 BASELINE = (2015, 2020)
 SEASONS = (2021, 2022, 2023, 2024)
 RULE = (-1.5, 1)       # порог, декад подряд
+SHARE_DIGITS = 4       # с тремя знаками 0,9549 стало бы 0,955 и на экране 96 % вместо 95 %
 MIN_LEAD_POINTS = 10   # меньше пар дат: медиана упреждения не показывается
 DATE_COLS = ("smai", "ndvi")
 
@@ -88,7 +89,7 @@ def _lead(table: pd.DataFrame) -> SeasonLead:
 
 def _share(flags: Iterable) -> float | None:
     known = [bool(v) for v in flags if v is not None]
-    return num(sum(known) / len(known)) if known else None
+    return num(sum(known) / len(known), SHARE_DIGITS) if known else None
 
 
 def season_stats(table: pd.DataFrame) -> SeasonStats:
@@ -97,8 +98,8 @@ def season_stats(table: pd.DataFrame) -> SeasonStats:
     good = table["event"].map(lambda v: v is False)
     return SeasonStats(
         points=total,
-        smai_alarms=int(smai.sum()), smai_share=num(smai.mean()), smai_date=_median_date(table["smai"]),
-        ndvi_alarms=int(ndvi.sum()), ndvi_share=num(ndvi.mean()), ndvi_date=_median_date(table["ndvi"]),
+        smai_alarms=int(smai.sum()), smai_share=num(smai.mean(), SHARE_DIGITS), smai_date=_median_date(table["smai"]),
+        ndvi_alarms=int(ndvi.sum()), ndvi_share=num(ndvi.mean(), SHARE_DIGITS), ndvi_date=_median_date(table["ndvi"]),
         bad_points=int(bad.sum()), judged_points=int((bad | good).sum()), bad_share=_share(table["event"]),
         false_alarms=int((smai & good).sum()), missed=int((~smai & bad).sum()),
         rain_share=_share(table["rain"]), lead=_lead(table),

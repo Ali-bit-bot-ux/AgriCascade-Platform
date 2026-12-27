@@ -60,7 +60,7 @@ describe("contract and wording", () => {
       const own = Object.keys(timeRu).map((k) => dictionaries[lang][k as keyof typeof timeRu]).join(" ");
       expect(own).not.toMatch(/предсказ|прогнозир|predict|болжайды|p\s*<|F1|AUC|ЧС/i);
       expect(own).not.toMatch(/\b(21|27)\s*(дн|days|күн)/i);
-      expect(own).not.toMatch(/\b(15|41|133)\s*(дн|days|күн|точк|points)/i);
+      expect(own).not.toMatch(/\b(13|15|41|110|133)\s*(дн|days|күн|точк|points)/i);
     }
   });
 });

@@ -160,6 +160,7 @@ export const en: Dict = {
   reliabilityTitle: "How far to trust it",
   reliabilityFalse: "About {n} of 100 SMAI alarms were false: the drought was not confirmed by NDVI afterwards.",
   reliabilityLead: "When both fired, SMAI came a median of {median} days before NDVI (interval {lo}–{hi} days).",
+  reliabilitySecond: "A check on the earlier seasons {from}–{to} did not repeat this: the median there was {median} days.",
   reliabilityNoAdvantage: "An advantage over the simple rainfall rule has not been shown.",
   reliabilitySupported: "The hypothesis check passed; see the reliability section for details.",
   reliabilityVerdict: "The overall verdict on this page has not been validated as a classifier.",
@@ -221,9 +222,12 @@ export const en: Dict = {
   trustLeadTitle: "Lead time",
   trustLeadText:
     "Median {median} days, range {lo}–{hi} days. Counted over {n} alarms out of {events} events.",
+  trustSecondText:
+    "We checked the lead time again on the seasons {from}–{to}. There was no SMAP satellite then, so soil moisture comes from the ERA5-Land model. The lead did not repeat: median {median} days, range {lo} to {hi} days, {n} alarms out of {events} events.",
   trustReadTitle: "How to read these numbers",
   trustRead1: "False alarm: SMAI raised an alarm and NDVI later showed no drought.",
-  trustRead2: "Lead time: typically {median} days, and from case to case anywhere from {lo} to {hi} days.",
+  trustRead2:
+    "Lead time: median {median} days. The range {lo}–{hi} days shows how precisely the median is known. Single cases differ much more.",
   trustRead3: "Compare the table columns: the SMAI signal should be set beside the simple rainfall rule.",
   trustRead4: "The verdict on the Signal page combines two conditions and was not validated separately.",
   trustSourcesTitle: "Data sources",

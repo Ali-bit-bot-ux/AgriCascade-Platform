@@ -37,21 +37,21 @@ for (const [lang, label] of [["ru", "РУС"], ["kk", "ҚАЗ"], ["en", "EN"]] a
       await slider(page, lang).fill("30"); // 31 May
       await expect(cells(page, "sko").nth(0)).toHaveText(/93/);
       await expect(cells(page, "sko").nth(1)).toHaveText(/^0/);
-      await expect(page.getByTestId("map-smai").locator(".tm-dot.lit")).toHaveCount(62);
+      await expect(page.getByTestId("map-smai").locator(".tm-dot.lit")).toHaveCount(51);
       await expect(page.getByTestId("map-ndvi").locator(".tm-dot.lit")).toHaveCount(0);
       await page.screenshot({ path: path.join(shotsDir, `time-${lang}-${width}-may31.png`), fullPage: true });
 
       // The best region never stands without the overall median, and the mistakes stay open.
-      await expect(page.getByTestId("tm-lead")).toContainText(t("tmLeadBig", { n: 15 }));
-      await expect(page.getByTestId("tm-lead")).toContainText("133");
+      await expect(page.getByTestId("tm-lead")).toContainText(t("tmLeadBig", { n: 13 }));
+      await expect(page.getByTestId("tm-lead")).toContainText("110");
       await expect(page.getByTestId("tm-wrong")).toBeVisible();
-      await expect(page.getByTestId("tm-wrong")).toContainText("38");
+      await expect(page.getByTestId("tm-wrong")).toContainText("27");
       await expect(page.getByTestId("reliability")).toContainText(t("reliabilityNoAdvantage"));
       await expect(page.locator("main")).not.toContainText(/\{\w+\}/);
       await page.getByRole("radio", { name: /2024/ }).check();
       await slider(page, lang).fill("91");
-      await expect(page.getByTestId("count-smai")).toContainText("7");
-      await expect(page.getByTestId("tm-wrong")).toContainText("38");
+      await expect(page.getByTestId("count-smai")).toContainText("8");
+      await expect(page.getByTestId("tm-wrong")).toContainText("27");
       await noHorizontalScroll(page);
       await page.screenshot({ path: path.join(shotsDir, `time-${lang}-${width}-2024.png`), fullPage: true });
       expect(mock.external).toEqual([]);

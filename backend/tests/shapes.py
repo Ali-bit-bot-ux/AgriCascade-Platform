@@ -99,10 +99,11 @@ def signal(body: Any) -> None:
 
 
 def validation(body: Any) -> None:
-    keys(body, {"points", "years", "hypothesis_supported", "smai", "precip", "lead_days"})
+    keys(body, {"points", "years", "hypothesis_supported", "smai", "precip", "lead_days", "second_test"})
     keys(body["smai"], {"precision", "recall", "false_alarm_rate", "youden", "youden_ci"})
     keys(body["precip"], {"precision", "recall", "false_alarm_rate", "youden", "youden_ci"})
     keys(body["lead_days"], {"median", "ci", "n", "n_events"})
+    keys(body["second_test"], {"years", "median", "ci", "n", "n_events"})
     assert isinstance(body["hypothesis_supported"], bool)
 
 

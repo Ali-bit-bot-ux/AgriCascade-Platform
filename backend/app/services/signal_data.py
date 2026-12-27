@@ -3,6 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import lru_cache
+from pathlib import Path
 
 import pandas as pd
 
@@ -12,6 +13,7 @@ from ..settings import get_settings
 from .catalog import YEARS
 
 SUBDIR = ("data", "processed", "phase12")
+POINTS_KZ = Path(__file__).resolve().parent.parent / "data" / "points_kz.csv"
 PRECIP_MONTHS = (5, 6)  # 1 мая - 30 июня: POWER_DAYS = 61 сутки в ядре
 
 
@@ -64,10 +66,21 @@ def _precip_totals() -> pd.DataFrame:
     return full.pivot(index="point_id", columns="year", values="total")
 
 
+def _points() -> pd.DataFrame:
+    """Точки ядра внутри Казахстана с настоящей областью. Выборка ядра шла по прямоугольникам вокруг областей:
+    22 точки из 160 лежат в России, у 13 другая область. Пять карагандинских точек есть только в проверке."""
+    points = _read("points.parquet", ("point_id", "lat", "lon"))
+    try:
+        regions = pd.read_csv(POINTS_KZ)
+    except (OSError, ValueError) as exc:
+        raise CoreUnavailable("Список точек недоступен.") from exc
+    return points.merge(regions, on="point_id", how="inner", validate="one_to_one")
+
+
 @lru_cache(maxsize=1)
 def raw_frames() -> RawFrames:
     return RawFrames(
-        points=_read("points.parquet", ("point_id", "region_id", "lat", "lon")),
+        points=_points(),
         smap=_in_years(_read("smap_daily.parquet", ("point_id", "date", "soil_moisture")), "date"),
         ndvi=_in_years(_read("ndvi_16day.parquet", ("point_id", "year", "doy", "start", "end", "ndvi")), "year"),
         precip_totals=_precip_totals(),

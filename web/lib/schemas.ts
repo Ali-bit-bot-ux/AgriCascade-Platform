@@ -109,6 +109,16 @@ export const validationSchema = z.object({
     n: z.number().int(),
     n_events: z.number().int(),
   }),
+  // The lead time checked again on earlier seasons.
+  second_test: z
+    .object({
+      years: z.tuple([z.number().int(), z.number().int()]),
+      median: z.number(),
+      ci: z.tuple([z.number(), z.number()]),
+      n: z.number().int(),
+      n_events: z.number().int(),
+    })
+    .nullable(),
 });
 
 const evidence = z.object({

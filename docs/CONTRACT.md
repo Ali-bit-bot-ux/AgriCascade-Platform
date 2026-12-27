@@ -47,15 +47,17 @@
 - `event` — что показал NDVI к концу сезона. Интерфейс показывает это отдельно, как «что было на самом деле по NDVI», а не как прогноз.
 
 ## GET /api/validation
-Числа читаются из `results.json`, в коде не дублируются.
+Числа читаются из `backend/app/data/validation_kz.json` (его пишет `scripts/recheck_points.py`), в коде не дублируются. `results.json` ядра не используется: 22 из 160 его точек лежат в России. Список точек с настоящей областью — `backend/app/data/points_kz.csv`: 138 точек, из них 5 в Карагандинской области, они есть только в этой проверке.
 ```json
 {
-  "points": 160, "years": [2015, 2024], "hypothesis_supported": false,
-  "smai": {"precision": 0.351, "recall": 0.691, "false_alarm_rate": 0.32, "youden": 0.371, "youden_ci": [0.147, 0.546]},
-  "precip": {"precision": 0.521, "recall": 0.669, "false_alarm_rate": 0.154, "youden": 0.514, "youden_ci": [0.321, 0.664]},
-  "lead_days": {"median": 15, "ci": [9, 20], "n": 210, "n_events": 320}
+  "points": 138, "years": [2015, 2024], "hypothesis_supported": false,
+  "smai": {"precision": 0.353, "recall": 0.727, "false_alarm_rate": 0.332, "youden": 0.395, "youden_ci": [0.212, 0.57]},
+  "precip": {"precision": 0.524, "recall": 0.673, "false_alarm_rate": 0.153, "youden": 0.52, "youden_ci": [0.328, 0.667]},
+  "lead_days": {"median": 15, "ci": [9, 20], "n": 193, "n_events": 275},
+  "second_test": {"years": [2000, 2014], "median": -1, "ci": [-1, 14], "n": 249, "n_events": 374}
 }
 ```
+- `second_test`: та же проверка опережения на более ранних сезонах, влажность из модели ERA5-Land. Опережение не повторилось; интерфейс показывает это рядом с `lead_days`. Может быть `null`.
 
 ## POST /api/advice
 Запрос: `{"crop_id": "spring_wheat", "soil_id": "chestnut_dark_light", "stage_index": 1, "lang": "ru"}`; `stage_index` необязателен.
@@ -93,10 +95,10 @@
   "seasons": [{
     "year": 2021, "window": ["2021-05-21", "2021-07-31"],
     "first_possible": {"smai": "2021-05-31", "ndvi": "2021-06-09"}, "rain_date": "2021-06-30",
-    "total": {"points": 160, "smai_alarms": 153, "smai_share": 0.956, "smai_date": "2021-06-10",
-              "ndvi_alarms": 140, "ndvi_share": 0.875, "ndvi_date": "2021-07-11",
-              "bad_points": 89, "judged_points": 160, "bad_share": 0.556, "false_alarms": 71, "missed": 7, "rain_share": 0.806,
-              "lead": {"median": 15, "p25": -1, "p75": 25, "n": 133, "earlier_share": 0.729}},
+    "total": {"points": 133, "smai_alarms": 127, "smai_share": 0.9549, "smai_date": "2021-06-10",
+              "ndvi_alarms": 116, "ndvi_share": 0.8722, "ndvi_date": "2021-07-11",
+              "bad_points": 79, "judged_points": 133, "bad_share": 0.594, "false_alarms": 54, "missed": 6, "rain_share": 0.8195,
+              "lead": {"median": 13, "p25": -1, "p75": 31, "n": 110, "earlier_share": 0.709}},
     "regions": [{"region": "sko", "stats": {}}],
     "points": [{"id": "sko_00", "region": "sko", "lat": 53.64, "lon": 69.8, "smai_alarm": "2021-05-31", "ndvi_alarm": null, "event": true}]
   }]

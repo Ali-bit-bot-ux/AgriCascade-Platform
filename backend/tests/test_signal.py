@@ -8,12 +8,15 @@ import pandas as pd
 import pytest
 
 from app.services.signal import decide_verdict
+from app.services.signal_data import POINTS_KZ
 
 from . import shapes
 from .conftest import PHASE12, REGIONS, YEARS
 
 WINDOW = (53, 61, 62, 63, 71, 72, 73)
 CASES = [(r, y) for r in REGIONS for y in YEARS]
+REGION_OF = pd.read_csv(POINTS_KZ, index_col="point_id")["region_id"]
+POINTS = REGION_OF.value_counts()
 
 
 def test_forty_region_years():
@@ -35,12 +38,12 @@ def test_all_region_years_valid(all_signals):
         shapes.signal(body)
         assert body["region"] == region and body["year"] == year
         assert body["rule"] == {"threshold": -1.0, "dekads": 2, "window": [f"{year}-05-21", f"{year}-07-31"]}
-        assert body["points_total"] == len(body["points"]) == 40
+        assert body["points_total"] == len(body["points"]) == POINTS[region]
         ids = [p["id"] for p in body["points"]]
-        assert len(set(ids)) == 40 and all(i.startswith(f"{region}_") for i in ids)
+        assert len(set(ids)) == POINTS[region] and set(ids) == set(REGION_OF[REGION_OF == region].index)
         assert [r["period"] for r in body["smai"]] == list(WINDOW)
         for row in body["smai"]:
-            assert row["end"].startswith(str(year)) and 0 <= row["n_points"] <= 40
+            assert row["end"].startswith(str(year)) and 0 <= row["n_points"] <= POINTS[region]
             if row["n_points"]:
                 assert row["p25"] <= row["median"] <= row["p75"]
             else:
@@ -104,7 +107,7 @@ def _dekad(date):
 
 def _smai_by_point(region, year):
     smap, _ = _frames()
-    data = smap[smap["point_id"].str.startswith(region + "_")].dropna()
+    data = smap[smap["point_id"].map(REGION_OF) == region].dropna()
     data = data.assign(y=data["date"].dt.year, p=_dekad(data["date"]))
     per = data.groupby(["point_id", "y", "p"])["soil_moisture"].mean().reset_index()
     result = {}
@@ -141,7 +144,7 @@ def test_alarm_share_recomputed_independently(all_signals, region, year):
 
 def _precip_totals(region):
     _, power = _frames()
-    data = power[power["point_id"].str.startswith(region + "_")]
+    data = power[power["point_id"].map(REGION_OF) == region]
     window = data[(data["date"].dt.month.isin([5, 6]))]
     window = window.assign(y=window["date"].dt.year)
     totals = window.groupby(["point_id", "y"])["precip_mm"].sum().unstack("y")

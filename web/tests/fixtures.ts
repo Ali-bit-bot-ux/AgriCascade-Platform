@@ -106,12 +106,13 @@ export function signalForYear(region: string, year: number): Signal {
 }
 
 export const validation: Validation = {
-  points: 160,
+  points: 138,
   years: [2015, 2024],
   hypothesis_supported: false,
-  smai: { precision: 0.351, recall: 0.691, false_alarm_rate: 0.32, youden: 0.371, youden_ci: [0.147, 0.546] },
-  precip: { precision: 0.521, recall: 0.669, false_alarm_rate: 0.154, youden: 0.514, youden_ci: [0.321, 0.664] },
-  lead_days: { median: 15, ci: [9, 20], n: 210, n_events: 320 },
+  smai: { precision: 0.353, recall: 0.727, false_alarm_rate: 0.332, youden: 0.3948, youden_ci: [0.212, 0.57] },
+  precip: { precision: 0.524, recall: 0.673, false_alarm_rate: 0.153, youden: 0.52, youden_ci: [0.328, 0.667] },
+  lead_days: { median: 15, ci: [9, 20], n: 193, n_events: 275 },
+  second_test: { years: [2000, 2014], median: -1, ci: [-1, 14], n: 249, n_events: 374 },
 };
 
 const evidence = { level: "partial" as const, label: "Частичные данные", note: "Опыт в схожих условиях" };

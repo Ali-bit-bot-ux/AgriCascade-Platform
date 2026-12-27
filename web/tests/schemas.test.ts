@@ -21,7 +21,7 @@ describe("contract schemas", () => {
     expect(signalSchema.safeParse({ ...makeSignal("calm"), verdict: "panic" }).success).toBe(false);
   });
   it("reject numbers sent as strings", () => {
-    const bad = { ...validation, points: "160" };
+    const bad = { ...validation, points: "138" };
     expect(validationSchema.safeParse(bad).success).toBe(false);
   });
   it("reject a response with a missing required block", () => {

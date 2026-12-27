@@ -14,57 +14,57 @@
     {
       "period": 53,
       "end": "2021-05-31",
-      "median": -1.487,
-      "p25": -1.582,
-      "p75": -1.302,
+      "median": -1.485,
+      "p25": -1.589,
+      "p75": -1.297,
       "n_points": 40
     },
     {
       "period": 61,
       "end": "2021-06-10",
-      "median": -0.479,
-      "p25": -0.779,
-      "p75": -0.246,
+      "median": -0.54,
+      "p25": -0.914,
+      "p75": -0.321,
       "n_points": 40
     },
     {
       "period": 62,
       "end": "2021-06-20",
-      "median": -1.481,
-      "p25": -1.666,
-      "p75": -1.381,
+      "median": -1.452,
+      "p25": -1.61,
+      "p75": -1.286,
       "n_points": 40
     },
     {
       "period": 63,
       "end": "2021-06-30",
-      "median": -0.879,
+      "median": -0.851,
       "p25": -1.22,
-      "p75": -0.484,
+      "p75": -0.449,
       "n_points": 40
     },
     {
       "period": 71,
       "end": "2021-07-10",
-      "median": -1.294,
-      "p25": -1.56,
-      "p75": -1.051,
+      "median": -1.391,
+      "p25": -1.592,
+      "p75": -1.127,
       "n_points": 40
     },
     {
       "period": 72,
       "end": "2021-07-20",
       "median": 1.629,
-      "p25": 1.095,
-      "p75": 2.181,
+      "p25": 1.269,
+      "p75": 2.103,
       "n_points": 40
     },
     {
       "period": 73,
       "end": "2021-07-31",
-      "median": -0.844,
-      "p25": -1.447,
-      "p75": -0.508,
+      "median": -0.875,
+      "p25": -1.344,
+      "p75": -0.524,
       "n_points": 40
     }
   ],
@@ -72,38 +72,38 @@
     {
       "start": "2021-05-25",
       "end": "2021-06-09",
-      "median_z": 0.189,
-      "p25_z": -0.061,
-      "p75_z": 0.473,
+      "median_z": 0.217,
+      "p25_z": -0.046,
+      "p75_z": 0.585,
       "n_points": 40
     },
     {
       "start": "2021-06-10",
       "end": "2021-06-25",
-      "median_z": -0.689,
-      "p25_z": -0.986,
-      "p75_z": -0.346,
+      "median_z": -0.659,
+      "p25_z": -1.012,
+      "p75_z": -0.288,
       "n_points": 40
     },
     {
       "start": "2021-06-26",
       "end": "2021-07-11",
-      "median_z": -1.515,
-      "p25_z": -2.068,
-      "p75_z": -1.168,
+      "median_z": -1.439,
+      "p25_z": -2.01,
+      "p75_z": -1.126,
       "n_points": 40
     },
     {
       "start": "2021-07-12",
       "end": "2021-07-27",
-      "median_z": -1.169,
-      "p25_z": -1.885,
-      "p75_z": -0.681,
+      "median_z": -1.277,
+      "p25_z": -2.033,
+      "p75_z": -0.764,
       "n_points": 40
     }
   ],
   "precip": {
-    "may_june_mm": 47.7,
+    "may_june_mm": 46.7,
     "percentile_vs_other_years": 0.0,
     "below_p20": true
   },
@@ -114,14 +114,54 @@
     "ndvi_date": "2021-07-11"
   },
   "outcome": {
-    "event_share": 0.5,
+    "event_share": 0.575,
     "event": true
   },
   "points": [
     {
-      "id": "sko_00",
-      "lat": 53.6445,
-      "lon": 69.8,
+      "id": "akmola_08",
+      "lat": 52.6845,
+      "lon": 68.28,
+      "smai_alarm": null,
+      "ndvi_alarm": "2021-07-11",
+      "event": true
+    },
+    {
+      "id": "akmola_11",
+      "lat": 53.4845,
+      "lon": 67.0,
+      "smai_alarm": "2021-06-10",
+      "ndvi_alarm": "2021-07-11",
+      "event": true
+    },
+    {
+      "id": "akmola_12",
+      "lat": 52.7645,
+      "lon": 67.08,
+      "smai_alarm": null,
+      "ndvi_alarm": "2021-06-25",
+      "event": true
+    },
+    {
+      "id": "akmola_17",
+      "lat": 53.2445,
+      "lon": 67.24,
+      "smai_alarm": null,
+      "ndvi_alarm": "2021-07-11",
+      "event": true
+    },
+    {
+      "id": "akmola_21",
+      "lat": 52.6045,
+      "lon": 67.56,
+      "smai_alarm": null,
+      "ndvi_alarm": "2021-07-11",
+      "event": true
+    },
+    {
+      "id": "akmola_38",
+      "lat": 52.3645,
+      "lon": 67.96,
       "smai_alarm": null,
       "ndvi_alarm": "2021-07-11",
       "event": true
@@ -205,14 +245,6 @@
       "smai_alarm": "2021-06-30",
       "ndvi_alarm": "2021-06-25",
       "event": true
-    },
-    {
-      "id": "sko_11",
-      "lat": 54.8445,
-      "lon": 71.48,
-      "smai_alarm": null,
-      "ndvi_alarm": "2021-07-11",
-      "event": false
     },
     {
       "id": "sko_12",
@@ -327,14 +359,6 @@
       "event": true
     },
     {
-      "id": "sko_26",
-      "lat": 54.4445,
-      "lon": 71.4,
-      "smai_alarm": null,
-      "ndvi_alarm": "2021-07-11",
-      "event": false
-    },
-    {
       "id": "sko_27",
       "lat": 54.3645,
       "lon": 67.24,
@@ -357,14 +381,6 @@
       "smai_alarm": null,
       "ndvi_alarm": null,
       "event": false
-    },
-    {
-      "id": "sko_30",
-      "lat": 54.9245,
-      "lon": 66.76,
-      "smai_alarm": "2021-06-10",
-      "ndvi_alarm": "2021-07-11",
-      "event": true
     },
     {
       "id": "sko_31",
@@ -399,14 +415,6 @@
       "event": false
     },
     {
-      "id": "sko_35",
-      "lat": 54.2845,
-      "lon": 71.48,
-      "smai_alarm": null,
-      "ndvi_alarm": "2021-07-11",
-      "event": false
-    },
-    {
       "id": "sko_36",
       "lat": 54.2045,
       "lon": 70.04,
@@ -419,14 +427,6 @@
       "lat": 53.9645,
       "lon": 69.72,
       "smai_alarm": "2021-06-30",
-      "ndvi_alarm": "2021-07-11",
-      "event": true
-    },
-    {
-      "id": "sko_38",
-      "lat": 55.0045,
-      "lon": 71.32,
-      "smai_alarm": null,
       "ndvi_alarm": "2021-07-11",
       "event": true
     },

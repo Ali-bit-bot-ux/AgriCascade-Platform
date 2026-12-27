@@ -149,6 +149,15 @@ class LeadDays(Model):
     n_events: int | None
 
 
+class SecondTest(Model):
+    """Повторная проверка опережения на более ранних сезонах (другой источник влажности почвы)."""
+    years: tuple[int, int]
+    median: Num
+    ci: tuple[Num, Num]
+    n: int
+    n_events: int
+
+
 class Validation(Model):
     points: int
     years: tuple[int, int]
@@ -156,6 +165,7 @@ class Validation(Model):
     smai: Skill
     precip: Skill
     lead_days: LeadDays
+    second_test: SecondTest | None
 
 
 # --- time machine -------------------------------------------------------------
